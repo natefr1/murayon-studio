@@ -24,6 +24,7 @@
     "@theia/editor": "1.77.1",
     "@theia/filesystem": "1.77.1",
     "@theia/monaco": "1.77.1",
+    "@theia/monaco-editor-core": "1.108.201",
     "@theia/terminal": "1.77.1",
     "@theia/workspace": "1.77.1",
     "ts-fsrs": "^5.2.3"

@@ -118,6 +118,18 @@ export class AcademyServiceImpl implements AcademyService {
         return this.runner.run(hit.ex, req.dir, req.reference);
     }
 
+    async runDemo(lesson: string): Promise<RunRes> {
+        const l = this.content.catalog().lessons[lesson];
+        if (!l?.demo) { throw new Error('This lesson has no demonstration.'); }
+        const d = l.demo;
+        const r = await this.runner.run({
+            id: `${lesson}-demo`, kind: 'guided', title: 'demo', prompt: '', lang: d.lang, main: d.file,
+            files: { [d.file]: d.code }, solution: { [d.file]: d.code }, hints: [],
+            test: { kind: 'io', cases: [{ name: 'demo', stdin: '', stdout: '' }] }
+        }, '', true);
+        return { ...r, ok: r.phase === 'test' && r.exit === 0, tests: [] };
+    }
+
     async toolchains(refresh?: boolean): Promise<Toolchain[]> { return this.tools.scan(refresh); }
 
     async svlPath(p?: string): Promise<string | undefined> {

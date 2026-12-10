@@ -63,6 +63,8 @@ export interface AcademyService {
     /** Restores starter files (old files moved to .academy-backup/). */
     reset(ex: string): Promise<string>;
     run(req: RunReq): Promise<RunRes>;
+    /** Runs a lesson's demonstration program and returns its output. */
+    runDemo(lesson: string): Promise<RunRes>;
     toolchains(refresh?: boolean): Promise<Toolchain[]>;
     root(): Promise<string>;
 
