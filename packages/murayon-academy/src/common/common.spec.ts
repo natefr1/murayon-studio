@@ -38,6 +38,13 @@ describe('academy common', () => {
     it('parses harness lines', () => {
         expect(parseHarness('hi\n@@PASS a\n@@FAIL b :: want 2 got 3\n')).to.deep.equal([{ name: 'a', ok: true }, { name: 'b', ok: false, msg: 'want 2 got 3' }]);
     });
+    it('names the compiled binary prog.exe on Windows for every compiled language', () => {
+        for (const f of ['test.c', 'test.cpp', 'test.rs', 'main.swift']) {
+            const steps = plan(f, [f], true);
+            expect(steps[0].args, f).to.include('prog.exe');
+            expect(steps[1].args, f).to.deep.equal(['prog.exe']);
+        }
+    });
     it('plans a C build with .exe on Windows', () => {
         expect(plan('test.c', ['test.c', 'ex.c'], true)[1].args).to.deep.equal(['prog.exe']);
     });

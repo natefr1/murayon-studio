@@ -115,6 +115,8 @@ const base = (f: string) => f.slice(0, f.lastIndexOf('.'));
  * lesson can ship a Node harness (test.mjs).
  */
 export function plan(entry: string, files: string[], win: boolean, stdin?: string): Step[] {
+    // Name the output explicitly: rustc and swiftc do not add .exe on Windows the way gcc does.
+    const exe = win ? 'prog.exe' : 'prog';
     const prog = win ? 'prog.exe' : './prog';
     const of = (e: string) => files.filter(f => ext(f) === e);
     switch (ext(entry)) {
@@ -125,11 +127,11 @@ export function plan(entry: string, files: string[], win: boolean, stdin?: strin
             { tool: 'node', args: [`out/${base(entry)}.js`], stdin, label: 'run' }
         ];
         case '.c': return [
-            { tool: 'cc', args: ['-std=c17', '-Wall', '-Wextra', '-g', entry, '-o', 'prog', '-lm'], label: 'compile' },
+            { tool: 'cc', args: ['-std=c17', '-Wall', '-Wextra', '-g', entry, '-o', exe, '-lm'], label: 'compile' },
             { tool: '@prog', args: [prog], stdin, label: 'run' }
         ];
         case '.cpp': return [
-            { tool: 'cxx', args: ['-std=c++20', '-Wall', '-Wextra', '-g', entry, '-o', 'prog'], label: 'compile' },
+            { tool: 'cxx', args: ['-std=c++20', '-Wall', '-Wextra', '-g', entry, '-o', exe], label: 'compile' },
             { tool: '@prog', args: [prog], stdin, label: 'run' }
         ];
         case '.java': return [
@@ -137,11 +139,11 @@ export function plan(entry: string, files: string[], win: boolean, stdin?: strin
             { tool: 'java', args: ['-cp', 'out', base(entry)], stdin, label: 'run' }
         ];
         case '.rs': return [
-            { tool: 'rustc', args: ['--edition', '2021', '-g', entry, '-o', 'prog'], label: 'compile' },
+            { tool: 'rustc', args: ['--edition', '2021', '-g', entry, '-o', exe], label: 'compile' },
             { tool: '@prog', args: [prog], stdin, label: 'run' }
         ];
         case '.swift': return [
-            { tool: 'swiftc', args: ['-o', 'prog', ...of('.swift')], label: 'compile' },
+            { tool: 'swiftc', args: ['-o', exe, ...of('.swift')], label: 'compile' },
             { tool: '@prog', args: [prog], stdin, label: 'run' }
         ];
         case '.lua': return [{ tool: 'lua', args: [entry], stdin, label: 'run' }];
