@@ -36,5 +36,13 @@ Only on floating layers (command palette, menus, notifications, dialogs): `backd
 - **Status dot:** filled = available, amber = partial, outlined = planned/off.
 - **Meter:** 4px track, accent fill, tabular value on the right.
 
+## Layout — "Focus" (v0.2)
+- **Canvas:** the darkest graphite; side bar, editor and panel are rounded cards (10px) with 6px gaps.
+- **Top bar (only bar):** emblem (opens Workspaces), project switcher, one search field (files; `>` for commands), Run. On desktop it is also the window drag handle; window controls sit at its right.
+- **Rail:** Files, Search, Source Control, Run & Debug, Extensions, plus settings. Pill highlight, no edge bar.
+- **Menus:** compact (behind the rail), everything is reachable from search with `>`.
+- **Tabs:** pills; the active one is outlined in the accent when focused.
+- **Hidden by default:** outline, test explorer, unbuilt workspaces, agent panel.
+
 ## Brand
-Emblem: two-peak "M" range with the summit lifted above it — vector trace of `resources/brand/MURAYON_Emblem_*.png` (`brand.tsx`). Dark mode: Bone body `#eeebe4` + glacier summit `#9ec3d8` (Basalt Signature). Light mode: ink `#0e0e10` + steel `#6e9bb8`. App icon: the dark-mode emblem on a graphite tile. Wordmark: **MURAYON** (650 weight, 0.16em) + STUDIO (400, 0.22em, secondary color).
+**MURAYON Studio mark:** the MURAYON range with a cursor summit (caret over a text cursor). Large renditions fill the range with a bitstream of 0s and 1s (app icon at 128 px and up, `resources/brand/MURAYON_Studio_bitstream_*.svg|png`); sizes below 48 px and all in-app marks use the solid range (`MURAYON_Studio_solid_*`), because the digits become noise when small. Dark mode: Bone `#eeebe4` + glacier `#9ec3d8`. Light mode: ink `#0e0e10` + steel `#6e9bb8`. Generator: brand files are produced from the same vector paths as `brand.tsx`.

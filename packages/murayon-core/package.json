@@ -1,6 +1,6 @@
 {
   "name": "@murayon/core",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MURAYON Studio core: design system, workspaces, project system, compute status and integration interfaces.",
   "license": "UNLICENSED",
   "private": true,
@@ -21,10 +21,12 @@
   ],
   "dependencies": {
     "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
     "@theia/filesystem": "1.77.1",
     "@theia/markers": "1.77.1",
     "@theia/monaco": "1.77.1",
     "@theia/navigator": "1.77.1",
+    "@theia/scm": "1.77.1",
     "@theia/task": "1.77.1",
     "@theia/terminal": "1.77.1",
     "@theia/workspace": "1.77.1",

@@ -34,17 +34,18 @@ export interface WsCap {
 export const BUILTIN_WS: WsDef[] = [
     {
         id: 'code', label: 'Code', icon: 'code', status: 'partial', phase: 1, order: 10,
-        summary: 'Software development: editor, terminal, search, debug, tasks, SCM.',
+        summary: 'Write, run and debug code in any language.',
         caps: [
             { name: 'Monaco editor, split editors, project-wide search', status: 'available' },
             { name: 'Integrated terminals', status: 'available' },
             { name: 'Tasks and build output', status: 'available' },
             { name: 'Debug Adapter Protocol (breakpoints, debug console)', status: 'available', note: 'Needs a debug adapter extension per language.' },
-            { name: 'Git integration', status: 'partial', note: 'Provided by the vscode.git built-in plugin (npm run download:plugins).' },
-            { name: 'Language intelligence (LSP)', status: 'partial', note: 'Per-language VS Code extensions from the built-in pack or Open VSX.' },
+            { name: 'One-click Run for files and projects', status: 'available' },
+            { name: 'Git integration', status: 'available', note: 'Bundled Git plugin; needs Git installed.' },
+            { name: 'Language intelligence (LSP)', status: 'available', note: 'Bundled servers for C/C++, Rust, Python, Go, Java, Shell, TS/JS.' },
             { name: 'SVL first-class support', status: 'planned', note: 'Waiting on the SVL compiler / grammar / language server sources.' },
-            { name: 'Hex editor and binary inspection', status: 'planned' },
-            { name: 'Remote development over SSH', status: 'planned' }
+            { name: 'Hex editor and binary inspection', status: 'available', note: 'Bundled Hex Editor plugin.' },
+            { name: 'Remote development over SSH', status: 'partial', note: 'Theia remote (desktop app).' }
         ]
     },
     {
@@ -90,8 +91,10 @@ export const BUILTIN_WS: WsDef[] = [
     },
     {
         id: 'research', label: 'Research', icon: 'book', status: 'partial', phase: 2, order: 70,
-        summary: 'Markdown research notes, experiment logs and invention history.',
+        summary: 'Notes beside your code, a dated project log, and research files.',
         caps: [
+            { name: 'Notes beside code (one note per file)', status: 'available' },
+            { name: 'Dated project log', status: 'available' },
             { name: 'Markdown editing (Obsidian-compatible plain files)', status: 'available' },
             { name: 'Markdown preview / LaTeX rendering', status: 'partial', note: 'Preview via built-in markdown plugin; LaTeX math planned.' },
             { name: 'Experiment log and hypothesis tracking', status: 'planned' },
@@ -100,7 +103,7 @@ export const BUILTIN_WS: WsDef[] = [
     },
     {
         id: 'compute', label: 'Compute', icon: 'server', status: 'partial', phase: 1, order: 80,
-        summary: 'Local resource monitoring now; job queues and remote workers later.',
+        summary: 'Live CPU, memory and GPU for this machine.',
         caps: [
             { name: 'CPU and memory monitoring', status: 'available' },
             { name: 'NVIDIA GPU / VRAM / temperature monitoring', status: 'available', note: 'Requires nvidia-smi on PATH.' },

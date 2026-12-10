@@ -2,7 +2,9 @@
 
 Engineering, research and software development environment — MURAYON Corporation. Proprietary.
 
-**Status: MK1 v0.1.0 — Phase 1 (core platform).** Studio Code is usable. Every other workspace is present in the shell with its real status shown; none of them contain simulated tools or sample results.
+**Status: v0.2.0.** Code, Research (notes) and Compute workspaces are usable. Unbuilt workspaces are hidden in the app and listed as "coming next" on the launcher.
+
+Highlights: One-click Run (Ctrl+F5) for any file or project, Project Overview, notes beside code (Ctrl+Alt+N), OTA updates.
 
 ## Quick start
 

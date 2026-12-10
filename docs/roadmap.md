@@ -29,6 +29,9 @@
 4. Settings UI page for MURAYON preferences; custom icon set replacing codicons in the activity bar.
 5. Playwright UI test suite in CI against the browser build.
 
+## v0.2.0 — Studio redesign (done)
+Focus layout, new Studio mark, workspace launcher shows only built workspaces, **One-click Run** (Ctrl+F5; Python/venv, JS/TS, Go, Rust/Cargo, C/C++, Java, shell, PowerShell, npm scripts, Make; custom commands via `murayon.run.commands`), **Project Overview** (git state, recent files, notes, TODO/FIXME scan), **Notes beside code** (`notes/files/<path>.md`, Ctrl+Alt+N) and a dated log (`notes/log.md`), installer closes running copies before updating.
+
 ## Phase 2 — Scientific computing
 Python env manager (venv/conda/uv detection), Jupyter notebooks (Theia notebook + ipykernel), KaTeX math in Markdown, Pint unit-aware calculations, plots, background execution, result persistence, SQLite app database.
 

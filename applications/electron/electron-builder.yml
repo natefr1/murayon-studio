@@ -47,6 +47,7 @@ nsis:
   installerIcon: resources/icon.ico
   uninstallerIcon: resources/icon.ico
   license: ../../LICENSE
+  include: resources/installer.nsh
 
 linux:
   executableName: murayon-studio
