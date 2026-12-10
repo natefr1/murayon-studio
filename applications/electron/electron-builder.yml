@@ -50,6 +50,7 @@ nsis:
 
 linux:
   executableName: murayon-studio
+  syncDesktopName: true
   icon: resources/icon.png
   target: [AppImage, deb]
   category: Development

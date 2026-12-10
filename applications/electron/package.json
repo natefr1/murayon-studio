@@ -78,9 +78,11 @@
     "package": "electron-builder --config electron-builder.yml --publish never",
     "clean": "theia clean"
   },
-  "description": "MURAYON Studio \u2014 engineering, research and software development environment.",
+  "description": "MURAYON Studio — engineering, research and software development environment.",
   "author": {
     "name": "MURAYON Corporation",
     "email": "studio@murayon.invalid"
-  }
+  },
+  "homepage": "https://github.com/natefr1/murayon-studio-releases",
+  "desktopName": "murayon-studio.desktop"
 }
