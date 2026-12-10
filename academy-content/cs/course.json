@@ -1,0 +1,146 @@
+{
+  "id": "cs",
+  "code": "MA-CS200",
+  "title": "Computer Science — Data Structures, Algorithms and Systems",
+  "short": "Computer Science",
+  "track": "cs",
+  "hours": 120,
+  "summary": "Language-independent CS: complexity, data structures from scratch, algorithms, discrete math, architecture, operating systems, networking and language theory.",
+  "lang": "python",
+  "capstone": "Implement core data structures from scratch, prove why your algorithms are correct, and analyse their complexity under examination conditions.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "cs-m01",
+      "title": "Complexity analysis",
+      "summary": "Big O, Theta, time and space",
+      "lessons": [
+        "cs-m01-l01"
+      ]
+    },
+    {
+      "id": "cs-m02",
+      "title": "Arrays and dynamic arrays",
+      "summary": "Memory layout, resizing and amortized cost",
+      "lessons": []
+    },
+    {
+      "id": "cs-m03",
+      "title": "Linked lists",
+      "summary": "Singly, doubly and circular lists",
+      "lessons": []
+    },
+    {
+      "id": "cs-m04",
+      "title": "Stacks and queues",
+      "summary": "LIFO, FIFO, circular buffers and priority queues",
+      "lessons": [
+        "cs-m04-l01"
+      ]
+    },
+    {
+      "id": "cs-m05",
+      "title": "Hash tables",
+      "summary": "Hash functions, collisions and resizing",
+      "lessons": []
+    },
+    {
+      "id": "cs-m06",
+      "title": "Trees",
+      "summary": "Binary trees, BSTs and balanced trees",
+      "lessons": []
+    },
+    {
+      "id": "cs-m07",
+      "title": "Heaps",
+      "summary": "Priority structures and heap operations",
+      "lessons": []
+    },
+    {
+      "id": "cs-m08",
+      "title": "Graphs",
+      "summary": "Representations, BFS, DFS and topological order",
+      "lessons": []
+    },
+    {
+      "id": "cs-m09",
+      "title": "Tries and union-find",
+      "summary": "Prefix search and disjoint sets",
+      "lessons": []
+    },
+    {
+      "id": "cs-m10",
+      "title": "Sorting and searching",
+      "summary": "Insertion, merge, quick, heap and counting sort; binary search",
+      "lessons": [
+        "cs-m10-l01"
+      ]
+    },
+    {
+      "id": "cs-m11",
+      "title": "Recursion and divide and conquer",
+      "summary": "Base cases, stack behaviour and decomposition",
+      "lessons": []
+    },
+    {
+      "id": "cs-m12",
+      "title": "Greedy and backtracking",
+      "summary": "Local choices, constraints and search",
+      "lessons": []
+    },
+    {
+      "id": "cs-m13",
+      "title": "Dynamic programming",
+      "summary": "Memoization, tabulation and state design",
+      "lessons": []
+    },
+    {
+      "id": "cs-m14",
+      "title": "Graph optimization",
+      "summary": "Shortest paths and minimum spanning trees",
+      "lessons": []
+    },
+    {
+      "id": "cs-m15",
+      "title": "String algorithms",
+      "summary": "Pattern matching and text search",
+      "lessons": []
+    },
+    {
+      "id": "cs-m16",
+      "title": "Discrete mathematics",
+      "summary": "Logic, sets, induction, combinatorics and probability",
+      "lessons": []
+    },
+    {
+      "id": "cs-m17",
+      "title": "Computer architecture",
+      "summary": "Pipelines, caches, virtual memory and SIMD",
+      "lessons": []
+    },
+    {
+      "id": "cs-m18",
+      "title": "Operating systems",
+      "summary": "Processes, scheduling, memory, filesystems and deadlocks",
+      "lessons": []
+    },
+    {
+      "id": "cs-m19",
+      "title": "Computer networking",
+      "summary": "TCP/IP, DNS, HTTP, TLS and routing",
+      "lessons": []
+    },
+    {
+      "id": "cs-m20",
+      "title": "Programming language theory",
+      "summary": "Lexing, parsing, ASTs, type systems, interpreters and compilers",
+      "lessons": []
+    },
+    {
+      "id": "cs-m21",
+      "title": "Computational complexity",
+      "summary": "Tractability, NP and approximation",
+      "lessons": []
+    }
+  ]
+}

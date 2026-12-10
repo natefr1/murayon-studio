@@ -18,3 +18,4 @@ node_modules/
 plugins/
 .superpowers/
 packages/*/lib-test/
+/dist/

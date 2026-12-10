@@ -1,0 +1,82 @@
+{
+  "id": "cs-m01-l01",
+  "course": "cs",
+  "module": "cs-m01",
+  "title": "Big O: how code scales",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "algorithms"
+  ],
+  "concept": "**Big O** describes how running time (or memory) grows as the input size *n* grows, ignoring constants.\n\n| | Example | 1,000 items | 1,000,000 items |\n|---|---|---|---|\n| O(1) | dict lookup | 1 | 1 |\n| O(log n) | binary search | ~10 | ~20 |\n| O(n) | one loop | 1k | 1M |\n| O(n log n) | good sort | ~10k | ~20M |\n| O(n²) | loop inside a loop | 1M | 10¹² (hours) |\n\nHow to estimate: count how many times the innermost work runs as a function of *n*. Nested loops over the same data multiply; sequential loops add (and the bigger term wins).\n\nThe jump from O(n²) to O(n) is usually not a clever trick, it's a better **data structure** (a set or dict instead of scanning a list).",
+  "exercises": [
+    {
+      "kind": "mastery",
+      "title": "Two-sum in linear time",
+      "prompt": "Return indexes `(i, j)` with `i < j` such that `nums[i] + nums[j] == target`, or `None`. Must run in O(n): it is tested on 200,000 numbers.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return (i, j)\n    return None\n"
+      },
+      "solution": {
+        "ex.py": "def two_sum(nums, target):\n    seen = {}\n    for j, x in enumerate(nums):\n        if target - x in seen:\n            return (seen[target - x], j)\n        if x not in seen:\n            seen[x] = j\n    return None\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nimport time\ndef timed(f, *a):\n    t = time.perf_counter(); r = f(*a); return r, time.perf_counter() - t\n\nfrom ex import two_sum\ncheck(\"example\", two_sum([2, 7, 11, 15], 9) == (0, 1), str(two_sum([2, 7, 11, 15], 9)))\ncheck(\"none\", two_sum([1, 2], 10) is None, \"\")\nr = two_sum([3, 3], 6)\ncheck(\"duplicates\", r == (0, 1), str(r))\nbig = list(range(200000))\nr, dt = timed(two_sum, big, 399997)\ncheck(\"200k fast\", r == (199998, 199999) and dt < 1.0, f\"{r} in {dt:.2f}s: the nested loop is O(n^2)\")\n"
+      },
+      "hints": [
+        "The given code is correct but O(n²).",
+        "For each x, you need to know instantly whether `target - x` appeared earlier.",
+        "Store value → index in a dict as you go."
+      ],
+      "timeoutMs": 8000,
+      "id": "cs-m01-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "import time\nn = 3000\nxs = list(range(n))\nt = time.perf_counter()\npairs = sum(1 for a in xs for b in xs if a + b == n)   # O(n^2)\nprint(\"O(n^2):\", round(time.perf_counter() - t, 3), \"s\")\nt = time.perf_counter()\ns = set(xs); pairs2 = sum(1 for a in xs if n - a in s)  # O(n)\nprint(\"O(n):  \", round(time.perf_counter() - t, 5), \"s\", pairs == pairs2)\n"
+  },
+  "quiz": [
+    {
+      "q": "Time complexity?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "why": "For each of n items the inner loop runs up to n times.",
+      "code": "for i in range(n):\n    for j in range(i):\n        work()"
+    },
+    {
+      "q": "Binary search on a sorted list of 1,000,000 items needs about how many steps?",
+      "options": [
+        "20",
+        "1,000",
+        "500,000",
+        "1,000,000"
+      ],
+      "answer": 0,
+      "why": "log₂(10⁶) ≈ 20."
+    }
+  ],
+  "realWorld": "Interviewers grade complexity as heavily as correctness, and production systems hit O(n²) walls the moment data grows: a report that took 1 s on test data takes hours on real data.",
+  "cards": [
+    {
+      "id": "cs-m01-l01-c1",
+      "front": "Nested loops over the same n items",
+      "back": "Usually O(n²)."
+    },
+    {
+      "id": "cs-m01-l01-c2",
+      "front": "Usual fix for an O(n²) \"have I seen it\" scan",
+      "back": "Use a set or dict for O(1) lookups → O(n)."
+    }
+  ]
+}

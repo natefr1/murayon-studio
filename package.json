@@ -17,14 +17,20 @@
     "start": "npm run start -w @murayon/studio-electron",
     "start:browser": "npm run start -w @murayon/studio-browser",
     "watch": "npm run watch -w @murayon/core",
-    "test": "npm test -w @murayon/base && npm test -w @murayon/core",
-    "lint": "npm run lint -w @murayon/base && npm run lint -w @murayon/core",
+    "test": "npm test -w @murayon/base && npm test -w @murayon/core && npm test -w @murayon/academy",
+    "lint": "npm run lint -w @murayon/base && npm run lint -w @murayon/core && npm run lint -w @murayon/academy",
     "download:plugins": "theia download:plugins --rate-limit=15 --parallel=false && node scripts/plugins.mjs",
     "package": "npm run build:prod && npm run package -w @murayon/studio-electron",
     "clean": "npm run clean --workspaces --if-present",
     "licenses": "node scripts/licenses.js",
     "build:prod": "npm run build -w @murayon/base && npm run build -w @murayon/core && npm run build:prod -w @murayon/studio-electron",
-    "bump": "node scripts/bump.mjs"
+    "bump": "node scripts/bump.mjs",
+    "build:academy": "npm run build -w @murayon/base && npm run build -w @murayon/academy && npm run build -w @murayon/academy-electron",
+    "build:academy:prod": "npm run build -w @murayon/base && npm run build -w @murayon/academy && npm run build:prod -w @murayon/academy-electron",
+    "start:academy": "npm run start -w @murayon/academy-electron",
+    "package:academy": "npm run build:academy:prod && npm run package -w @murayon/academy-electron",
+    "content:check": "npm run build -w @murayon/base && npx tsc -b packages/murayon-academy && node scripts/content-check.mjs",
+    "content:bundle": "npm run build -w @murayon/base && npx tsc -b packages/murayon-academy && node scripts/content-bundle.mjs"
   },
   "devDependencies": {
     "@theia/cli": "1.77.1",

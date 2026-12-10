@@ -1,0 +1,132 @@
+{
+  "id": "swift",
+  "code": "MA-SWIFT100–500",
+  "title": "Swift — Apple Platform Engineering",
+  "short": "Swift",
+  "track": "language",
+  "hours": 140,
+  "summary": "Value semantics, optionals, protocols, ARC and structured concurrency, then SwiftUI apps prepared for distribution.",
+  "lang": "swift",
+  "capstone": "Build a polished native iOS or macOS application capable of being prepared for distribution.",
+  "projects": [
+    "Native personal finance application",
+    "Local-first productivity assistant",
+    "Navigation app with offline capabilities"
+  ],
+  "note": "Core Swift (modules 1–9) runs on Windows with the Swift toolchain. SwiftUI and platform modules need macOS with Xcode; those labs are marked MAC and can run on the cloud Mac runner.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "sw-m01",
+      "title": "Swift fundamentals",
+      "summary": "Variables, constants, types and operators",
+      "lessons": [
+        "sw-m01-l01"
+      ]
+    },
+    {
+      "id": "sw-m02",
+      "title": "Control flow",
+      "summary": "Conditions, loops, functions and closures",
+      "lessons": []
+    },
+    {
+      "id": "sw-m03",
+      "title": "Collections",
+      "summary": "Arrays, dictionaries and sets",
+      "lessons": []
+    },
+    {
+      "id": "sw-m04",
+      "title": "Optionals",
+      "summary": "Binding, chaining and safe unwrapping",
+      "lessons": [
+        "sw-m04-l01"
+      ]
+    },
+    {
+      "id": "sw-m05",
+      "title": "Type design",
+      "summary": "Structs, classes, enums and value semantics",
+      "lessons": []
+    },
+    {
+      "id": "sw-m06",
+      "title": "Protocols",
+      "summary": "Protocol-oriented programming, extensions and generics",
+      "lessons": []
+    },
+    {
+      "id": "sw-m07",
+      "title": "Memory management",
+      "summary": "ARC, weak references and retain cycles",
+      "lessons": []
+    },
+    {
+      "id": "sw-m08",
+      "title": "Error handling",
+      "summary": "Throwing functions, Result and recovery",
+      "lessons": []
+    },
+    {
+      "id": "sw-m09",
+      "title": "Concurrency",
+      "summary": "async/await, actors and structured concurrency",
+      "lessons": []
+    },
+    {
+      "id": "sw-m10",
+      "title": "SwiftUI",
+      "summary": "Views, modifiers, layouts and navigation",
+      "lessons": []
+    },
+    {
+      "id": "sw-m11",
+      "title": "Application state",
+      "summary": "Bindings, observation, data flow and persistence",
+      "lessons": []
+    },
+    {
+      "id": "sw-m12",
+      "title": "Apple platform services",
+      "summary": "Notifications, location and background tasks",
+      "lessons": []
+    },
+    {
+      "id": "sw-m13",
+      "title": "Data management",
+      "summary": "SwiftData, files and secure storage",
+      "lessons": []
+    },
+    {
+      "id": "sw-m14",
+      "title": "Networking",
+      "summary": "URLSession, REST APIs and JSON decoding",
+      "lessons": []
+    },
+    {
+      "id": "sw-m15",
+      "title": "Advanced interfaces",
+      "summary": "Animation, gestures, accessibility and adaptive layout",
+      "lessons": []
+    },
+    {
+      "id": "sw-m16",
+      "title": "UIKit interoperability",
+      "summary": "Existing frameworks and compatibility",
+      "lessons": []
+    },
+    {
+      "id": "sw-m17",
+      "title": "Testing",
+      "summary": "Unit, UI and integration tests",
+      "lessons": []
+    },
+    {
+      "id": "sw-m18",
+      "title": "Platform deployment",
+      "summary": "Signing, entitlements, TestFlight and distribution",
+      "lessons": []
+    }
+  ]
+}

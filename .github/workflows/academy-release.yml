@@ -1,0 +1,86 @@
+name: Academy release
+
+# Builds MURAYON Academy installers and publishes them, with the latest*.yml OTA
+# manifests, to the public feed repo natefr1/murayon-academy-releases.
+# Run it from the Actions tab (Release -> Run workflow). Requires the repo secret
+# RELEASES_TOKEN: a fine-grained token with Contents read/write on that repo.
+on:
+  push:
+    tags: ['academy-v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to murayon-academy-releases (delivers the OTA update)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win32-x64
+            files: |
+              applications/academy/dist/*.exe
+              applications/academy/dist/*.exe.blockmap
+              applications/academy/dist/latest.yml
+          - os: ubuntu-22.04
+            target: linux-x64
+            files: |
+              applications/academy/dist/*.AppImage
+              applications/academy/dist/*.deb
+              applications/academy/dist/latest-linux.yml
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Linux build deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxkbfile-dev libsecret-1-dev rpm
+      - run: npm ci
+      - run: npm test
+      - name: Download plugins
+        run: npm run download:plugins
+        env:
+          MURAYON_TARGET: ${{ matrix.target }}
+      - name: Build and package
+        run: npm run package:academy
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v5
+        with:
+          name: MURAYON-Academy-${{ matrix.target }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+      - name: Version
+        id: ver
+        shell: bash
+        run: |
+          v=$(node -p "require('./applications/academy/package.json').version")
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          [[ "$v" == *-* ]] && echo "pre=true" >> "$GITHUB_OUTPUT" || echo "pre=false" >> "$GITHUB_OUTPUT"
+      # Both matrix jobs add their files to the same release in the public feed repo.
+      - name: Publish to update feed
+        if: startsWith(github.ref, 'refs/tags/academy-v') || inputs.publish
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: natefr1/murayon-academy-releases
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: MURAYON Academy ${{ steps.ver.outputs.tag }}
+          prerelease: ${{ steps.ver.outputs.pre }}
+          files: ${{ matrix.files }}
+          fail_on_unmatched_files: true

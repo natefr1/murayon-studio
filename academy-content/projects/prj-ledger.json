@@ -1,0 +1,26 @@
+{
+  "id": "prj-ledger",
+  "title": "Transaction Ledger with Audit Trail",
+  "tier": 4,
+  "langs": [
+    "java",
+    "python",
+    "typescript"
+  ],
+  "hours": "40–80",
+  "area": "Fintech backend",
+  "objective": "A double-entry ledger service with idempotent transfers, an immutable audit trail and concurrency-safe balances.",
+  "milestones": [
+    "Schema design",
+    "Double-entry posting",
+    "Idempotency keys",
+    "Concurrent transfer tests",
+    "Audit log and reconciliation report",
+    "REST API with auth"
+  ],
+  "acceptance": [
+    "Balances never go negative under 100 concurrent transfers",
+    "Replaying a request never double-posts",
+    "Ledger always sums to zero"
+  ]
+}

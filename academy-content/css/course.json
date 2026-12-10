@@ -1,0 +1,97 @@
+{
+  "id": "css",
+  "code": "MA-CSS100–400",
+  "title": "CSS — Professional Interface Engineering",
+  "short": "CSS",
+  "track": "language",
+  "hours": 60,
+  "summary": "Cascade, layout, responsive design, design tokens and motion: interfaces that look engineered, not assembled.",
+  "lang": "css",
+  "requires": [
+    "html"
+  ],
+  "capstone": "An original design system used to build a responsive, accessible dashboard with sophisticated interaction and animation.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "css-m01",
+      "title": "Styling fundamentals",
+      "summary": "Selectors, declarations, values and units",
+      "lessons": []
+    },
+    {
+      "id": "css-m02",
+      "title": "Cascade",
+      "summary": "Specificity, inheritance and layers",
+      "lessons": []
+    },
+    {
+      "id": "css-m03",
+      "title": "Box model",
+      "summary": "Sizing, spacing, borders and positioning",
+      "lessons": []
+    },
+    {
+      "id": "css-m04",
+      "title": "Typography",
+      "summary": "Fonts, scales, readability and hierarchy",
+      "lessons": []
+    },
+    {
+      "id": "css-m05",
+      "title": "Flexbox",
+      "summary": "Flexible layouts and alignment",
+      "lessons": [
+        "css-m05-l01"
+      ]
+    },
+    {
+      "id": "css-m06",
+      "title": "Grid",
+      "summary": "Complex responsive layouts",
+      "lessons": []
+    },
+    {
+      "id": "css-m07",
+      "title": "Responsive design",
+      "summary": "Media queries, container queries and fluid sizing",
+      "lessons": []
+    },
+    {
+      "id": "css-m08",
+      "title": "Design systems",
+      "summary": "Variables, tokens, themes and components",
+      "lessons": []
+    },
+    {
+      "id": "css-m09",
+      "title": "Animation",
+      "summary": "Transitions, keyframes and interaction states",
+      "lessons": []
+    },
+    {
+      "id": "css-m10",
+      "title": "Advanced visuals",
+      "summary": "Filters, masks, gradients and transforms",
+      "lessons": []
+    },
+    {
+      "id": "css-m11",
+      "title": "Accessibility",
+      "summary": "Contrast, reduced motion and focus states",
+      "lessons": []
+    },
+    {
+      "id": "css-m12",
+      "title": "Production architecture",
+      "summary": "Maintainable styles, utilities and component systems",
+      "lessons": []
+    },
+    {
+      "id": "css-m13",
+      "title": "Interface performance",
+      "summary": "Layout cost, rendering and animation performance",
+      "lessons": []
+    }
+  ]
+}

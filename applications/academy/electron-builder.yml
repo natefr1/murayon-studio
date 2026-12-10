@@ -1,0 +1,59 @@
+appId: com.murayon.academy
+productName: MURAYON Academy
+copyright: Copyright © 2026 MURAYON Corporation
+electronDist: ../../node_modules/electron/dist
+electronVersion: 45.4.1
+npmRebuild: false   # native modules are already rebuilt for Electron by `theia rebuild:electron`
+asar: false         # Theia loads plugins and native modules from disk
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - src-gen
+  - lib
+  - scripts
+  - resources/icon.png
+  - package.json
+  - "!**/node_modules/electron/**"
+  - "!**/*.map"
+extraResources:
+  - from: ../../plugins
+    to: app/plugins
+    filter: ["**/*"]
+  - from: ../../academy-content
+    to: app/academy-content
+    filter: ["**/*"]
+  - from: ../../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+# OTA updates: public installer-only repo; the app fetches latest.yml from it (no token, no telemetry).
+# Course content updates use the same repo's prerelease tagged "content" (see docs/academy.md).
+publish:
+  provider: github
+  owner: natefr1
+  repo: murayon-academy-releases
+  releaseType: release
+
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: MURAYON-Academy-${version}-Setup-x64.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MURAYON Academy
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  license: ../../LICENSE
+
+linux:
+  executableName: murayon-academy
+  icon: resources/icon.png
+  target: [AppImage, deb]
+  category: Education
+  artifactName: MURAYON-Academy-${version}-linux-${arch}.${ext}
+  maintainer: MURAYON Corporation <academy@murayon.invalid>

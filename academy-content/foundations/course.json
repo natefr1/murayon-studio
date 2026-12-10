@@ -1,0 +1,90 @@
+{
+  "id": "foundations",
+  "code": "MA-CS100",
+  "title": "Universal Programming Foundations",
+  "short": "Foundations",
+  "track": "foundations",
+  "hours": 45,
+  "summary": "How computers, programs and programmers actually work. Transferable ideas so your second language never starts from zero.",
+  "lang": "python",
+  "capstone": "Take a moderately complex problem, design its logic in pseudocode, implement it in your first language and explain its behaviour.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "fnd-m01",
+      "title": "Computers",
+      "summary": "CPU, GPU, RAM, storage, input/output and binary",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m02",
+      "title": "Software execution",
+      "summary": "Source code, interpreters, compilers and runtimes",
+      "lessons": [
+        "fnd-m02-l01"
+      ]
+    },
+    {
+      "id": "fnd-m03",
+      "title": "Programming logic",
+      "summary": "Instructions, expressions and control flow",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m04",
+      "title": "Data representation",
+      "summary": "Binary, hexadecimal, ASCII, Unicode and floating point",
+      "lessons": [
+        "fnd-m04-l01"
+      ]
+    },
+    {
+      "id": "fnd-m05",
+      "title": "Problem solving",
+      "summary": "Pseudocode, flowcharts and decomposition",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m06",
+      "title": "Variables",
+      "summary": "Types, values, references, mutability and scope",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m07",
+      "title": "Functions",
+      "summary": "Parameters, arguments, return values and side effects",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m08",
+      "title": "Memory",
+      "summary": "Stack, heap, addresses and allocation",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m09",
+      "title": "Abstraction",
+      "summary": "Modules, objects, interfaces and encapsulation",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m10",
+      "title": "Terminal",
+      "summary": "Filesystems, commands, processes and permissions",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m11",
+      "title": "Developer workflow",
+      "summary": "Editors, debuggers, documentation and Git",
+      "lessons": []
+    },
+    {
+      "id": "fnd-m12",
+      "title": "Engineering mindset",
+      "summary": "Requirements, correctness, maintainability and trade-offs",
+      "lessons": []
+    }
+  ]
+}

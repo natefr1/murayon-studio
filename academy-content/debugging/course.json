@@ -1,0 +1,82 @@
+{
+  "id": "debugging",
+  "code": "MA-DBG100",
+  "title": "Debugging Academy",
+  "short": "Debugging",
+  "track": "debugging",
+  "hours": 60,
+  "summary": "Debugging taught as seriously as programming: a method, the tools, and a ladder from syntax errors to production incidents on whole repositories.",
+  "lang": "python",
+  "capstone": "Incident examination: find, reproduce and permanently fix a defect in a multi-file repository, add a regression test and explain the root cause.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "dbg-m01",
+      "title": "The debugging method",
+      "summary": "Reproduce, isolate, hypothesise, verify, prevent",
+      "lessons": [
+        "dbg-m01-l01"
+      ]
+    },
+    {
+      "id": "dbg-m02",
+      "title": "Syntax errors",
+      "summary": "Reading compiler and interpreter messages",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m03",
+      "title": "Runtime errors",
+      "summary": "Exceptions, crashes and stack traces",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m04",
+      "title": "Logical errors",
+      "summary": "Wrong results from working programs",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m05",
+      "title": "Memory and state",
+      "summary": "Leaks, invalid references and corrupted state",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m06",
+      "title": "Concurrency",
+      "summary": "Races, deadlocks and timing failures",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m07",
+      "title": "Performance",
+      "summary": "Slow algorithms, allocations and bottlenecks",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m08",
+      "title": "Systems integration",
+      "summary": "Networking, APIs, databases and dependencies",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m09",
+      "title": "Debuggers and tools",
+      "summary": "Breakpoints, stepping, sanitizers and profilers",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m10",
+      "title": "Legacy code",
+      "summary": "Undocumented and unfamiliar programs",
+      "lessons": []
+    },
+    {
+      "id": "dbg-m11",
+      "title": "Production incidents",
+      "summary": "Logs, metrics, traces and post-mortems",
+      "lessons": []
+    }
+  ]
+}

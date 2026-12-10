@@ -1,0 +1,29 @@
+{
+  "id": "prj-game-engine",
+  "title": "Original Game Engine",
+  "tier": 6,
+  "langs": [
+    "cpp",
+    "lua"
+  ],
+  "hours": "250–500",
+  "area": "Game engineering",
+  "objective": "A rendering pipeline, entity-component system, Lua scripting, asset manager, physics integration and scene editor.",
+  "milestones": [
+    "Window, input and fixed-timestep loop",
+    "Renderer with batching",
+    "Entity-component system",
+    "Lua scripting API with sandboxing",
+    "Asset pipeline",
+    "Physics integration",
+    "Scene editor",
+    "Sample game built on the engine"
+  ],
+  "acceptance": [
+    "Stable 60 FPS with 10,000 entities in the sample scene",
+    "Scripts cannot crash the host",
+    "Engine and game in separate modules",
+    "Profiling report"
+  ],
+  "flagship": true
+}

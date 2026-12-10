@@ -1,0 +1,57 @@
+{
+  "id": "css-m05-l01",
+  "course": "css",
+  "module": "css-m05",
+  "title": "Flexbox layouts",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "frontend",
+    "web"
+  ],
+  "concept": "Flexbox lays children out along **one axis**.\n\n```css\n.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }\n```\n\n- `flex-direction`: `row` (default) or `column` sets the main axis.\n- `justify-content` places items along the main axis (`flex-start`, `center`, `space-between`).\n- `align-items` aligns them across it (`center`, `stretch`).\n- `gap` spaces items; no margin hacks.\n- On a child, `flex: 1` makes it take the remaining space; `flex-wrap: wrap` lets rows wrap.\n\nUse flex for rows and toolbars; use **grid** (next module) for two-dimensional page layouts.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "App header",
+      "prompt": "Style `.header` as a horizontal flex row with items vertically centred and 16px gaps. `.search` takes all remaining space. `.nav` is a flex row too, with 8px gaps.",
+      "lang": "css",
+      "main": "style.css",
+      "files": {
+        "style.css": ".header {\n}\n\n.search {\n}\n\n.nav {\n}\n"
+      },
+      "solution": {
+        "style.css": ".header {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n\n.search {\n  flex: 1;\n}\n\n.nav {\n  display: flex;\n  gap: 8px;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { readFileSync } from \"node:fs\";\nconst css = readFileSync(\"style.css\", \"utf8\").replace(/\\/\\*[\\s\\S]*?\\*\\//g, \"\");\nconst rule = sel => { const m = css.match(new RegExp(sel.replace(\".\", \"\\\\.\") + \"\\\\s*\\\\{([^}]*)\\\\}\")); return m ? m[1] : \"\"; };\nconst prop = (sel, p, v) => new RegExp(`(^|;|\\\\s)${p}\\\\s*:\\\\s*${v}\\\\s*(;|$)`).test(rule(sel));\ncheck(\".header flex\", prop(\".header\", \"display\", \"flex\"), \"\");\ncheck(\".header centred\", prop(\".header\", \"align-items\", \"center\"), \"\");\ncheck(\".header gap 16px\", prop(\".header\", \"gap\", \"16px\"), \"\");\ncheck(\".search grows\", prop(\".search\", \"flex\", \"(1|1 1 0%?|1 1 auto|auto)\") || prop(\".search\", \"flex-grow\", \"1\"), \"\");\ncheck(\".nav flex\", prop(\".nav\", \"display\", \"flex\") && prop(\".nav\", \"gap\", \"8px\"), \"\");\n"
+      },
+      "hints": [
+        "`display: flex` turns a container into a flex row.",
+        "`align-items` aligns across the row; `gap` spaces items.",
+        "`flex: 1` on `.search`."
+      ],
+      "id": "css-m05-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "css",
+    "file": "style.css",
+    "code": ".toolbar { display: flex; align-items: center; gap: 8px; }\n.toolbar .search { flex: 1; }\n.toolbar .actions { margin-left: auto; display: flex; gap: 4px; }\n"
+  },
+  "realWorld": "Toolbars, nav bars, card footers and form rows are almost all flexbox in production CSS.",
+  "cards": [
+    {
+      "id": "css-m05-l01-c1",
+      "front": "Make a flex child take the remaining space",
+      "back": "`flex: 1`"
+    },
+    {
+      "id": "css-m05-l01-c2",
+      "front": "Vertical centring in a flex row",
+      "back": "`align-items: center`"
+    }
+  ]
+}

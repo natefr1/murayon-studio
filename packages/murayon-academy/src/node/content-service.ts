@@ -10,7 +10,8 @@ import { ContentUpdate } from '../common/run-protocol.js';
  *  - bundled: academy-content/ shipped with the app (folders: <course>/course.json, <course>/lessons/*.json)
  *  - downloaded: ~/.murayon-academy/content/bundle.json.gz (content updates, no reinstall)
  */
-export const FEED = 'https://github.com/natefr1/murayon-academy-releases/releases/latest/download/content.json';
+/** Content lives on a prerelease tagged 'content' so it never becomes the app's 'latest' release. */
+export const FEED = 'https://github.com/natefr1/murayon-academy-releases/releases/download/content/content.json';
 
 export interface Bundle { version: string; courses: Course[]; lessons: Lesson[]; projects: Project[]; }
 

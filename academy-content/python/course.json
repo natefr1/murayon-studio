@@ -1,0 +1,145 @@
+{
+  "id": "python",
+  "code": "MA-PY100–500",
+  "title": "Python — Professional Python Engineering",
+  "short": "Python",
+  "track": "language",
+  "hours": 150,
+  "summary": "From first program to production services: typing, testing, concurrency, FastAPI backends, data engineering and AI integration.",
+  "lang": "python",
+  "capstone": "Build and deploy a documented Python package or backend service with automated tests, security considerations, benchmarks and a professional API.",
+  "projects": [
+    "Concurrent system-monitoring and resource-management platform",
+    "Personal document search engine with indexing and retrieval",
+    "Distributed task-processing service with retries and scheduling",
+    "Local AI assistant with modular tools, persistent memory and evaluation tests"
+  ],
+  "labs": [
+    "Incorrect shared state",
+    "Mutable default arguments",
+    "Asynchronous deadlocks",
+    "Failed API calls",
+    "Memory growth",
+    "Dependency conflicts",
+    "Incorrect numerical results"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "py-m01",
+      "title": "Python essentials",
+      "summary": "Syntax, variables, numbers, strings, comments and I/O",
+      "lessons": [
+        "py-m01-l01"
+      ]
+    },
+    {
+      "id": "py-m02",
+      "title": "Control flow",
+      "summary": "Boolean logic, conditions, loops and pattern matching",
+      "lessons": [
+        "py-m02-l01"
+      ]
+    },
+    {
+      "id": "py-m03",
+      "title": "Collections",
+      "summary": "Lists, tuples, dictionaries, sets and comprehensions",
+      "lessons": [
+        "py-m03-l01"
+      ]
+    },
+    {
+      "id": "py-m04",
+      "title": "Functions",
+      "summary": "Arguments, scope, lambdas, recursion and closures",
+      "lessons": [
+        "py-m04-l01"
+      ]
+    },
+    {
+      "id": "py-m05",
+      "title": "Object-oriented programming",
+      "summary": "Classes, inheritance, polymorphism, properties and dataclasses",
+      "lessons": []
+    },
+    {
+      "id": "py-m06",
+      "title": "Error handling",
+      "summary": "Exceptions, custom exceptions, validation and recovery",
+      "lessons": []
+    },
+    {
+      "id": "py-m07",
+      "title": "Files and data",
+      "summary": "JSON, CSV, binary files, paths and serialization",
+      "lessons": []
+    },
+    {
+      "id": "py-m08",
+      "title": "Intermediate Python",
+      "summary": "Iterators, generators, decorators and context managers",
+      "lessons": []
+    },
+    {
+      "id": "py-m09",
+      "title": "Professional typing",
+      "summary": "Type hints, protocols, generics and static analysis",
+      "lessons": []
+    },
+    {
+      "id": "py-m10",
+      "title": "Package development",
+      "summary": "Virtual environments, dependencies and publishing",
+      "lessons": []
+    },
+    {
+      "id": "py-m11",
+      "title": "Testing",
+      "summary": "pytest, fixtures, mocking, coverage and property-based tests",
+      "lessons": []
+    },
+    {
+      "id": "py-m12",
+      "title": "Concurrency",
+      "summary": "Threads, processes, asyncio and worker pools",
+      "lessons": []
+    },
+    {
+      "id": "py-m13",
+      "title": "Networking",
+      "summary": "HTTP, sockets, WebSockets and client-server communication",
+      "lessons": []
+    },
+    {
+      "id": "py-m14",
+      "title": "Backend development",
+      "summary": "FastAPI, REST APIs, authentication and databases",
+      "lessons": []
+    },
+    {
+      "id": "py-m15",
+      "title": "Data engineering",
+      "summary": "NumPy, pandas, transformations and validation",
+      "lessons": []
+    },
+    {
+      "id": "py-m16",
+      "title": "AI engineering",
+      "summary": "Model integration, evaluation, embeddings and local inference",
+      "lessons": []
+    },
+    {
+      "id": "py-m17",
+      "title": "Performance",
+      "summary": "Profiling, caching, memory and algorithm selection",
+      "lessons": []
+    },
+    {
+      "id": "py-m18",
+      "title": "Production Python",
+      "summary": "Logging, monitoring, containers, deployment and maintenance",
+      "lessons": []
+    }
+  ]
+}

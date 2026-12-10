@@ -1,0 +1,26 @@
+{
+  "id": "prj-shell",
+  "title": "Unix-Style Command Shell",
+  "tier": 4,
+  "langs": [
+    "c",
+    "rust"
+  ],
+  "hours": "30–80",
+  "area": "Systems engineering",
+  "objective": "A shell with pipelines, redirection, background jobs and signal handling.",
+  "milestones": [
+    "Read-eval loop and tokenizer",
+    "Process creation",
+    "Pipelines",
+    "Redirection",
+    "Job control and signals",
+    "Built-ins (cd, exit, jobs)"
+  ],
+  "acceptance": [
+    "`ls | grep x > out.txt` works",
+    "Ctrl+C stops the child, not the shell",
+    "No leaked file descriptors (checked)",
+    "Valgrind/ASan clean"
+  ]
+}

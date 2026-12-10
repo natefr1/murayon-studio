@@ -1,0 +1,105 @@
+{
+  "id": "js-m01-l01",
+  "course": "javascript",
+  "module": "js-m01",
+  "title": "Values, let/const and coercion",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "logic",
+    "types"
+  ],
+  "concept": "Declare with `const` by default and `let` when you must reassign. Avoid `var` (function-scoped, hoisted, surprising).\n\nPrimitive types: `number` (one type for ints and floats), `string`, `boolean`, `null`, `undefined`, `bigint`, `symbol`. Everything else is an **object** (arrays and functions included).\n\nJavaScript **coerces** types silently: `\"5\" + 1` is `\"51\"` but `\"5\" - 1` is `4`. `==` coerces before comparing (`0 == \"\"` is `true`); `===` does not. **Always use `===`.**\n\nTemplate literals build strings: `` `Total: ${price * qty}` ``.\n\n`typeof null` is `\"object\"`, a historic bug. Check for null with `x === null`.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Parse a price",
+      "prompt": "`parsePrice(text)` turns strings like `\"$1,299.50\"` or `\" 42 \"` into a number. Return `null` for anything that is not a valid price.",
+      "lang": "javascript",
+      "main": "ex.mjs",
+      "files": {
+        "ex.mjs": "export function parsePrice(text) {\n  // strip $ , and spaces, then convert; return null if not a number\n  return 0;\n}\n"
+      },
+      "solution": {
+        "ex.mjs": "export function parsePrice(text) {\n  if (typeof text !== \"string\") return null;\n  const clean = text.trim().replace(/^\\$/, \"\").replaceAll(\",\", \"\");\n  if (!/^\\d+(\\.\\d+)?$/.test(clean)) return null;\n  return Number(clean);\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { parsePrice } from \"./ex.mjs\";\nfor (const [inp, want] of [[\"$1,299.50\", 1299.5], [\" 42 \", 42], [\"0.99\", 0.99], [\"abc\", null], [\"\", null], [\"12abc\", null], [\"$\", null]]) {\n  const got = parsePrice(inp);\n  check(`parsePrice(${JSON.stringify(inp)})`, got === want, `expected ${want}, got ${got}`);\n}\n"
+      },
+      "hints": [
+        "`Number(\"12abc\")` is NaN but `parseFloat(\"12abc\")` is 12. Validate first.",
+        "A regex like `/^\\d+(\\.\\d+)?$/` checks the cleaned text.",
+        "Empty string: `Number(\"\")` is 0, a classic trap."
+      ],
+      "id": "js-m01-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Loose equality",
+      "prompt": "`isEmptyField(value)` should be true only for `\"\"`, `null` or `undefined`. It also returns true for `0` and `false`, so a form rejects valid answers. Fix it.",
+      "lang": "javascript",
+      "main": "ex.mjs",
+      "files": {
+        "ex.mjs": "export function isEmptyField(value) {\n  return value == \"\" || value == null;\n}\n"
+      },
+      "solution": {
+        "ex.mjs": "export function isEmptyField(value) {\n  return value === \"\" || value === null || value === undefined;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { isEmptyField } from \"./ex.mjs\";\nfor (const [v, want] of [[\"\", true], [null, true], [undefined, true], [0, false], [false, false], [\"0\", false], [[], false]]) {\n  check(`isEmptyField(${JSON.stringify(v)})`, isEmptyField(v) === want, `expected ${want}`);\n}\n"
+      },
+      "hints": [
+        "Try `0 == \"\"` in the console.",
+        "`==` converts types before comparing.",
+        "Spell out the three cases with `===`."
+      ],
+      "id": "js-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "javascript",
+    "file": "demo.mjs",
+    "code": "console.log(\"5\" + 1, \"5\" - 1, 0 == \"\", 0 === \"\");\nconst items = [{ name: \"tyre\", price: 120 }, { name: \"bolt\", price: 0.5 }];\nconst total = items.reduce((sum, it) => sum + it.price, 0);\nconsole.log(`Total: ${total.toFixed(2)}`, typeof null);\n"
+  },
+  "quiz": [
+    {
+      "q": "What does `\"10\" + 5` evaluate to?",
+      "options": [
+        "15",
+        "\"105\"",
+        "NaN",
+        "Error"
+      ],
+      "answer": 1,
+      "why": "`+` with a string concatenates."
+    },
+    {
+      "q": "Which comparison should you use by default?",
+      "options": [
+        "==",
+        "===",
+        "Object.is only",
+        "Either"
+      ],
+      "answer": 1,
+      "why": "`===` compares without coercion."
+    }
+  ],
+  "realWorld": "Coercion bugs show up in form validation, query-string parsing and JSON handling. Linters (ESLint `eqeqeq`) and TypeScript exist largely to stop them.",
+  "cards": [
+    {
+      "id": "js-m01-l01-c1",
+      "front": "`\"5\" - 1` in JS?",
+      "back": "`4` (minus coerces to number). `\"5\" + 1` is `\"51\"`."
+    },
+    {
+      "id": "js-m01-l01-c2",
+      "front": "Why prefer `===`?",
+      "back": "It compares without type coercion."
+    }
+  ]
+}

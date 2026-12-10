@@ -1,0 +1,25 @@
+{
+  "id": "prj-emulator",
+  "title": "Virtual CPU and Instruction-Set Emulator",
+  "tier": 4,
+  "langs": [
+    "c",
+    "cpp",
+    "rust"
+  ],
+  "hours": "30–80",
+  "area": "Computer architecture",
+  "objective": "Design a small instruction set, write an emulator and an assembler for it, and a debugger that shows registers and memory changing.",
+  "milestones": [
+    "ISA specification",
+    "Emulator core",
+    "Assembler",
+    "Step debugger with register/memory view",
+    "Sample programs"
+  ],
+  "acceptance": [
+    "Runs a sorting program written in your assembly",
+    "Debugger can step and set breakpoints",
+    "Test suite per instruction"
+  ]
+}

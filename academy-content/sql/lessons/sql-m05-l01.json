@@ -1,0 +1,115 @@
+{
+  "id": "sql-m05-l01",
+  "course": "sql",
+  "module": "sql-m05",
+  "title": "Joins",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "sql"
+  ],
+  "concept": "Relational data is split across tables and **joined** back together on keys.\n\n```sql\nSELECT c.name, o.total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id;\n```\n\n- `JOIN` (inner) keeps only rows with a match on both sides.\n- `LEFT JOIN` keeps every row from the left table; unmatched right columns are `NULL`. Use it for \"including those with none\".\n- Combine with `GROUP BY` to aggregate per entity: `COUNT(o.id)`, `SUM(o.total)`.\n\n`COUNT(*)` counts rows; `COUNT(o.id)` counts non-NULL ids, which is what you want after a LEFT JOIN.",
+  "exercises": [
+    {
+      "kind": "independent",
+      "title": "Revenue per customer",
+      "prompt": "Return every customer's `name` and total spent (`0` if they have no orders), highest spend first, then name.",
+      "lang": "sql",
+      "main": "query.sql",
+      "files": {
+        "query.sql": "SELECT name FROM customers;\n"
+      },
+      "solution": {
+        "query.sql": "SELECT c.name, COALESCE(SUM(o.total), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY spent DESC, c.name;\n"
+      },
+      "test": {
+        "kind": "sql",
+        "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total REAL NOT NULL, placed TEXT NOT NULL);\nINSERT INTO customers VALUES (1, 'Ava', 'Houston'), (2, 'Matthew', 'Austin'), (3, 'Jonathan', 'Houston'), (4, 'Lena', NULL);\nINSERT INTO orders VALUES (1, 1, 120.0, '2026-11-01'), (2, 1, 80.5, '2026-11-20'), (3, 2, 300.0, '2026-11-05'), (4, 3, 15.0, '2026-12-01'), (5, 2, 45.0, '2026-12-02');\n",
+        "expect": [
+          [
+            "Matthew",
+            345.0
+          ],
+          [
+            "Ava",
+            200.5
+          ],
+          [
+            "Jonathan",
+            15.0
+          ],
+          [
+            "Lena",
+            0
+          ]
+        ],
+        "ordered": true
+      },
+      "hints": [
+        "A customer with no orders must still appear: which join keeps them?",
+        "`SUM` of nothing is NULL; `COALESCE(x, 0)` turns it into 0.",
+        "GROUP BY the customer."
+      ],
+      "id": "sql-m05-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Where did Lena go?",
+      "prompt": "This report should list every customer with their order count, but Lena (no orders) is missing. Fix the query.",
+      "lang": "sql",
+      "main": "query.sql",
+      "files": {
+        "query.sql": "SELECT c.name, COUNT(*) AS n\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.name;\n"
+      },
+      "solution": {
+        "query.sql": "SELECT c.name, COUNT(o.id) AS n\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.name;\n"
+      },
+      "test": {
+        "kind": "sql",
+        "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total REAL NOT NULL, placed TEXT NOT NULL);\nINSERT INTO customers VALUES (1, 'Ava', 'Houston'), (2, 'Matthew', 'Austin'), (3, 'Jonathan', 'Houston'), (4, 'Lena', NULL);\nINSERT INTO orders VALUES (1, 1, 120.0, '2026-11-01'), (2, 1, 80.5, '2026-11-20'), (3, 2, 300.0, '2026-11-05'), (4, 3, 15.0, '2026-12-01'), (5, 2, 45.0, '2026-12-02');\n",
+        "expect": [
+          [
+            "Ava",
+            2
+          ],
+          [
+            "Jonathan",
+            1
+          ],
+          [
+            "Lena",
+            0
+          ],
+          [
+            "Matthew",
+            2
+          ]
+        ],
+        "ordered": true
+      },
+      "hints": [
+        "An inner JOIN drops customers without orders.",
+        "After a LEFT JOIN, `COUNT(*)` counts the NULL row as 1. Count `o.id`."
+      ],
+      "id": "sql-m05-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "sql",
+    "file": "query.sql",
+    "code": "SELECT c.name, COUNT(o.id) AS orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id ORDER BY c.name;"
+  },
+  "realWorld": "\"Customers with zero orders disappeared from the report\" is a classic analytics bug; reviewers check every join type and COUNT target.",
+  "cards": [
+    {
+      "id": "sql-m05-l01-c1",
+      "front": "Keep rows with no match on the right",
+      "back": "`LEFT JOIN`"
+    },
+    {
+      "id": "sql-m05-l01-c2",
+      "front": "Count matches after a LEFT JOIN",
+      "back": "`COUNT(right.id)`, not `COUNT(*)`."
+    }
+  ]
+}

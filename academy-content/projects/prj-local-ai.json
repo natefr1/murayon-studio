@@ -1,0 +1,30 @@
+{
+  "id": "prj-local-ai",
+  "title": "Local Artificial Intelligence Platform",
+  "tier": 6,
+  "langs": [
+    "python",
+    "rust",
+    "typescript"
+  ],
+  "hours": "200–400",
+  "area": "Artificial intelligence",
+  "objective": "A local assistant with model integration, document retrieval, permissions, modular tools, persistent memory and an evaluation suite that proves it works.",
+  "milestones": [
+    "Model runtime adapter (local + OpenAI-compatible)",
+    "Document ingestion and embedding index",
+    "Retrieval with citations",
+    "Tool system with explicit permissions",
+    "Persistent memory with user control",
+    "Evaluation harness with a fixed benchmark set",
+    "UI",
+    "Report: accuracy, latency and failure analysis"
+  ],
+  "acceptance": [
+    "Answers cite the retrieved source passages",
+    "Tools cannot act without a recorded permission",
+    "Evaluation suite runs in CI and reports regressions",
+    "Works fully offline with a local model"
+  ],
+  "flagship": true
+}

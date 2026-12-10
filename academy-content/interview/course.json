@@ -1,0 +1,120 @@
+{
+  "id": "interview",
+  "code": "MA-INT100",
+  "title": "Interview Academy — Patterns and Practice",
+  "short": "Interview Prep",
+  "track": "interview",
+  "hours": 75,
+  "summary": "Reusable problem-solving patterns instead of memorised answers, then timed practice, code review, system design and full mock hiring loops.",
+  "lang": "python",
+  "capstone": "Pass a complete six-round mock hiring loop for your target role.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "int-m01",
+      "title": "How interviews are graded",
+      "summary": "Correctness, complexity, communication and testing",
+      "lessons": []
+    },
+    {
+      "id": "int-m02",
+      "title": "Hash mapping",
+      "summary": "Counting, lookup and duplicates",
+      "lessons": [
+        "int-m02-l01"
+      ]
+    },
+    {
+      "id": "int-m03",
+      "title": "Two pointers",
+      "summary": "Arrays and strings from both ends",
+      "lessons": []
+    },
+    {
+      "id": "int-m04",
+      "title": "Sliding window",
+      "summary": "Contiguous ranges and substrings",
+      "lessons": [
+        "int-m04-l01"
+      ]
+    },
+    {
+      "id": "int-m05",
+      "title": "Fast and slow pointers",
+      "summary": "Cycle detection",
+      "lessons": []
+    },
+    {
+      "id": "int-m06",
+      "title": "Binary search",
+      "summary": "Ordered data and searching the answer",
+      "lessons": []
+    },
+    {
+      "id": "int-m07",
+      "title": "BFS and DFS",
+      "summary": "Trees, graphs and traversal",
+      "lessons": []
+    },
+    {
+      "id": "int-m08",
+      "title": "Heaps",
+      "summary": "Top-k, scheduling and merging",
+      "lessons": []
+    },
+    {
+      "id": "int-m09",
+      "title": "Monotonic structures",
+      "summary": "Next greater element and ranges",
+      "lessons": []
+    },
+    {
+      "id": "int-m10",
+      "title": "Backtracking",
+      "summary": "Constraint search",
+      "lessons": []
+    },
+    {
+      "id": "int-m11",
+      "title": "Dynamic programming",
+      "summary": "Overlapping subproblems",
+      "lessons": []
+    },
+    {
+      "id": "int-m12",
+      "title": "Greedy decisions",
+      "summary": "Scheduling and selection",
+      "lessons": []
+    },
+    {
+      "id": "int-m13",
+      "title": "Union-find and graphs",
+      "summary": "Connectivity and dependencies",
+      "lessons": []
+    },
+    {
+      "id": "int-m14",
+      "title": "Object-oriented design",
+      "summary": "Modelling interview problems",
+      "lessons": []
+    },
+    {
+      "id": "int-m15",
+      "title": "System design",
+      "summary": "Scalable services, storage and trade-offs",
+      "lessons": []
+    },
+    {
+      "id": "int-m16",
+      "title": "Behavioural interviews",
+      "summary": "STAR stories and engineering judgement",
+      "lessons": []
+    },
+    {
+      "id": "int-m17",
+      "title": "Portfolio defense",
+      "summary": "Explaining your own projects under questioning",
+      "lessons": []
+    }
+  ]
+}

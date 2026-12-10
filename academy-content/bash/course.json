@@ -1,0 +1,102 @@
+{
+  "id": "bash",
+  "code": "MA-BASH100–400",
+  "title": "Bash — Linux and Infrastructure Automation",
+  "short": "Bash",
+  "track": "language",
+  "hours": 60,
+  "summary": "The terminal, streams, text processing, processes and services, then reliable, idempotent automation for real servers.",
+  "lang": "bash",
+  "capstone": "Build reproducible automation that can provision, configure, monitor and recover a Linux application environment.",
+  "projects": [
+    "Automated Linux server setup system",
+    "Monitored backup-and-restore platform",
+    "Homelab service-management toolkit"
+  ],
+  "note": "On Windows the Academy runs Bash through Git Bash.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "sh-m01",
+      "title": "Linux terminal",
+      "summary": "Files, directories, commands and navigation",
+      "lessons": []
+    },
+    {
+      "id": "sh-m02",
+      "title": "Shell syntax",
+      "summary": "Variables, arguments, quoting and expansions",
+      "lessons": [
+        "sh-m02-l01"
+      ]
+    },
+    {
+      "id": "sh-m03",
+      "title": "Control flow",
+      "summary": "Conditions, loops, functions and exit codes",
+      "lessons": []
+    },
+    {
+      "id": "sh-m04",
+      "title": "Streams",
+      "summary": "Pipes, redirection, stdin, stdout and stderr",
+      "lessons": []
+    },
+    {
+      "id": "sh-m05",
+      "title": "Text processing",
+      "summary": "grep, awk, sed, cut and regular expressions",
+      "lessons": [
+        "sh-m05-l01"
+      ]
+    },
+    {
+      "id": "sh-m06",
+      "title": "File management",
+      "summary": "Permissions, archives, checksums and backups",
+      "lessons": []
+    },
+    {
+      "id": "sh-m07",
+      "title": "Process management",
+      "summary": "Jobs, signals, scheduling and inspection",
+      "lessons": []
+    },
+    {
+      "id": "sh-m08",
+      "title": "Networking",
+      "summary": "SSH, curl, diagnostics and remote operations",
+      "lessons": []
+    },
+    {
+      "id": "sh-m09",
+      "title": "System administration",
+      "summary": "Users, groups, services and systemd",
+      "lessons": []
+    },
+    {
+      "id": "sh-m10",
+      "title": "Automation",
+      "summary": "Deployment scripts, scheduled tasks and configuration",
+      "lessons": []
+    },
+    {
+      "id": "sh-m11",
+      "title": "Reliability",
+      "summary": "Traps, error handling, cleanup and idempotency",
+      "lessons": []
+    },
+    {
+      "id": "sh-m12",
+      "title": "Secure shell development",
+      "summary": "Input handling, secrets and ShellCheck",
+      "lessons": []
+    },
+    {
+      "id": "sh-m13",
+      "title": "Infrastructure engineering",
+      "summary": "CI pipelines, Docker and provisioning",
+      "lessons": []
+    }
+  ]
+}

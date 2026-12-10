@@ -1,0 +1,139 @@
+{
+  "id": "py-m01-l01",
+  "course": "python",
+  "module": "py-m01",
+  "title": "Values, variables and printing",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "logic"
+  ],
+  "concept": "A **variable** is a name bound to a value. `score = 10` makes the name `score` refer to the integer 10. Rebinding it later is normal.\n\nEvery value has a **type**:\n\n- `int` whole numbers, unlimited size\n- `float` decimals\n- `str` text, in quotes\n- `bool` `True` / `False`\n\n`type(x)` tells you which. Python is **dynamically typed**: the *value* has a type, the name does not.\n\nCombine strings with **f-strings**: `f\"{name} has {score} points\"` inserts values in place. It is the clearest way to build output.\n\n`/` always gives a float (`7 / 2` is `3.5`); `//` is floor division (`3`); `%` is the remainder (`1`); `**` is power.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Format a receipt line",
+      "prompt": "Complete `line(item, qty, price)` so it returns text like `3 x Coffee @ 2.50 = 7.50`. Prices always show two decimals.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def line(item, qty, price):\n    total = qty * price\n    # Use an f-string. {price:.2f} formats with 2 decimals.\n    return \"\"\n"
+      },
+      "solution": {
+        "ex.py": "def line(item, qty, price):\n    total = qty * price\n    return f\"{qty} x {item} @ {price:.2f} = {total:.2f}\"\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import line\nfor args, want in [((\"Coffee\", 3, 2.5), \"3 x Coffee @ 2.50 = 7.50\"), ((\"Bolt\", 10, 0.1), \"10 x Bolt @ 0.10 = 1.00\"), ((\"Tyre\", 1, 189), \"1 x Tyre @ 189.00 = 189.00\")]:\n    got = line(*args)\n    check(f\"line{args}\", got == want, f\"expected {want!r}, got {got!r}\")\n"
+      },
+      "hints": [
+        "Start with `return f\"...\"` and put each value in `{}`.",
+        "Format specs go after a colon: `{price:.2f}`."
+      ],
+      "id": "py-m01-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Seconds to clock time",
+      "prompt": "Read a number of seconds from input and print it as `H:MM:SS` (hours not padded, minutes and seconds two digits).\n\n`3725` → `1:02:05`, `59` → `0:00:59`.",
+      "lang": "python",
+      "main": "main.py",
+      "files": {
+        "main.py": "# Read seconds, print H:MM:SS\n"
+      },
+      "solution": {
+        "main.py": "s = int(input())\nh, rest = divmod(s, 3600)\nm, sec = divmod(rest, 60)\nprint(f\"{h}:{m:02d}:{sec:02d}\")\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "3725",
+            "stdin": "3725\n",
+            "stdout": "1:02:05"
+          },
+          {
+            "name": "59",
+            "stdin": "59\n",
+            "stdout": "0:00:59"
+          },
+          {
+            "name": "one day",
+            "stdin": "86400\n",
+            "stdout": "24:00:00"
+          },
+          {
+            "name": "zero",
+            "stdin": "0\n",
+            "stdout": "0:00:00"
+          }
+        ]
+      },
+      "hints": [
+        "3600 seconds per hour, 60 per minute.",
+        "`//` and `%` (or `divmod`) split the total into parts.",
+        "`{m:02d}` pads to two digits."
+      ],
+      "id": "py-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "name = \"Nathan\"\nscore = 7\nprint(type(score), type(7 / 2))\nprint(f\"{name} scored {score}; half is {score / 2}, floor half is {score // 2}\")\nscore = score + 5\nprint(score)\n"
+  },
+  "walk": [
+    {
+      "code": "score = 7",
+      "note": "Binds the name `score` to the int 7."
+    },
+    {
+      "code": "f\"{name} scored {score}\"",
+      "note": "An f-string: expressions in braces are evaluated and inserted."
+    },
+    {
+      "code": "score = score + 5",
+      "note": "Evaluates the right side first (12), then rebinds `score`."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does this print?",
+      "options": [
+        "3",
+        "3.5",
+        "4",
+        "Error"
+      ],
+      "answer": 1,
+      "why": "`/` is true division and always returns a float.",
+      "code": "print(7 / 2)"
+    },
+    {
+      "q": "What does this print?",
+      "options": [
+        "2",
+        "2.5",
+        "1",
+        "3"
+      ],
+      "answer": 0,
+      "why": "`//` floor-divides: 7 // 3 is 2.",
+      "code": "print(7 // 3)"
+    }
+  ],
+  "realWorld": "Logs, CLIs and reports are all formatted text. Clear output is the first interface anyone sees of your program; f-strings are what professional Python uses.",
+  "cards": [
+    {
+      "id": "py-m01-l01-c1",
+      "front": "7 / 2 vs 7 // 2 in Python?",
+      "back": "`3.5` (true division, float) vs `3` (floor division)."
+    },
+    {
+      "id": "py-m01-l01-c2",
+      "front": "Format a float with 2 decimals in an f-string",
+      "back": "`f\"{x:.2f}\"`"
+    }
+  ]
+}

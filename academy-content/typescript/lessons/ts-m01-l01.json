@@ -1,0 +1,92 @@
+{
+  "id": "ts-m01-l01",
+  "course": "typescript",
+  "module": "ts-m01",
+  "title": "Types that catch bugs before running",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "types"
+  ],
+  "concept": "TypeScript is JavaScript plus a **type checker** that runs at compile time. Types are erased; the output is plain JavaScript.\n\nAnnotate where it helps and let inference do the rest:\n\n```ts\nfunction total(prices: number[]): number { ... }\nconst n = 3;              // inferred: number\n```\n\nDescribe shapes with `interface` or `type`. `strict` mode (always on in this Academy) makes `null` and `undefined` explicit: a `string | undefined` must be checked before use.\n\nThe type checker turns \"undefined is not a function\" at 2 a.m. into a red underline while you type.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Type the cart",
+      "prompt": "Define and export `interface Item { name: string; price: number; qty: number }` and `function cartTotal(items: Item[]): number`. The test only compiles if your types match how it is used.",
+      "lang": "typescript",
+      "main": "ex.ts",
+      "files": {
+        "ex.ts": "// export interface Item ...\n\nexport function cartTotal(items: any): any {\n    return 0;\n}\n"
+      },
+      "solution": {
+        "ex.ts": "export interface Item {\n    name: string;\n    price: number;\n    qty: number;\n}\n\nexport function cartTotal(items: Item[]): number {\n    return items.reduce((sum, it) => sum + it.price * it.qty, 0);\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.ts",
+        "code": "const check = (n: string, ok: boolean, m = ''): void => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { cartTotal, type Item } from \"./ex.js\";\nconst items: Item[] = [{ name: \"a\", price: 2.5, qty: 2 }, { name: \"b\", price: 10, qty: 1 }];\nconst t: number = cartTotal(items);\ncheck(\"total\", t === 15, `got ${t}`);\ncheck(\"empty\", cartTotal([]) === 0, \"\");\n"
+      },
+      "hints": [
+        "`export interface Item { ... }` with three fields.",
+        "Use `reduce` with a starting value of 0."
+      ],
+      "id": "ts-m01-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Possibly undefined",
+      "prompt": "This compiles in plain JS but crashes at runtime for users without a nickname. Under `strict`, it does not even compile. Make `displayName` return the nickname if present, otherwise the first name.",
+      "lang": "typescript",
+      "main": "ex.ts",
+      "files": {
+        "ex.ts": "export interface User {\n    first: string;\n    nickname?: string;\n}\n\nexport function displayName(u: User): string {\n    return u.nickname.length > 0 ? u.nickname : u.first;\n}\n"
+      },
+      "solution": {
+        "ex.ts": "export interface User {\n    first: string;\n    nickname?: string;\n}\n\nexport function displayName(u: User): string {\n    return u.nickname && u.nickname.length > 0 ? u.nickname : u.first;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.ts",
+        "code": "const check = (n: string, ok: boolean, m = ''): void => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { displayName } from \"./ex.js\";\ncheck(\"nickname\", displayName({ first: \"Nathan\", nickname: \"Nate\" }) === \"Nate\", \"\");\ncheck(\"no nickname\", displayName({ first: \"Ava\" }) === \"Ava\", \"\");\ncheck(\"empty nickname\", displayName({ first: \"Ava\", nickname: \"\" }) === \"Ava\", \"\");\n"
+      },
+      "hints": [
+        "Read the compiler error: what type does `u.nickname` have?",
+        "Narrow it first: `u.nickname && ...` or `u.nickname?.length`."
+      ],
+      "id": "ts-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "typescript",
+    "file": "demo.ts",
+    "code": "interface Part { name: string; price: number; stock?: number }\n\nfunction inStock(parts: Part[]): string[] {\n    return parts.filter(p => (p.stock ?? 0) > 0).map(p => p.name);\n}\n\nconsole.log(inStock([{ name: \"turbo\", price: 900, stock: 2 }, { name: \"seal\", price: 4 }]));\n"
+  },
+  "quiz": [
+    {
+      "q": "With `strict` on, what is wrong here?",
+      "options": [
+        "Nothing",
+        "user.email may be undefined",
+        "interface cannot have optional fields",
+        "toUpperCase is not a string method"
+      ],
+      "answer": 1,
+      "why": "Optional fields are `string | undefined`. Check first or use `?.`.",
+      "code": "interface User { email?: string }\nfunction f(user: User) { return user.email.toUpperCase(); }"
+    }
+  ],
+  "realWorld": "Large teams adopt TypeScript because refactors across hundreds of files become safe: the compiler lists every place a changed type breaks.",
+  "cards": [
+    {
+      "id": "ts-m01-l01-c1",
+      "front": "Type of an optional field `email?: string` under strict?",
+      "back": "`string | undefined`"
+    },
+    {
+      "id": "ts-m01-l01-c2",
+      "front": "Do TypeScript types exist at runtime?",
+      "back": "No, they are erased. Validate external data at runtime separately."
+    }
+  ]
+}

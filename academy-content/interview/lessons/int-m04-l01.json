@@ -1,0 +1,46 @@
+{
+  "id": "int-m04-l01",
+  "course": "interview",
+  "module": "int-m04",
+  "title": "Sliding window pattern",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "algorithms"
+  ],
+  "concept": "**Signal**: \"longest / shortest / count of contiguous subarray or substring such that…\".\n\n**Move**: two indexes `left` and `right` define a window. Grow `right` one step at a time; while the window breaks the rule, shrink from `left`. Each index moves forward at most n times → O(n).\n\n```python\nleft = 0\nfor right, x in enumerate(xs):\n    add x to window state\n    while window invalid:\n        remove xs[left]; left += 1\n    update best with right - left + 1\n```\n\nThe window state is usually a running sum or a dict of counts.",
+  "exercises": [
+    {
+      "kind": "mastery",
+      "title": "Longest substring without repeats",
+      "prompt": "Return the length of the longest substring of `s` with no repeated characters (`\"abcabcbb\"` → 3). O(n).",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def longest_unique(s):\n    return 0\n"
+      },
+      "solution": {
+        "ex.py": "def longest_unique(s):\n    last = {}\n    left = best = 0\n    for right, c in enumerate(s):\n        if c in last and last[c] >= left:\n            left = last[c] + 1\n        last[c] = right\n        best = max(best, right - left + 1)\n    return best\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nimport time\ndef timed(f, *a):\n    t = time.perf_counter(); r = f(*a); return r, time.perf_counter() - t\n\nfrom ex import longest_unique\nfor s, want in [(\"abcabcbb\", 3), (\"bbbbb\", 1), (\"pwwkew\", 3), (\"\", 0), (\"abba\", 2), (\"dvdf\", 3)]:\n    check(f\"{s!r}\", longest_unique(s) == want, f\"expected {want}, got {longest_unique(s)}\")\nimport string\nbig = (string.ascii_letters * 20000)\nr, dt = timed(longest_unique, big)\ncheck(\"1M chars fast\", r == 52 and dt < 2.0, f\"{dt:.2f}s\")\n"
+      },
+      "hints": [
+        "Track the last index where each character appeared.",
+        "When you see a repeat inside the window, jump `left` past its previous position."
+      ],
+      "timeoutMs": 10000,
+      "id": "int-m04-l01-e1"
+    }
+  ],
+  "realWorld": "Sliding windows are behind rate limiting, streaming analytics and network congestion control, which is why the pattern is an interview favourite.",
+  "cards": [
+    {
+      "id": "int-m04-l01-c1",
+      "front": "Sliding window signal",
+      "back": "Longest/shortest/count of a contiguous range with a constraint."
+    }
+  ]
+}

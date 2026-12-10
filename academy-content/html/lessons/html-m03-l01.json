@@ -1,0 +1,56 @@
+{
+  "id": "html-m03-l01",
+  "course": "html",
+  "module": "html-m03",
+  "title": "Semantic structure and landmarks",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "web"
+  ],
+  "concept": "HTML describes **meaning**, not looks. Screen readers, search engines and browser features use that meaning.\n\nUse the element that says what the content *is*:\n\n- `<header>`, `<nav>`, `<main>` (exactly one), `<footer>` — page **landmarks** that assistive tech can jump between.\n- `<article>` for self-contained content, `<section>` for a themed group with a heading.\n- Headings `<h1>`–`<h6>` form an outline: one `<h1>`, then don't skip levels.\n- `<button>` for actions, `<a href>` for navigation. A clickable `<div>` is invisible to keyboards.\n\nEvery `<img>` needs `alt` text (empty `alt=\"\"` if decorative). Set `<html lang=\"en\">`.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Fix the div soup",
+      "prompt": "Rewrite `index.html` semantically: wrap the site links in `<nav>` inside a `<header>`, put the content in one `<main>` with a single `<h1>`, use a `<button>` for \"Subscribe\", give the image alt text, add `lang` to `<html>` and a `<footer>`.",
+      "lang": "html",
+      "main": "index.html",
+      "files": {
+        "index.html": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Blog</title></head>\n<body>\n  <div class=\"top\">\n    <div class=\"links\"><a href=\"/\">Home</a> <a href=\"/about\">About</a></div>\n  </div>\n  <div class=\"content\">\n    <div class=\"title\">My first post</div>\n    <img src=\"car.jpg\">\n    <p>Hello.</p>\n    <div class=\"btn\" onclick=\"subscribe()\">Subscribe</div>\n  </div>\n  <div class=\"bottom\">© 2026</div>\n</body>\n</html>\n"
+      },
+      "solution": {
+        "index.html": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Blog</title></head>\n<body>\n  <header>\n    <nav><a href=\"/\">Home</a> <a href=\"/about\">About</a></nav>\n  </header>\n  <main>\n    <h1>My first post</h1>\n    <img src=\"car.jpg\" alt=\"My project car in the garage\">\n    <p>Hello.</p>\n    <button type=\"button\" onclick=\"subscribe()\">Subscribe</button>\n  </main>\n  <footer>© 2026</footer>\n</body>\n</html>\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { readFileSync } from \"node:fs\";\nconst html = readFileSync(\"index.html\", \"utf8\");\nconst has = re => re.test(html);\ncheck(\"lang set\", has(/<html[^>]*\\slang=\"[a-z-]+\"/i), \"add lang to <html>\");\ncheck(\"header > nav\", has(/<header[\\s\\S]*<nav[\\s\\S]*<\\/nav>[\\s\\S]*<\\/header>/i), \"nav inside header\");\ncheck(\"one main\", (html.match(/<main[\\s>]/gi) || []).length === 1, \"exactly one <main>\");\ncheck(\"one h1\", (html.match(/<h1[\\s>]/gi) || []).length === 1, \"exactly one <h1>\");\ncheck(\"img alt\", [...html.matchAll(/<img\\b[^>]*>/gi)].every(m => /\\salt=/.test(m[0])), \"every <img> needs alt\");\ncheck(\"button\", /<button[^>]*>\\s*Subscribe/i.test(html) && !/<div[^>]*onclick/i.test(html), \"use <button>, not a clickable div\");\ncheck(\"footer\", has(/<footer[\\s>]/i), \"add <footer>\");\n"
+      },
+      "hints": [
+        "Replace each div with the element that matches its job.",
+        "The title becomes the `<h1>`.",
+        "`alt` describes the image for someone who cannot see it."
+      ],
+      "id": "html-m03-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "html",
+    "file": "index.html",
+    "code": "<!doctype html>\n<html lang=\"en\">\n  <head><meta charset=\"utf-8\"><title>Garage</title></head>\n  <body>\n    <header><nav><a href=\"/\">Home</a> <a href=\"/builds\">Builds</a></nav></header>\n    <main>\n      <h1>RX-7 FC build</h1>\n      <article><h2>Turbo upgrade</h2><p>Notes…</p></article>\n    </main>\n    <footer>© 2026</footer>\n  </body>\n</html>\n"
+  },
+  "realWorld": "Accessibility lawsuits and audits check exactly these things; semantic markup is also what search engines rank.",
+  "cards": [
+    {
+      "id": "html-m03-l01-c1",
+      "front": "Element for an action that is not navigation",
+      "back": "`<button>`"
+    },
+    {
+      "id": "html-m03-l01-c2",
+      "front": "Required on every img",
+      "back": "`alt` (empty if decorative)."
+    }
+  ]
+}

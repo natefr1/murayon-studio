@@ -1,0 +1,27 @@
+{
+  "id": "prj-sim-studio",
+  "title": "Engineering Simulation Studio",
+  "tier": 6,
+  "langs": [
+    "cpp",
+    "python",
+    "rust"
+  ],
+  "hours": "200–500",
+  "area": "Scientific computing",
+  "objective": "An extensible physics simulation platform with numerical solvers, mechanical systems, plots and interactive visualization, validated against analytical solutions.",
+  "milestones": [
+    "ODE solvers (Euler, RK4, adaptive)",
+    "Mechanical system models",
+    "Plotting and data export",
+    "Interactive visualization",
+    "Plugin interface for new models",
+    "Validation suite against analytical results"
+  ],
+  "acceptance": [
+    "Each solver validated against a closed-form solution within stated error",
+    "Energy drift measured and reported",
+    "New model added without editing the core"
+  ],
+  "flagship": true
+}

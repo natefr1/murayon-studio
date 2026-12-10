@@ -1,0 +1,102 @@
+{
+  "id": "py-m03-l01",
+  "course": "python",
+  "module": "py-m03",
+  "title": "Lists, dictionaries and comprehensions",
+  "minutes": 30,
+  "diff": "beginner",
+  "comp": [
+    "collections"
+  ],
+  "concept": "- **list** `[3, 1, 2]`: ordered, changeable. Index from 0; `xs[-1]` is the last item; `xs[1:3]` slices.\n- **tuple** `(3, 1)`: ordered, unchangeable. Good for fixed records and dict keys.\n- **dict** `{\"apple\": 3}`: maps keys to values with fast lookup. `d.get(k, 0)` returns a default if the key is missing.\n- **set** `{1, 2}`: unique items, fast membership tests.\n\nA **comprehension** builds a collection from a loop in one expression:\n\n```python\nsquares = [x * x for x in range(5)]\nevens = {x for x in nums if x % 2 == 0}\nlengths = {w: len(w) for w in words}\n```\n\nChoosing the right structure is most of the work: \"have I seen this before?\" → set; \"how many of each?\" → dict; \"keep order\" → list.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Word frequencies",
+      "prompt": "`top_words(text, k)` returns the `k` most common words (lowercased) as a list of `(word, count)` tuples, highest count first; ties broken alphabetically.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def top_words(text, k):\n    counts = {}\n    for w in text.lower().split():\n        # count w\n        pass\n    # sort by (-count, word) and take k\n    return []\n"
+      },
+      "solution": {
+        "ex.py": "def top_words(text, k):\n    counts = {}\n    for w in text.lower().split():\n        counts[w] = counts.get(w, 0) + 1\n    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import top_words\ncheck(\"basic\", top_words(\"a b a c b a\", 2) == [(\"a\", 3), (\"b\", 2)], repr(top_words(\"a b a c b a\", 2)))\ncheck(\"case\", top_words(\"Go go GO stop\", 1) == [(\"go\", 3)], repr(top_words(\"Go go GO stop\", 1)))\ncheck(\"ties alphabetical\", top_words(\"z y x\", 3) == [(\"x\", 1), (\"y\", 1), (\"z\", 1)], repr(top_words(\"z y x\", 3)))\ncheck(\"empty\", top_words(\"\", 3) == [], \"\")\n"
+      },
+      "hints": [
+        "`counts.get(w, 0) + 1` counts without KeyError.",
+        "Sort key `(-count, word)` gives high counts first, ties alphabetical."
+      ],
+      "id": "py-m03-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "First duplicate",
+      "prompt": "Return the first value in the list that appears for a **second** time, scanning left to right, or `None`. Must be O(n): lists up to 10⁶ items.\n\n`first_dup([3, 1, 4, 1, 5, 3])` → `1`",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def first_dup(xs):\n    return None\n"
+      },
+      "solution": {
+        "ex.py": "def first_dup(xs):\n    seen = set()\n    for x in xs:\n        if x in seen:\n            return x\n        seen.add(x)\n    return None\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nimport time\nfrom ex import first_dup\ncheck(\"example\", first_dup([3, 1, 4, 1, 5, 3]) == 1, \"\")\ncheck(\"none\", first_dup([1, 2, 3]) is None, \"\")\ncheck(\"empty\", first_dup([]) is None, \"\")\nbig = list(range(10**6)) + [999999]\nt = time.perf_counter(); r = first_dup(big); dt = time.perf_counter() - t\ncheck(\"1e6 items fast\", r == 999999 and dt < 1.5, f\"took {dt:.2f}s; use a set\")\n"
+      },
+      "hints": [
+        "Remember what you have already seen.",
+        "A set gives O(1) membership checks."
+      ],
+      "id": "py-m03-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "words = \"the cat and the hat and the bat\".split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)\nprint(sorted(counts.items(), key=lambda kv: -kv[1])[:2])\nprint({w for w in words if len(w) == 3})\n"
+  },
+  "quiz": [
+    {
+      "q": "Fastest way to check if a value is among 1,000,000 seen values?",
+      "options": [
+        "list with `in`",
+        "set with `in`",
+        "sorted list and a loop",
+        "string search"
+      ],
+      "answer": 1,
+      "why": "Set membership is O(1) on average; a list scan is O(n)."
+    },
+    {
+      "q": "What is `xs[-1]` for `xs = [4, 5, 6]`?",
+      "options": [
+        "4",
+        "6",
+        "Error",
+        "-1"
+      ],
+      "answer": 1,
+      "why": "Negative indexes count from the end."
+    }
+  ],
+  "realWorld": "Deduplication, counting events and indexing records by id are everyday backend work. Interviewers ask \"first duplicate\" precisely to see if you reach for a set.",
+  "cards": [
+    {
+      "id": "py-m03-l01-c1",
+      "front": "Count occurrences in a dict without KeyError",
+      "back": "`counts[k] = counts.get(k, 0) + 1` (or `collections.Counter`)."
+    },
+    {
+      "id": "py-m03-l01-c2",
+      "front": "list vs set for membership",
+      "back": "list `in` is O(n); set `in` is O(1) average."
+    }
+  ]
+}

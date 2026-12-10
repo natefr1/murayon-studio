@@ -19,7 +19,7 @@
     }
   ],
   "dependencies": {
-    "@murayon/base": "0.1.0",
+    "@murayon/base": "*",
     "@theia/core": "1.77.1",
     "@theia/filesystem": "1.77.1",
     "@theia/markers": "1.77.1",

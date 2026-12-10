@@ -1,0 +1,68 @@
+{
+  "id": "c-m01-l01",
+  "course": "c",
+  "module": "c-m01",
+  "title": "Compile, link, run",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "systems"
+  ],
+  "concept": "A C program goes through four stages:\n\n1. **Preprocessor** pastes `#include` files and expands macros.\n2. **Compiler** turns each `.c` file into an **object file** of machine code.\n3. **Linker** joins object files and libraries into one **executable**, resolving every function call to an address.\n4. The **OS loader** maps it into memory and jumps to `main`.\n\n`main` returns an **exit code**: `0` means success. Scripts and CI read it.\n\nErrors tell you the stage. *\"expected ';'\"* is the compiler. *\"undefined reference to `foo`\"* is the linker: you declared `foo` but never provided its definition (or forgot `-lm` for math functions).\n\nAlways compile with warnings on: `gcc -Wall -Wextra`. Warnings in C are usually real bugs.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Exit codes",
+      "prompt": "Write `int classify(int n)` that returns `0` if `n` is even and `1` if it is odd (also for negative numbers). The test harness calls it.",
+      "lang": "c",
+      "main": "ex.c",
+      "files": {
+        "ex.c": "int classify(int n) {\n    /* return 0 for even, 1 for odd */\n    return -1;\n}\n"
+      },
+      "solution": {
+        "ex.c": "int classify(int n) {\n    return n % 2 != 0;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.c",
+        "code": "#include <stdio.h>\n#define CHECK(n, ok, ...) do { if (ok) printf(\"@@PASS %s\\n\", n); else { printf(\"@@FAIL %s :: \", n); printf(__VA_ARGS__); printf(\"\\n\"); } } while (0)\n#include \"ex.c\"\nint main(void) {\n    int ns[] = {0, 1, 2, 7, -3, -4, 2147483647};\n    int want[] = {0, 1, 0, 1, 1, 0, 1};\n    for (int i = 0; i < 7; i++) { char nm[32]; snprintf(nm, sizeof nm, \"classify(%d)\", ns[i]); CHECK(nm, classify(ns[i]) == want[i], \"expected %d, got %d\", want[i], classify(ns[i])); }\n    return 0;\n}\n"
+      },
+      "hints": [
+        "`n % 2` is 0 for even numbers.",
+        "For negative odd numbers `n % 2` is -1 in C, not 1. Compare with `!= 0`."
+      ],
+      "id": "c-m01-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "c",
+    "file": "demo.c",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello from C\\n\");\n    printf(\"int is %zu bytes here\\n\", sizeof(int));\n    return 0;\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "\"undefined reference to `sqrt`\" comes from which stage?",
+      "options": [
+        "Preprocessor",
+        "Compiler",
+        "Linker",
+        "Loader"
+      ],
+      "answer": 2,
+      "why": "The call compiled fine; the linker could not find the definition. Link the math library with `-lm`."
+    }
+  ],
+  "realWorld": "Every native toolchain (Rust, C++, Swift, Go) follows the same compile-link-load model. Reading linker errors quickly is a daily skill on large C/C++ codebases.",
+  "cards": [
+    {
+      "id": "c-m01-l01-c1",
+      "front": "Which stage reports \"undefined reference\"?",
+      "back": "The linker: something was declared but no definition was linked in."
+    },
+    {
+      "id": "c-m01-l01-c2",
+      "front": "What does exit code 0 mean?",
+      "back": "Success. Any non-zero value signals an error to the shell/CI."
+    }
+  ]
+}

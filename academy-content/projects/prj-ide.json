@@ -1,0 +1,31 @@
+{
+  "id": "prj-ide",
+  "title": "Build Your Own IDE",
+  "tier": 6,
+  "langs": [
+    "typescript",
+    "rust",
+    "cpp"
+  ],
+  "hours": "200–500",
+  "area": "Developer tools",
+  "objective": "A code editor with syntax highlighting, language-server integration, a terminal, a debugger, Git integration and an extension architecture. Minimum viable scope: one language end to end.",
+  "milestones": [
+    "Text buffer with undo/redo and large-file performance",
+    "Syntax highlighting",
+    "LSP client: diagnostics, completion, go-to-definition",
+    "Integrated terminal",
+    "Debug Adapter Protocol client with breakpoints",
+    "Git status, diff and commit",
+    "Extension API with one external extension",
+    "Benchmarks: open, type, search on a 100k-line file"
+  ],
+  "acceptance": [
+    "Opens and edits a 100k-line file without input lag above 16 ms",
+    "LSP diagnostics for at least one language",
+    "Breakpoint-stepping through a real program",
+    "Extension loaded from outside the main codebase",
+    "Architecture document and decision records"
+  ],
+  "flagship": true
+}

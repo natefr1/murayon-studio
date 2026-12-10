@@ -1,0 +1,108 @@
+{
+  "id": "typescript",
+  "code": "MA-TS100–500",
+  "title": "TypeScript — Large-Scale Application Engineering",
+  "short": "TypeScript",
+  "track": "language",
+  "hours": 100,
+  "summary": "Static types that scale: narrowing, generics, advanced types, domain modelling, runtime validation and typed full-stack architecture.",
+  "lang": "typescript",
+  "requires": [
+    "javascript"
+  ],
+  "capstone": "Build an extensible full-stack application with explicit contracts, minimal unsafe typing, automated tests and documented architecture.",
+  "projects": [
+    "Strongly typed design system",
+    "Collaborative productivity platform",
+    "Modular developer workspace"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "ts-m01",
+      "title": "Static typing",
+      "summary": "Annotations, inference and compiler configuration",
+      "lessons": [
+        "ts-m01-l01"
+      ]
+    },
+    {
+      "id": "ts-m02",
+      "title": "Type structures",
+      "summary": "Interfaces, aliases, unions and intersections",
+      "lessons": []
+    },
+    {
+      "id": "ts-m03",
+      "title": "Type safety",
+      "summary": "Narrowing, guards, unknown, never and nullability",
+      "lessons": []
+    },
+    {
+      "id": "ts-m04",
+      "title": "Generics",
+      "summary": "Reusable types, constraints and generic functions",
+      "lessons": []
+    },
+    {
+      "id": "ts-m05",
+      "title": "Advanced types",
+      "summary": "Conditional, mapped, utility and template literal types",
+      "lessons": []
+    },
+    {
+      "id": "ts-m06",
+      "title": "Application contracts",
+      "summary": "Discriminated unions, branded types and domain modelling",
+      "lessons": []
+    },
+    {
+      "id": "ts-m07",
+      "title": "Runtime validation",
+      "summary": "Schema validation and external data boundaries",
+      "lessons": []
+    },
+    {
+      "id": "ts-m08",
+      "title": "React with TypeScript",
+      "summary": "Typed components, hooks and state",
+      "lessons": []
+    },
+    {
+      "id": "ts-m09",
+      "title": "Backend architecture",
+      "summary": "Typed APIs, service layers and database models",
+      "lessons": []
+    },
+    {
+      "id": "ts-m10",
+      "title": "Framework development",
+      "summary": "Full-stack frameworks, server rendering and routing",
+      "lessons": []
+    },
+    {
+      "id": "ts-m11",
+      "title": "Package architecture",
+      "summary": "Workspaces, monorepos and libraries",
+      "lessons": []
+    },
+    {
+      "id": "ts-m12",
+      "title": "Testing",
+      "summary": "Typed mocks, integration and contract tests",
+      "lessons": []
+    },
+    {
+      "id": "ts-m13",
+      "title": "Advanced architecture",
+      "summary": "Patterns, domain separation and dependency inversion",
+      "lessons": []
+    },
+    {
+      "id": "ts-m14",
+      "title": "Production engineering",
+      "summary": "Build optimization, CI/CD and deployment",
+      "lessons": []
+    }
+  ]
+}

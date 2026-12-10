@@ -1,0 +1,93 @@
+{
+  "id": "js-m07-l01",
+  "course": "javascript",
+  "module": "js-m07",
+  "title": "Promises and async/await",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "concurrency",
+    "backend"
+  ],
+  "concept": "JavaScript runs your code on **one thread** with an **event loop**. Slow work (network, disk, timers) is started, and a callback runs later when it finishes. Nothing blocks.\n\nA **Promise** represents a value that will exist later: pending → fulfilled or rejected.\n\n`async` functions return promises; `await` pauses *that function* until the promise settles, without blocking the thread:\n\n```js\nasync function load() {\n  const res = await fetch(url);\n  return res.json();\n}\n```\n\nRun independent work **in parallel** with `Promise.all([...])`; awaiting one by one in a loop runs them sequentially. Always handle rejection with `try/catch` around `await`, or a rejected promise becomes an unhandled error.",
+  "exercises": [
+    {
+      "kind": "independent",
+      "title": "Fetch with retries",
+      "prompt": "Implement `withRetry(fn, attempts)`: call the async function `fn`; if it rejects, try again, up to `attempts` total tries. Resolve with the first success, or reject with the **last** error.",
+      "lang": "javascript",
+      "main": "ex.mjs",
+      "files": {
+        "ex.mjs": "export async function withRetry(fn, attempts) {\n  return fn();\n}\n"
+      },
+      "solution": {
+        "ex.mjs": "export async function withRetry(fn, attempts) {\n  let last;\n  for (let i = 0; i < attempts; i++) {\n    try {\n      return await fn();\n    } catch (e) {\n      last = e;\n    }\n  }\n  throw last;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { withRetry } from \"./ex.mjs\";\nlet calls = 0;\nconst flaky = async () => { calls++; if (calls < 3) throw new Error(\"fail \" + calls); return \"ok\"; };\ncheck(\"succeeds on 3rd try\", await withRetry(flaky, 5) === \"ok\" && calls === 3, `calls=${calls}`);\ncalls = 0;\ntry { await withRetry(async () => { calls++; throw new Error(\"e\" + calls); }, 2); check(\"rejects\", false, \"resolved\"); }\ncatch (e) { check(\"rejects with last error\", e.message === \"e2\" && calls === 2, `${e.message}, calls=${calls}`); }\n"
+      },
+      "hints": [
+        "Loop `attempts` times with try/catch inside.",
+        "`return await fn()` so the catch can see the rejection.",
+        "Remember the error; throw it after the loop."
+      ],
+      "id": "js-m07-l01-e1"
+    },
+    {
+      "kind": "mastery",
+      "title": "Parallel with a limit",
+      "prompt": "`mapLimit(items, limit, fn)` runs the async `fn` on every item with **at most `limit` running at once** and resolves to the results **in input order**.",
+      "lang": "javascript",
+      "main": "ex.mjs",
+      "files": {
+        "ex.mjs": "export async function mapLimit(items, limit, fn) {\n  return [];\n}\n"
+      },
+      "solution": {
+        "ex.mjs": "export async function mapLimit(items, limit, fn) {\n  const out = new Array(items.length);\n  let next = 0;\n  async function worker() {\n    while (next < items.length) {\n      const i = next++;\n      out[i] = await fn(items[i]);\n    }\n  }\n  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));\n  return out;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.mjs",
+        "code": "const check = (n, ok, m = '') => console.log(ok ? `@@PASS ${n}` : `@@FAIL ${n} :: ${m}`);\nimport { mapLimit } from \"./ex.mjs\";\nlet active = 0, peak = 0;\nconst job = async x => { active++; peak = Math.max(peak, active); await new Promise(r => setTimeout(r, 20 + (x % 3) * 10)); active--; return x * 2; };\nconst t = Date.now();\nconst r = await mapLimit([1, 2, 3, 4, 5, 6, 7, 8], 3, job);\ncheck(\"order kept\", JSON.stringify(r) === \"[2,4,6,8,10,12,14,16]\", JSON.stringify(r));\ncheck(\"limit respected\", peak <= 3, `peak ${peak}`);\ncheck(\"actually parallel\", peak >= 2 && Date.now() - t < 250, `peak ${peak}, ${Date.now() - t} ms`);\ncheck(\"empty\", (await mapLimit([], 2, job)).length === 0, \"\");\n"
+      },
+      "hints": [
+        "Start `limit` workers that each pull the next index.",
+        "Write results by index so order is preserved."
+      ],
+      "id": "js-m07-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "javascript",
+    "file": "demo.mjs",
+    "code": "const wait = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));\nlet t = Date.now();\nfor (const v of [1, 2, 3]) await wait(100, v);\nconsole.log(\"sequential\", Date.now() - t, \"ms\");\nt = Date.now();\nawait Promise.all([1, 2, 3].map(v => wait(100, v)));\nconsole.log(\"parallel\", Date.now() - t, \"ms\");\n"
+  },
+  "quiz": [
+    {
+      "q": "Three independent 1-second requests awaited one by one in a loop take about…",
+      "options": [
+        "1 s",
+        "3 s",
+        "0 s",
+        "6 s"
+      ],
+      "answer": 1,
+      "why": "Each `await` waits before the next starts. `Promise.all` would take about 1 s."
+    }
+  ],
+  "realWorld": "Rate-limited API clients, crawlers and upload queues all need bounded concurrency. Unbounded `Promise.all` over thousands of requests is a common way to get throttled or crash a service.",
+  "cards": [
+    {
+      "id": "js-m07-l01-c1",
+      "front": "Run independent promises in parallel",
+      "back": "`await Promise.all([...])`"
+    },
+    {
+      "id": "js-m07-l01-c2",
+      "front": "Where do you catch a rejected await?",
+      "back": "In a `try/catch` around the `await`."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "py-m02-l01",
+  "course": "python",
+  "module": "py-m02",
+  "title": "Decisions and loops",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "logic"
+  ],
+  "concept": "**Conditions** choose a path:\n\n```python\nif temp > 30:\n    print(\"hot\")\nelif temp > 15:\n    print(\"mild\")\nelse:\n    print(\"cold\")\n```\n\nIndentation *is* the block structure. Combine conditions with `and`, `or`, `not`.\n\n**Loops** repeat:\n\n- `for x in something:` runs once per item. `range(5)` gives 0–4; `range(1, 6)` gives 1–5.\n- `while condition:` runs until the condition is false. Make sure something inside changes it, or it never ends.\n\n`break` leaves a loop early; `continue` skips to the next round.\n\nPython 3.10+ also has `match` for pattern matching on values and shapes, covered later in this module.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "FizzBuzz, properly",
+      "prompt": "Return a list of strings for 1..n: `\"Fizz\"` for multiples of 3, `\"Buzz\"` for multiples of 5, `\"FizzBuzz\"` for both, otherwise the number as text.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def fizzbuzz(n):\n    out = []\n    for i in range(1, n + 1):\n        # decide what to append for i\n        pass\n    return out\n"
+      },
+      "solution": {
+        "ex.py": "def fizzbuzz(n):\n    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            out.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            out.append(\"Fizz\")\n        elif i % 5 == 0:\n            out.append(\"Buzz\")\n        else:\n            out.append(str(i))\n    return out\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import fizzbuzz\nr = fizzbuzz(15)\ncheck(\"length\", len(r) == 15, f\"got {len(r)} items\")\ncheck(\"3 -> Fizz\", len(r) > 2 and r[2] == \"Fizz\", repr(r[2:3]))\ncheck(\"5 -> Buzz\", len(r) > 4 and r[4] == \"Buzz\", repr(r[4:5]))\ncheck(\"15 -> FizzBuzz\", len(r) > 14 and r[14] == \"FizzBuzz\", repr(r[14:15]))\ncheck(\"7 -> '7'\", len(r) > 6 and r[6] == \"7\", repr(r[6:7]))\ncheck(\"n=0\", fizzbuzz(0) == [], \"should be empty\")\n"
+      },
+      "hints": [
+        "Check the \"both\" case first; otherwise 15 matches 3 and stops.",
+        "`i % 15 == 0` means divisible by both 3 and 5."
+      ],
+      "id": "py-m02-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "The loop that never ends",
+      "prompt": "`digits_sum(n)` should add the digits of a non-negative integer (`1234` → `10`). It hangs. Fix it. (The tests stop it after 3 seconds.)",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def digits_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n // 10\n    return total\n"
+      },
+      "solution": {
+        "ex.py": "def digits_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import digits_sum\nfor n, want in [(1234, 10), (0, 0), (9, 9), (100000, 1), (987654321, 45)]:\n    check(f\"digits_sum({n})\", digits_sum(n) == want, f\"expected {want}\")\n"
+      },
+      "hints": [
+        "A `while` loop ends only when its condition changes. Which line is supposed to change `n`?",
+        "`n // 10` computes a value and throws it away.",
+        "Assign it: `n //= 10`."
+      ],
+      "timeoutMs": 3000,
+      "id": "py-m02-l01-e2"
+    },
+    {
+      "kind": "mastery",
+      "title": "Collatz steps",
+      "prompt": "The Collatz rule: if n is even, halve it; if odd, make it 3n + 1. Implement `collatz_steps(n)` returning how many steps it takes to reach 1 (`collatz_steps(1)` is 0, `collatz_steps(6)` is 8). Must handle n up to 10⁶ quickly.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def collatz_steps(n):\n    raise NotImplementedError\n"
+      },
+      "solution": {
+        "ex.py": "def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        n = n // 2 if n % 2 == 0 else 3 * n + 1\n        steps += 1\n    return steps\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import collatz_steps\nfor n, want in [(1, 0), (2, 1), (6, 8), (7, 16), (27, 111), (837799, 524)]:\n    try:\n        got = collatz_steps(n)\n    except Exception as e:\n        got = repr(e)\n    check(f\"collatz_steps({n})\", got == want, f\"expected {want}, got {got}\")\n"
+      },
+      "hints": [
+        "Loop until n is 1, counting each step.",
+        "Use `//` for halving so n stays an int."
+      ],
+      "id": "py-m02-l01-e3"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "for n in range(1, 6):\n    if n % 2 == 0:\n        print(n, \"even\")\n    else:\n        print(n, \"odd\")\n\ntotal = 0\nwhile total < 20:\n    total += 7\nprint(\"stopped at\", total)\n"
+  },
+  "quiz": [
+    {
+      "q": "How many times does the body run?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "Forever"
+      ],
+      "answer": 1,
+      "why": "`range(1, 6)` produces 1, 2, 3, 4, 5.",
+      "code": "for i in range(1, 6):\n    print(i)"
+    },
+    {
+      "q": "What does this print?",
+      "options": [
+        "B",
+        "A then B",
+        "A",
+        "Nothing"
+      ],
+      "answer": 2,
+      "why": "Only the first true branch of an if/elif chain runs.",
+      "code": "x = 50\nif x > 10:\n    print(\"A\")\nelif x > 20:\n    print(\"B\")"
+    }
+  ],
+  "realWorld": "Every retry loop, polling loop and request handler is a loop with an exit condition. Infinite loops in production show up as a pegged CPU and a hung service; you just debugged the classic cause.",
+  "cards": [
+    {
+      "id": "py-m02-l01-c1",
+      "front": "Why check `i % 15` before `i % 3` in FizzBuzz?",
+      "back": "An if/elif chain stops at the first true branch, so the most specific case must come first."
+    },
+    {
+      "id": "py-m02-l01-c2",
+      "front": "Classic cause of a hanging while loop?",
+      "back": "The loop variable is never updated (e.g. `n // 10` instead of `n //= 10`)."
+    }
+  ]
+}

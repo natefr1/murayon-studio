@@ -1,0 +1,65 @@
+name: Academy content
+
+# Verifies every course package (validator + every reference solution passes, every starter
+# fails) and, when asked, publishes the content bundle so installed Academies update their
+# lessons without a reinstall. Publishing needs the RELEASES_TOKEN secret with Contents
+# read/write on natefr1/murayon-academy-releases.
+on:
+  push:
+    paths: ['academy-content/**', 'packages/murayon-academy/**', 'scripts/content-*.mjs']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this content to installed Academies
+        type: boolean
+        default: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            args: ''
+          - os: windows-latest
+            args: ''
+          - os: macos-latest
+            args: '--course swift --strict'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Lua (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y lua5.4 libx11-dev libxkbfile-dev libsecret-1-dev
+      - run: npm install -g typescript
+      - run: npm ci --ignore-scripts
+      - run: npm test -w @murayon/academy
+      - run: npm run content:check -- ${{ matrix.args }}
+
+  publish:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run content:bundle
+      - uses: softprops/action-gh-release@v2
+        with:
+          repository: natefr1/murayon-academy-releases
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: content
+          name: Course content
+          prerelease: true
+          files: dist/content/*

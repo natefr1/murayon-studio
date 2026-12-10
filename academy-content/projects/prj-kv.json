@@ -1,0 +1,26 @@
+{
+  "id": "prj-kv",
+  "title": "Concurrent Key-Value Database",
+  "tier": 5,
+  "langs": [
+    "rust",
+    "cpp",
+    "c"
+  ],
+  "hours": "80–150",
+  "area": "Databases",
+  "objective": "A persistent key-value store with a write-ahead log, crash recovery, concurrent clients and benchmarks.",
+  "milestones": [
+    "In-memory store and wire protocol",
+    "Write-ahead log",
+    "Crash recovery",
+    "Compaction",
+    "Concurrent client handling",
+    "Benchmarks and failure tests"
+  ],
+  "acceptance": [
+    "No acknowledged write lost after kill -9 in the recovery test",
+    "Documented consistency guarantees",
+    "Throughput and latency benchmarks with methodology"
+  ]
+}

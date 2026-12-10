@@ -1,0 +1,66 @@
+{
+  "id": "sh-m05-l01",
+  "course": "bash",
+  "module": "sh-m05",
+  "title": "Pipes and text processing",
+  "minutes": 25,
+  "diff": "intermediate",
+  "comp": [
+    "shell"
+  ],
+  "concept": "Unix tools each do one thing and connect with **pipes**: the output of one becomes the input of the next.\n\n```bash\ngrep \"ERROR\" app.log | cut -d' ' -f2 | sort | uniq -c | sort -rn | head -3\n```\n\n- `grep pattern` keeps matching lines (`-i` ignore case, `-v` invert, `-c` count).\n- `cut -d',' -f2` picks a field; `awk '{print $3}'` is the flexible version.\n- `sort`, `uniq -c` (needs sorted input), `sort -rn` numeric descending.\n- `sed 's/old/new/g'` replaces text.\n- `wc -l` counts lines.\n\n`>` writes a file, `>>` appends, `2>` redirects errors, `<` reads a file as input.",
+  "exercises": [
+    {
+      "kind": "independent",
+      "title": "Top error endpoints",
+      "prompt": "Read an access log from **standard input** (lines like `GET /api 500`) and print the endpoints that returned a 5xx status, most frequent first, formatted `count endpoint`. Ties: endpoint alphabetical.",
+      "lang": "bash",
+      "main": "main.sh",
+      "files": {
+        "main.sh": "#!/usr/bin/env bash\n# read stdin, print \"count endpoint\" for 5xx lines\n"
+      },
+      "solution": {
+        "main.sh": "#!/usr/bin/env bash\nset -euo pipefail\nawk '$3 ~ /^5/ {print $2}' | sort | uniq -c | sort -k1,1nr -k2,2 | awk '{print $1, $2}'\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "mixed",
+            "stdin": "GET /api 500\nGET /home 200\nPOST /pay 503\nGET /api 502\nGET /login 404\nPOST /pay 500\nGET /api 500\n",
+            "stdout": "3 /api\n2 /pay"
+          },
+          {
+            "name": "none",
+            "stdin": "GET /home 200\n",
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Filter with awk on the third field starting with 5.",
+        "`sort | uniq -c` counts; then sort by count descending.",
+        "`awk '{print $1, $2}'` removes uniq's padding."
+      ],
+      "id": "sh-m05-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "bash",
+    "file": "demo.sh",
+    "code": "printf '%s\\n' \"GET /home 200\" \"GET /api 500\" \"POST /api 500\" \"GET /home 200\" \"GET /login 404\" > /tmp/access.log\nawk '{print $3}' /tmp/access.log | sort | uniq -c | sort -rn\ngrep -c \" 500\" /tmp/access.log\n"
+  },
+  "realWorld": "On-call engineers triage incidents with exactly these pipelines on log files before dashboards even load.",
+  "cards": [
+    {
+      "id": "sh-m05-l01-c1",
+      "front": "Count duplicates in a stream",
+      "back": "`sort | uniq -c`"
+    },
+    {
+      "id": "sh-m05-l01-c2",
+      "front": "Append to a file instead of overwriting",
+      "back": "`>>`"
+    }
+  ]
+}

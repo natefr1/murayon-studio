@@ -1,0 +1,90 @@
+{
+  "id": "lua-m01-l01",
+  "course": "lua",
+  "module": "lua-m01",
+  "title": "Lua in ten minutes",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "scripting",
+    "logic"
+  ],
+  "concept": "Lua is a tiny, fast language built to be **embedded** in other programs: games (Roblox's Luau, LÖVE), editors (Neovim), networking (Nginx/OpenResty).\n\n- Variables are **global unless declared `local`**. Always write `local`.\n- Types: `nil`, `boolean`, `number`, `string`, `function`, `table`.\n- Only `nil` and `false` are falsy. `0` and `\"\"` are **true**.\n- Not-equal is `~=`; string concatenation is `..`.\n- Blocks end with `end`: `if x then ... elseif ... else ... end`, `for i = 1, 10 do ... end`.\n\nFunctions are values and can return **multiple results**: `local a, b = minmax(xs)`.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Clamp",
+      "prompt": "Return a module table with `clamp(x, lo, hi)` that limits `x` to the range. The file must end with `return M`.",
+      "lang": "lua",
+      "main": "ex.lua",
+      "files": {
+        "ex.lua": "local M = {}\n\nfunction M.clamp(x, lo, hi)\n  return x\nend\n\nreturn M\n"
+      },
+      "solution": {
+        "ex.lua": "local M = {}\n\nfunction M.clamp(x, lo, hi)\n  if x < lo then return lo end\n  if x > hi then return hi end\n  return x\nend\n\nreturn M\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.lua",
+        "code": "local function check(n, ok, m) if ok then print('@@PASS ' .. n) else print('@@FAIL ' .. n .. ' :: ' .. tostring(m or '')) end end\nlocal ex = dofile(\"ex.lua\")\nfor _, c in ipairs({{5, 0, 10, 5}, {-3, 0, 10, 0}, {99, 0, 10, 10}, {0.5, 0, 1, 0.5}}) do\n  local got = ex.clamp(c[1], c[2], c[3])\n  check(\"clamp(\" .. c[1] .. \")\", got == c[4], \"expected \" .. c[4] .. \", got \" .. tostring(got))\nend\n"
+      },
+      "hints": [
+        "Two comparisons, each returning early."
+      ],
+      "id": "lua-m01-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "The accidental global",
+      "prompt": "`counter.new()` should create independent counters, but they share state. Find the missing keyword.",
+      "lang": "lua",
+      "main": "ex.lua",
+      "files": {
+        "ex.lua": "local M = {}\n\nfunction M.new()\n  count = 0\n  return function()\n    count = count + 1\n    return count\n  end\nend\n\nreturn M\n"
+      },
+      "solution": {
+        "ex.lua": "local M = {}\n\nfunction M.new()\n  local count = 0\n  return function()\n    count = count + 1\n    return count\n  end\nend\n\nreturn M\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.lua",
+        "code": "local function check(n, ok, m) if ok then print('@@PASS ' .. n) else print('@@FAIL ' .. n .. ' :: ' .. tostring(m or '')) end end\nlocal ex = dofile(\"ex.lua\")\nlocal a, b = ex.new(), ex.new()\na(); a()\ncheck(\"independent\", b() == 1, \"second counter started at shared value\")\ncheck(\"no global leak\", rawget(_G, \"count\") == nil, \"count leaked into globals\")\n"
+      },
+      "hints": [
+        "Without `local`, an assignment creates a global."
+      ],
+      "id": "lua-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "lua",
+    "file": "demo.lua",
+    "code": "local function minmax(t)\n  local lo, hi = math.huge, -math.huge\n  for _, v in ipairs(t) do\n    if v < lo then lo = v end\n    if v > hi then hi = v end\n  end\n  return lo, hi\nend\n\nlocal lo, hi = minmax({4, 9, 1, 7})\nprint(lo, hi, 0 and \"zero is true\" or \"falsy\")\n"
+  },
+  "quiz": [
+    {
+      "q": "In Lua, is `0` truthy?",
+      "options": [
+        "Yes",
+        "No",
+        "Only in conditions",
+        "Error"
+      ],
+      "answer": 0,
+      "why": "Only `nil` and `false` are falsy."
+    }
+  ],
+  "realWorld": "Game studios and Roblox developers lose hours to accidental globals; tools like luacheck flag them. Multiple returns and tables are how real Lua APIs are designed.",
+  "cards": [
+    {
+      "id": "lua-m01-l01-c1",
+      "front": "Falsy values in Lua",
+      "back": "Only `nil` and `false`."
+    },
+    {
+      "id": "lua-m01-l01-c2",
+      "front": "Not-equal operator in Lua",
+      "back": "`~=`"
+    }
+  ]
+}

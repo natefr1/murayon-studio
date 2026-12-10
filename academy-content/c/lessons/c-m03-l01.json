@@ -1,0 +1,93 @@
+{
+  "id": "c-m03-l01",
+  "course": "c",
+  "module": "c-m03",
+  "title": "Strings are just bytes",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "memory",
+    "systems"
+  ],
+  "concept": "C has no string type. A string is an **array of `char` ending in a zero byte** (`'\\0'`). `\"cat\"` occupies 4 bytes.\n\nConsequences:\n\n- `strlen` walks until it finds `'\\0'`, so it is O(n).\n- If the terminator is missing, functions read past the end into other memory: a **buffer over-read**.\n- Writing past the end of an array is a **buffer overflow**, the classic security bug. C does not check bounds.\n\nRules that keep you safe: always know the buffer size, pass it with the pointer, leave room for `'\\0'`, and prefer bounded functions such as `snprintf`.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Reverse in place",
+      "prompt": "Implement `void reverse(char *s)` that reverses a null-terminated string in place, using two indexes moving toward each other.",
+      "lang": "c",
+      "main": "ex.c",
+      "files": {
+        "ex.c": "#include <string.h>\n\nvoid reverse(char *s) {\n    size_t n = strlen(s);\n    (void)n;\n    /* swap s[i] and s[j] while i < j */\n}\n"
+      },
+      "solution": {
+        "ex.c": "#include <string.h>\n\nvoid reverse(char *s) {\n    size_t n = strlen(s);\n    if (n == 0) return;\n    for (size_t i = 0, j = n - 1; i < j; i++, j--) {\n        char t = s[i];\n        s[i] = s[j];\n        s[j] = t;\n    }\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.c",
+        "code": "#include <stdio.h>\n#define CHECK(n, ok, ...) do { if (ok) printf(\"@@PASS %s\\n\", n); else { printf(\"@@FAIL %s :: \", n); printf(__VA_ARGS__); printf(\"\\n\"); } } while (0)\n#include <string.h>\n#include \"ex.c\"\nstatic void t(const char *in, const char *want) { char b[64]; strcpy(b, in); reverse(b); char nm[80]; snprintf(nm, sizeof nm, \"reverse(\\\"%s\\\")\", in); CHECK(nm, strcmp(b, want) == 0, \"expected \\\"%s\\\", got \\\"%s\\\"\", want, b); }\nint main(void) { t(\"abc\", \"cba\"); t(\"ab\", \"ba\"); t(\"a\", \"a\"); t(\"\", \"\"); t(\"racecar\", \"racecar\"); t(\"MURAYON\", \"NOYARUM\"); return 0; }\n"
+      },
+      "hints": [
+        "Start i at 0 and j at n - 1.",
+        "Careful: if n is 0, `n - 1` wraps around for unsigned `size_t`. Return early."
+      ],
+      "id": "c-m03-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Off by one",
+      "prompt": "`copy_upper` should copy `src` into `dst` in upper case. `dst` has room for `cap` bytes including the terminator; if `src` is too long it must be truncated, never overflow. One test crashes or corrupts memory. Fix it.",
+      "lang": "c",
+      "main": "ex.c",
+      "files": {
+        "ex.c": "#include <ctype.h>\n#include <stddef.h>\n\nvoid copy_upper(char *dst, size_t cap, const char *src) {\n    size_t i = 0;\n    for (; src[i] != '\\0' && i <= cap; i++) {\n        dst[i] = (char)toupper((unsigned char)src[i]);\n    }\n    dst[i] = '\\0';\n}\n"
+      },
+      "solution": {
+        "ex.c": "#include <ctype.h>\n#include <stddef.h>\n\nvoid copy_upper(char *dst, size_t cap, const char *src) {\n    if (cap == 0) return;\n    size_t i = 0;\n    for (; src[i] != '\\0' && i + 1 < cap; i++) {\n        dst[i] = (char)toupper((unsigned char)src[i]);\n    }\n    dst[i] = '\\0';\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.c",
+        "code": "#include <stdio.h>\n#define CHECK(n, ok, ...) do { if (ok) printf(\"@@PASS %s\\n\", n); else { printf(\"@@FAIL %s :: \", n); printf(__VA_ARGS__); printf(\"\\n\"); } } while (0)\n#include <string.h>\n#include \"ex.c\"\nint main(void) {\n    char buf[8]; char guard[4] = \"OK!\";\n    struct { char b[6]; char canary[4]; } s; memcpy(s.canary, \"XYZ\", 4);\n    copy_upper(buf, sizeof buf, \"abc\"); CHECK(\"short string\", strcmp(buf, \"ABC\") == 0, \"got %s\", buf);\n    copy_upper(s.b, sizeof s.b, \"overflowing\"); CHECK(\"truncates\", strcmp(s.b, \"OVERF\") == 0, \"got %.6s\", s.b);\n    CHECK(\"no overflow\", memcmp(s.canary, \"XYZ\", 4) == 0, \"wrote past the buffer\");\n    CHECK(\"exact fit\", (copy_upper(buf, 4, \"abc\"), strcmp(buf, \"ABC\") == 0), \"got %s\", buf);\n    (void)guard; return 0;\n}\n"
+      },
+      "hints": [
+        "How many characters fit if the buffer has `cap` bytes and you need a terminator?",
+        "`i <= cap` lets i reach cap, then `dst[cap]` is written: one past the end.",
+        "Stop when `i + 1 == cap`."
+      ],
+      "id": "c-m03-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "c",
+    "file": "demo.c",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[] = \"cat\";\n    printf(\"sizeof=%zu strlen=%zu\\n\", sizeof word, strlen(word));\n    for (size_t i = 0; i <= strlen(word); i++) printf(\"%d \", word[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "How many bytes does `char s[] = \"hello\";` use?",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "Depends on the CPU"
+      ],
+      "answer": 1,
+      "why": "Five characters plus the terminating zero byte."
+    }
+  ],
+  "realWorld": "Buffer overflows in C string handling are behind a large share of historic security vulnerabilities. Code review in C/C++ shops checks every buffer for size and terminator.",
+  "cards": [
+    {
+      "id": "c-m03-l01-c1",
+      "front": "How does C mark the end of a string?",
+      "back": "A zero byte `\\0` after the last character."
+    },
+    {
+      "id": "c-m03-l01-c2",
+      "front": "Room needed to store n characters as a C string?",
+      "back": "n + 1 bytes."
+    }
+  ]
+}

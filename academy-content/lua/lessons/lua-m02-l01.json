@@ -1,0 +1,56 @@
+{
+  "id": "lua-m02-l01",
+  "course": "lua",
+  "module": "lua-m02",
+  "title": "Tables are everything",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "collections",
+    "scripting"
+  ],
+  "concept": "Lua has one data structure: the **table**. It is an array, a dictionary, an object and a module.\n\n- Array part: `local t = {10, 20, 30}`; indexes start at **1**; `#t` is the length.\n- Dictionary part: `local p = {name = \"Ava\", hp = 100}`; access with `p.name` or `p[\"name\"]`.\n- Iterate arrays with `ipairs` (in order), dictionaries with `pairs` (any order).\n- `table.insert(t, v)`, `table.remove(t)`, `table.sort(t, cmp)`.\n\nSetting a key to `nil` removes it. Avoid holes in arrays (`{1, nil, 3}`): `#t` becomes unreliable.",
+  "exercises": [
+    {
+      "kind": "independent",
+      "title": "Leaderboard",
+      "prompt": "`M.top(players, n)` takes an array of `{name=..., score=...}` tables and returns an array of the top `n` **names** by score (ties: alphabetical). Don't modify the input.",
+      "lang": "lua",
+      "main": "ex.lua",
+      "files": {
+        "ex.lua": "local M = {}\n\nfunction M.top(players, n)\n  return {}\nend\n\nreturn M\n"
+      },
+      "solution": {
+        "ex.lua": "local M = {}\n\nfunction M.top(players, n)\n  local copy = {}\n  for i, p in ipairs(players) do copy[i] = p end\n  table.sort(copy, function(a, b)\n    if a.score ~= b.score then return a.score > b.score end\n    return a.name < b.name\n  end)\n  local out = {}\n  for i = 1, math.min(n, #copy) do out[i] = copy[i].name end\n  return out\nend\n\nreturn M\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.lua",
+        "code": "local function check(n, ok, m) if ok then print('@@PASS ' .. n) else print('@@FAIL ' .. n .. ' :: ' .. tostring(m or '')) end end\nlocal ex = dofile(\"ex.lua\")\nlocal ps = {{name=\"zed\", score=50}, {name=\"amy\", score=90}, {name=\"bob\", score=50}, {name=\"cat\", score=70}}\nlocal r = ex.top(ps, 3)\ncheck(\"top 3\", table.concat(r, \",\") == \"amy,cat,bob\", table.concat(r, \",\"))\ncheck(\"input untouched\", ps[1].name == \"zed\", \"input was reordered\")\ncheck(\"n larger than list\", #ex.top(ps, 10) == 4, \"\")\n"
+      },
+      "hints": [
+        "Copy the array first; `table.sort` sorts in place.",
+        "The comparator returns true when `a` should come first."
+      ],
+      "id": "lua-m02-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "lua",
+    "file": "demo.lua",
+    "code": "local inventory = {}\nfor _, item in ipairs({\"sword\", \"potion\", \"potion\", \"shield\"}) do\n  inventory[item] = (inventory[item] or 0) + 1\nend\nlocal names = {}\nfor k in pairs(inventory) do table.insert(names, k) end\ntable.sort(names)\nfor _, k in ipairs(names) do print(k, inventory[k]) end\n"
+  },
+  "realWorld": "Game state, configs, save files and mod APIs are tables. Sorting with a custom comparator is how every leaderboard and inventory UI works.",
+  "cards": [
+    {
+      "id": "lua-m02-l01-c1",
+      "front": "First index of a Lua array",
+      "back": "1"
+    },
+    {
+      "id": "lua-m02-l01-c2",
+      "front": "`ipairs` vs `pairs`",
+      "back": "`ipairs` walks 1..n in order; `pairs` visits every key in no set order."
+    }
+  ]
+}

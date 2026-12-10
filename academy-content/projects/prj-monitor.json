@@ -1,0 +1,25 @@
+{
+  "id": "prj-monitor",
+  "title": "System Monitoring Platform",
+  "tier": 3,
+  "langs": [
+    "python",
+    "rust",
+    "bash"
+  ],
+  "hours": "15–30",
+  "area": "Infrastructure",
+  "objective": "Collect CPU, memory, disk and process metrics, store a history, alert on thresholds and show a live view.",
+  "milestones": [
+    "Collectors",
+    "Storage with retention",
+    "Threshold alerts",
+    "Live CLI or web view",
+    "Tests with fake metrics"
+  ],
+  "acceptance": [
+    "Collector overhead under 2% CPU",
+    "Alerts fire and clear correctly in tests",
+    "Retention keeps disk use bounded"
+  ]
+}

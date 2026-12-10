@@ -1,0 +1,135 @@
+{
+  "id": "javascript",
+  "code": "MA-JS100–500",
+  "title": "JavaScript — Web and Application Engineering",
+  "short": "JavaScript",
+  "track": "language",
+  "hours": 140,
+  "summary": "The language of the web from the event loop up: DOM, async, Node.js, React, testing, web security and performance.",
+  "lang": "javascript",
+  "requires": [
+    "html",
+    "css"
+  ],
+  "capstone": "Build an interactive full-stack application without relying on a step-by-step tutorial.",
+  "projects": [
+    "Browser-based collaborative code editor",
+    "Real-time messaging platform",
+    "Interactive data visualization workspace"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "js-m01",
+      "title": "JavaScript essentials",
+      "summary": "Variables, primitive types, operators and coercion",
+      "lessons": [
+        "js-m01-l01"
+      ]
+    },
+    {
+      "id": "js-m02",
+      "title": "Control flow",
+      "summary": "Conditions, loops and exceptions",
+      "lessons": []
+    },
+    {
+      "id": "js-m03",
+      "title": "Functions",
+      "summary": "Scope, closures, arrow and higher-order functions",
+      "lessons": []
+    },
+    {
+      "id": "js-m04",
+      "title": "Objects",
+      "summary": "Literals, prototypes, classes and inheritance",
+      "lessons": []
+    },
+    {
+      "id": "js-m05",
+      "title": "Collections",
+      "summary": "Arrays, maps, sets and transformations",
+      "lessons": []
+    },
+    {
+      "id": "js-m06",
+      "title": "Browser programming",
+      "summary": "DOM, events, forms and browser APIs",
+      "lessons": []
+    },
+    {
+      "id": "js-m07",
+      "title": "Asynchronous programming",
+      "summary": "Promises, async/await and the event loop",
+      "lessons": [
+        "js-m07-l01"
+      ]
+    },
+    {
+      "id": "js-m08",
+      "title": "Networking",
+      "summary": "Fetch, HTTP, WebSockets and streaming",
+      "lessons": []
+    },
+    {
+      "id": "js-m09",
+      "title": "Modules",
+      "summary": "Imports, exports, npm and dependencies",
+      "lessons": []
+    },
+    {
+      "id": "js-m10",
+      "title": "Node.js",
+      "summary": "Filesystems, processes, streams and servers",
+      "lessons": []
+    },
+    {
+      "id": "js-m11",
+      "title": "Frontend architecture",
+      "summary": "Components, state management and routing",
+      "lessons": []
+    },
+    {
+      "id": "js-m12",
+      "title": "React",
+      "summary": "Hooks, rendering behaviour and reusable components",
+      "lessons": []
+    },
+    {
+      "id": "js-m13",
+      "title": "Interactive interfaces",
+      "summary": "Canvas, animation and browser graphics",
+      "lessons": []
+    },
+    {
+      "id": "js-m14",
+      "title": "Backend services",
+      "summary": "REST APIs, databases and authentication",
+      "lessons": []
+    },
+    {
+      "id": "js-m15",
+      "title": "Testing",
+      "summary": "Unit, component, integration and end-to-end tests",
+      "lessons": []
+    },
+    {
+      "id": "js-m16",
+      "title": "Web security",
+      "summary": "XSS, CSRF, injection, permissions and cookies",
+      "lessons": []
+    },
+    {
+      "id": "js-m17",
+      "title": "Performance",
+      "summary": "Rendering, memory leaks, loading and bundles",
+      "lessons": []
+    },
+    {
+      "id": "js-m18",
+      "title": "Production web applications",
+      "summary": "Accessibility, deployment and monitoring",
+      "lessons": []
+    }
+  ]
+}

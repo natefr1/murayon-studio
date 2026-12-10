@@ -1,0 +1,80 @@
+{
+  "id": "dbg-m01-l01",
+  "course": "debugging",
+  "module": "dbg-m01",
+  "title": "A method, not guessing",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "debugging"
+  ],
+  "concept": "Debugging is a loop. Skipping steps is why it takes hours.\n\n1. **Reproduce** reliably. Write down the exact input and the observed vs expected output.\n2. **Isolate**: shrink the input and the code until the smallest case that still fails.\n3. **Hypothesise** one specific cause.\n4. **Verify** with evidence: a print, a breakpoint, an assertion. Not \"it looks right\".\n5. **Fix the cause**, not the symptom.\n6. **Prevent**: add a regression test that fails before the fix and passes after.\n\nRead the whole error message and stack trace from the bottom frame you own. The line it names is where it *noticed* the problem, which may be after where it *started*.",
+  "exercises": [
+    {
+      "kind": "debug",
+      "title": "The median is wrong",
+      "prompt": "`median(xs)` returns wrong answers for some lists. Reproduce with a small case, find the cause, fix it. (The input list must not be modified.)",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def median(xs):\n    n = len(xs)\n    mid = n // 2\n    if n % 2 == 1:\n        return xs[mid]\n    return (xs[mid - 1] + xs[mid]) / 2\n"
+      },
+      "solution": {
+        "ex.py": "def median(xs):\n    s = sorted(xs)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import median\nimport statistics\nfor xs in [[1, 2, 3], [3, 1, 2], [4, 1, 3, 2], [5], [10, -1]]:\n    orig = list(xs)\n    got = median(xs)\n    check(f\"median({orig})\", got == statistics.median(orig), f\"expected {statistics.median(orig)}, got {got}\")\n    check(f\"unchanged {orig}\", xs == orig, \"input was modified\")\n"
+      },
+      "hints": [
+        "Try `[1, 2, 3]` and `[3, 1, 2]`. Same numbers, different answers?",
+        "A median needs sorted data.",
+        "`sorted(xs)` returns a new list; `xs.sort()` would modify the caller's list."
+      ],
+      "id": "dbg-m01-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Inventory goes negative",
+      "prompt": "`Inventory.remove` should refuse to remove more than is in stock (raise `ValueError`) and leave stock unchanged. A customer just bought stock that didn't exist. Reproduce, fix, and keep the error message.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "class Inventory:\n    def __init__(self):\n        self.stock = {}\n\n    def add(self, item, n):\n        self.stock[item] = self.stock.get(item, 0) + n\n\n    def remove(self, item, n):\n        self.stock[item] = self.stock.get(item, 0) - n\n        if self.stock[item] < 0:\n            raise ValueError(f\"not enough {item}\")\n"
+      },
+      "solution": {
+        "ex.py": "class Inventory:\n    def __init__(self):\n        self.stock = {}\n\n    def add(self, item, n):\n        self.stock[item] = self.stock.get(item, 0) + n\n\n    def remove(self, item, n):\n        have = self.stock.get(item, 0)\n        if n > have:\n            raise ValueError(f\"not enough {item}\")\n        self.stock[item] = have - n\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import Inventory\ninv = Inventory(); inv.add(\"turbo\", 2)\ninv.remove(\"turbo\", 1)\ncheck(\"normal remove\", inv.stock[\"turbo\"] == 1, \"\")\ntry:\n    inv.remove(\"turbo\", 5); check(\"raises\", False, \"no error\")\nexcept ValueError as e:\n    check(\"raises\", \"not enough turbo\" in str(e), str(e))\ncheck(\"stock unchanged after failure\", inv.stock.get(\"turbo\") == 1, f\"stock is {inv.stock.get('turbo')}\")\ntry:\n    inv.remove(\"seal\", 1)\nexcept ValueError:\n    pass\ncheck(\"unknown item not created\", inv.stock.get(\"seal\", 0) == 0, f\"stock is {inv.stock.get('seal')}\")\n"
+      },
+      "hints": [
+        "The error is raised, so why is stock still wrong afterwards?",
+        "The state is changed *before* the check.",
+        "Validate first, then mutate."
+      ],
+      "id": "dbg-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "def average(xs):\n    assert len(xs) > 0, \"average() of empty list\"\n    return sum(xs) / len(xs)\n\ntry:\n    average([])\nexcept AssertionError as e:\n    print(\"caught early:\", e)\n"
+  },
+  "realWorld": "\"Validate, then mutate\" is the same principle as database transactions: a failed operation must leave no partial change behind.",
+  "cards": [
+    {
+      "id": "dbg-m01-l01-c1",
+      "front": "Six steps of debugging",
+      "back": "Reproduce, isolate, hypothesise, verify, fix the cause, add a regression test."
+    },
+    {
+      "id": "dbg-m01-l01-c2",
+      "front": "Order for state changes that can fail",
+      "back": "Validate first, then mutate."
+    }
+  ]
+}

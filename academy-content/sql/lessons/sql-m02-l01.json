@@ -1,0 +1,113 @@
+{
+  "id": "sql-m02-l01",
+  "course": "sql",
+  "module": "sql-m02",
+  "title": "SELECT, WHERE, ORDER BY",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "sql"
+  ],
+  "concept": "SQL describes **what** you want; the database decides how to get it.\n\n```sql\nSELECT name, city\nFROM customers\nWHERE city = 'Houston'\nORDER BY name\nLIMIT 10;\n```\n\n- `SELECT` picks columns (`*` for all; avoid it in real code).\n- `WHERE` filters rows: `=`, `<>`, `<`, `BETWEEN`, `IN (...)`, `LIKE 'A%'`.\n- `NULL` means \"unknown\": compare with `IS NULL` / `IS NOT NULL`, never `= NULL`.\n- `ORDER BY col DESC` sorts; `LIMIT` caps rows.\n\nLogical order matters: FROM → WHERE → SELECT → ORDER BY → LIMIT.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Big orders",
+      "prompt": "Tables: `customers(id, name, city)` and `orders(id, customer_id, total, placed)`.\n\nReturn `id` and `total` of orders with a total of **at least 50**, highest total first.",
+      "lang": "sql",
+      "main": "query.sql",
+      "files": {
+        "query.sql": "-- SELECT ... FROM orders WHERE ... ORDER BY ...\nSELECT 1;\n"
+      },
+      "solution": {
+        "query.sql": "SELECT id, total FROM orders WHERE total >= 50 ORDER BY total DESC;\n"
+      },
+      "test": {
+        "kind": "sql",
+        "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total REAL NOT NULL, placed TEXT NOT NULL);\nINSERT INTO customers VALUES (1, 'Ava', 'Houston'), (2, 'Matthew', 'Austin'), (3, 'Jonathan', 'Houston'), (4, 'Lena', NULL);\nINSERT INTO orders VALUES (1, 1, 120.0, '2026-11-01'), (2, 1, 80.5, '2026-11-20'), (3, 2, 300.0, '2026-11-05'), (4, 3, 15.0, '2026-12-01'), (5, 2, 45.0, '2026-12-02');\n",
+        "expect": [
+          [
+            3,
+            300.0
+          ],
+          [
+            1,
+            120.0
+          ],
+          [
+            2,
+            80.5
+          ]
+        ],
+        "ordered": true
+      },
+      "hints": [
+        "`WHERE total >= 50`",
+        "`ORDER BY total DESC`"
+      ],
+      "id": "sql-m02-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Missing data",
+      "prompt": "List the names of customers whose `city` is unknown or who live in Austin, alphabetically.",
+      "lang": "sql",
+      "main": "query.sql",
+      "files": {
+        "query.sql": "SELECT name FROM customers;\n"
+      },
+      "solution": {
+        "query.sql": "SELECT name FROM customers WHERE city IS NULL OR city = 'Austin' ORDER BY name;\n"
+      },
+      "test": {
+        "kind": "sql",
+        "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total REAL NOT NULL, placed TEXT NOT NULL);\nINSERT INTO customers VALUES (1, 'Ava', 'Houston'), (2, 'Matthew', 'Austin'), (3, 'Jonathan', 'Houston'), (4, 'Lena', NULL);\nINSERT INTO orders VALUES (1, 1, 120.0, '2026-11-01'), (2, 1, 80.5, '2026-11-20'), (3, 2, 300.0, '2026-11-05'), (4, 3, 15.0, '2026-12-01'), (5, 2, 45.0, '2026-12-02');\n",
+        "expect": [
+          [
+            "Lena"
+          ],
+          [
+            "Matthew"
+          ]
+        ],
+        "ordered": true
+      },
+      "hints": [
+        "`IS NULL`, not `= NULL`.",
+        "Combine with `OR`."
+      ],
+      "id": "sql-m02-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "sql",
+    "file": "query.sql",
+    "code": "SELECT name, city FROM customers WHERE city IS NOT NULL ORDER BY city, name;"
+  },
+  "quiz": [
+    {
+      "q": "Which finds customers with no city?",
+      "options": [
+        "WHERE city = NULL",
+        "WHERE city IS NULL",
+        "WHERE city = ''",
+        "WHERE NOT city"
+      ],
+      "answer": 1,
+      "why": "Any comparison with NULL using `=` is unknown, so no rows match. Use `IS NULL`."
+    }
+  ],
+  "realWorld": "Most production incidents involving \"missing\" data trace back to NULL handling. Every analytics and backend job is built from these clauses.",
+  "cards": [
+    {
+      "id": "sql-m02-l01-c1",
+      "front": "Test for NULL in SQL",
+      "back": "`IS NULL` / `IS NOT NULL`"
+    },
+    {
+      "id": "sql-m02-l01-c2",
+      "front": "Logical order of a SELECT",
+      "back": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT"
+    }
+  ]
+}

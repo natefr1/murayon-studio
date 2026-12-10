@@ -1,0 +1,44 @@
+{
+  "id": "svl-m06-l01",
+  "course": "svl",
+  "module": "svl-m06",
+  "title": "Typed functions in SVL",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "functions",
+    "language-design"
+  ],
+  "concept": "SVL functions declare their parameter and return types, so the checker can reject wrong calls before anything runs:\n\n```\nfunction add(a: Int, b: Int) -> Int: {\n    return a + b\n}\n```\n\nCompare the same function across languages: Python infers at runtime, C++ and Rust check at compile time like SVL, JavaScript does not check at all.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Add two numbers",
+      "prompt": "Read two integers and print their sum using a typed `add` function.",
+      "lang": "svl",
+      "main": "main.svl",
+      "files": {
+        "main.svl": "function add(a: Int, b: Int) -> Int: {\n    return 0\n}\n"
+      },
+      "solution": {
+        "main.svl": "function add(a: Int, b: Int) -> Int: {\n    return a + b\n}\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "sum",
+            "stdin": "2\n3\n",
+            "stdout": "5"
+          }
+        ]
+      },
+      "hints": [
+        "Return `a + b`."
+      ],
+      "id": "svl-m06-l01-e1"
+    }
+  ],
+  "needs": "both",
+  "draft": true
+}

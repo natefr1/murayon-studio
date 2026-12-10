@@ -1,0 +1,28 @@
+{
+  "id": "prj-os",
+  "title": "Educational Operating System",
+  "tier": 6,
+  "langs": [
+    "c",
+    "rust"
+  ],
+  "hours": "250–500",
+  "area": "Systems engineering",
+  "objective": "A bootable educational kernel in a virtual machine with memory management, scheduling, system calls, a filesystem and a basic shell.",
+  "milestones": [
+    "Boot to a kernel entry point in QEMU",
+    "Interrupts and timer",
+    "Physical and virtual memory management",
+    "Preemptive scheduler",
+    "System calls and user mode",
+    "Simple filesystem",
+    "Shell running user programs"
+  ],
+  "acceptance": [
+    "Boots in QEMU from a reproducible build",
+    "Runs two user processes concurrently",
+    "Kernel survives a faulting user process",
+    "Design document for each subsystem"
+  ],
+  "flagship": true
+}

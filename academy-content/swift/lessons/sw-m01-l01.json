@@ -1,0 +1,69 @@
+{
+  "id": "sw-m01-l01",
+  "course": "swift",
+  "module": "sw-m01",
+  "title": "let, var and type safety",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "types",
+    "mobile"
+  ],
+  "concept": "Swift prefers constants: `let name = \"Ava\"` cannot change; `var score = 0` can. The compiler warns when a `var` is never mutated.\n\nTypes are inferred but strict: `Int`, `Double`, `String`, `Bool`. Swift never converts numbers implicitly, so `Int + Double` is an error until you write `Double(count)`.\n\nString interpolation: `\"\\(name) scored \\(score)\"`.\n\nSwift is **value-oriented**: `String`, `Array` and `Dictionary` are structs, so assigning copies them (efficiently, copy-on-write). Changing a copy never changes the original.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Average safely",
+      "prompt": "Implement `func average(_ xs: [Int]) -> Double` returning the mean, or `0` for an empty array.",
+      "lang": "swift",
+      "main": "ex.swift",
+      "files": {
+        "ex.swift": "func average(_ xs: [Int]) -> Double {\n    return -1\n}\n"
+      },
+      "solution": {
+        "ex.swift": "func average(_ xs: [Int]) -> Double {\n    if xs.isEmpty { return 0 }\n    return Double(xs.reduce(0, +)) / Double(xs.count)\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "main.swift",
+        "code": "func check(_ n: String, _ ok: Bool, _ m: String = \"\") { print(ok ? \"@@PASS \\(n)\" : \"@@FAIL \\(n) :: \\(m)\") }\ncheck(\"simple\", average([1, 2, 3, 4]) == 2.5, \"\\(average([1, 2, 3, 4]))\")\ncheck(\"empty\", average([]) == 0, \"\\(average([]))\")\ncheck(\"negative\", average([-2, 2]) == 0, \"\")\n"
+      },
+      "hints": [
+        "Convert both sides to `Double` before dividing.",
+        "Check `isEmpty` first."
+      ],
+      "id": "sw-m01-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "swift",
+    "file": "main.swift",
+    "code": "let name = \"Ava\"\nvar scores = [80, 95, 70]\nvar copy = scores\ncopy.append(100)\nlet avg = Double(scores.reduce(0, +)) / Double(scores.count)\nprint(\"\\(name): \\(scores.count) scores, copy has \\(copy.count), average \\(avg)\")\n"
+  },
+  "quiz": [
+    {
+      "q": "`var a = [1]; var b = a; b.append(2)` — what is `a`?",
+      "options": [
+        "[1]",
+        "[1, 2]",
+        "Error",
+        "[2]"
+      ],
+      "answer": 0,
+      "why": "Arrays are value types; `b` is an independent copy."
+    }
+  ],
+  "realWorld": "Value semantics are why SwiftUI state is predictable: views receive copies, so one screen cannot silently mutate another's data.",
+  "cards": [
+    {
+      "id": "sw-m01-l01-c1",
+      "front": "Constant vs variable in Swift",
+      "back": "`let` vs `var`."
+    },
+    {
+      "id": "sw-m01-l01-c2",
+      "front": "Are Swift arrays value or reference types?",
+      "back": "Value types (copy-on-write)."
+    }
+  ]
+}

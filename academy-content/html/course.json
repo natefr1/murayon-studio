@@ -1,0 +1,70 @@
+{
+  "id": "html",
+  "code": "MA-HTML100–300",
+  "title": "HTML — Semantic Web Engineering",
+  "short": "HTML",
+  "track": "language",
+  "hours": 35,
+  "summary": "Accessible, semantic structure: the foundation every interface is built on.",
+  "lang": "html",
+  "capstone": "A fully accessible website with complex forms, semantic structure and a meaningful content hierarchy.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "html-m01",
+      "title": "Web foundations",
+      "summary": "Browsers, documents and HTML structure",
+      "lessons": []
+    },
+    {
+      "id": "html-m02",
+      "title": "Text and content",
+      "summary": "Headings, paragraphs, lists and links",
+      "lessons": []
+    },
+    {
+      "id": "html-m03",
+      "title": "Semantic structure",
+      "summary": "Sections, navigation, articles and landmarks",
+      "lessons": [
+        "html-m03-l01"
+      ]
+    },
+    {
+      "id": "html-m04",
+      "title": "Media",
+      "summary": "Images, audio, video and responsive assets",
+      "lessons": []
+    },
+    {
+      "id": "html-m05",
+      "title": "Forms",
+      "summary": "Inputs, labels, validation and submission",
+      "lessons": []
+    },
+    {
+      "id": "html-m06",
+      "title": "Accessibility",
+      "summary": "Screen readers, keyboard navigation and ARIA",
+      "lessons": []
+    },
+    {
+      "id": "html-m07",
+      "title": "Web metadata",
+      "summary": "Metadata, social previews and SEO",
+      "lessons": []
+    },
+    {
+      "id": "html-m08",
+      "title": "Advanced structure",
+      "summary": "Templates, custom elements and embeds",
+      "lessons": []
+    },
+    {
+      "id": "html-m09",
+      "title": "Professional auditing",
+      "summary": "Validation, accessibility and maintainability",
+      "lessons": []
+    }
+  ]
+}

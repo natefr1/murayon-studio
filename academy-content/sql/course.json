@@ -1,0 +1,114 @@
+{
+  "id": "sql",
+  "code": "MA-SQL100–500",
+  "title": "SQL — Database Engineering",
+  "short": "SQL",
+  "track": "language",
+  "hours": 90,
+  "summary": "Querying, modelling and optimizing relational data: joins, windows, transactions, indexes, PostgreSQL and injection-proof access.",
+  "lang": "sql",
+  "capstone": "Design and optimize a database, demonstrate transactional correctness and explain the trade-offs behind its schema and indexes.",
+  "projects": [
+    "Simulated financial transaction ledger",
+    "High-volume analytics database",
+    "Multi-tenant application database"
+  ],
+  "note": "Exercises run on SQLite through Node (node:sqlite). The PostgreSQL module uses a local PostgreSQL when installed.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "sql-m01",
+      "title": "Databases",
+      "summary": "Relational models, tables, rows and schemas",
+      "lessons": []
+    },
+    {
+      "id": "sql-m02",
+      "title": "Query fundamentals",
+      "summary": "SELECT, WHERE, ORDER BY and LIMIT",
+      "lessons": [
+        "sql-m02-l01"
+      ]
+    },
+    {
+      "id": "sql-m03",
+      "title": "Data manipulation",
+      "summary": "INSERT, UPDATE, DELETE and constraints",
+      "lessons": []
+    },
+    {
+      "id": "sql-m04",
+      "title": "Aggregation",
+      "summary": "GROUP BY, HAVING and aggregate functions",
+      "lessons": []
+    },
+    {
+      "id": "sql-m05",
+      "title": "Joins",
+      "summary": "Inner, outer, cross and self joins",
+      "lessons": [
+        "sql-m05-l01"
+      ]
+    },
+    {
+      "id": "sql-m06",
+      "title": "Advanced queries",
+      "summary": "Subqueries, CTEs and recursive queries",
+      "lessons": []
+    },
+    {
+      "id": "sql-m07",
+      "title": "Analytical SQL",
+      "summary": "Window functions, ranking and transformations",
+      "lessons": []
+    },
+    {
+      "id": "sql-m08",
+      "title": "Database modelling",
+      "summary": "Relationships, normalization and schema design",
+      "lessons": []
+    },
+    {
+      "id": "sql-m09",
+      "title": "Transactions",
+      "summary": "ACID, isolation, locking and concurrency",
+      "lessons": []
+    },
+    {
+      "id": "sql-m10",
+      "title": "Indexing",
+      "summary": "B-trees, composite indexes and selection",
+      "lessons": []
+    },
+    {
+      "id": "sql-m11",
+      "title": "Query optimization",
+      "summary": "Execution plans and tuning",
+      "lessons": []
+    },
+    {
+      "id": "sql-m12",
+      "title": "PostgreSQL",
+      "summary": "Functions, views, JSON and advanced features",
+      "lessons": []
+    },
+    {
+      "id": "sql-m13",
+      "title": "Database security",
+      "summary": "Permissions, parameterized queries and injection",
+      "lessons": []
+    },
+    {
+      "id": "sql-m14",
+      "title": "Database operations",
+      "summary": "Backups, replication and migrations",
+      "lessons": []
+    },
+    {
+      "id": "sql-m15",
+      "title": "Large-scale databases",
+      "summary": "Partitioning, caching and consistency trade-offs",
+      "lessons": []
+    }
+  ]
+}

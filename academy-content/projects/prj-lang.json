@@ -1,0 +1,31 @@
+{
+  "id": "prj-lang",
+  "title": "Create a Programming Language",
+  "tier": 6,
+  "langs": [
+    "rust",
+    "cpp",
+    "python",
+    "svl"
+  ],
+  "hours": "200–500",
+  "area": "Language engineering",
+  "objective": "Design a language specification and build a lexer, parser, type checker, interpreter or compiler, standard library, CLI and editor integration.",
+  "milestones": [
+    "Specification with grammar",
+    "Lexer with error recovery",
+    "Parser producing an AST",
+    "Type checker",
+    "Interpreter or bytecode VM",
+    "Standard library",
+    "CLI and test runner",
+    "Syntax highlighting / language server"
+  ],
+  "acceptance": [
+    "Test suite of example programs with expected output",
+    "Helpful errors with line and column",
+    "Benchmarks against a reference implementation",
+    "Language reference document"
+  ],
+  "flagship": true
+}

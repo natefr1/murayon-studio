@@ -1,0 +1,92 @@
+{
+  "id": "java-m01-l01",
+  "course": "java",
+  "module": "java-m01",
+  "title": "From source to the JVM",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "systems",
+    "oop"
+  ],
+  "concept": "Java code lives in **classes**. A file `Main.java` holds `public class Main`, and the program starts at `public static void main(String[] args)`.\n\n`javac` compiles `.java` source to **bytecode** (`.class` files). The **JVM** loads that bytecode, interprets it, and compiles hot paths to machine code just in time. The same `.class` files run on any OS with a JVM: \"write once, run anywhere\".\n\nJava is statically typed: `int count = 3;`, `String name = \"Ava\";`, `double price = 9.5;`. `var` lets the compiler infer a local type, which is still fixed.\n\nPrimitives (`int`, `long`, `double`, `boolean`, `char`) hold values directly; everything else is an **object reference**. Compare strings with `.equals()`, never `==` (which compares references).",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Grade calculator",
+      "prompt": "Complete `Grades.letter(int score)`: 90+ → `\"A\"`, 80+ → `\"B\"`, 70+ → `\"C\"`, 60+ → `\"D\"`, else `\"F\"`. Scores outside 0–100 throw `IllegalArgumentException`.",
+      "lang": "java",
+      "main": "Grades.java",
+      "files": {
+        "Grades.java": "public class Grades {\n    public static String letter(int score) {\n        return \"\";\n    }\n}\n"
+      },
+      "solution": {
+        "Grades.java": "public class Grades {\n    public static String letter(int score) {\n        if (score < 0 || score > 100) throw new IllegalArgumentException(\"score out of range: \" + score);\n        if (score >= 90) return \"A\";\n        if (score >= 80) return \"B\";\n        if (score >= 70) return \"C\";\n        if (score >= 60) return \"D\";\n        return \"F\";\n    }\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "Test.java",
+        "code": "public class Test {\n    static void check(String n, boolean ok, String m) { System.out.println(ok ? \"@@PASS \" + n : \"@@FAIL \" + n + \" :: \" + m); }\n    public static void main(String[] a) {\n        int[] s = {100, 90, 89, 75, 60, 59, 0};\n        String[] w = {\"A\", \"A\", \"B\", \"C\", \"D\", \"F\", \"F\"};\n        for (int i = 0; i < s.length; i++) { String g = Grades.letter(s[i]); check(\"letter(\" + s[i] + \")\", w[i].equals(g), \"expected \" + w[i] + \", got \" + g); }\n        try { Grades.letter(101); check(\"rejects 101\", false, \"no exception\"); } catch (IllegalArgumentException e) { check(\"rejects 101\", true, \"\"); }\n        try { Grades.letter(-1); check(\"rejects -1\", false, \"no exception\"); } catch (IllegalArgumentException e) { check(\"rejects -1\", true, \"\"); }\n    }\n}\n"
+      },
+      "hints": [
+        "Validate the range first and `throw new IllegalArgumentException(...)`.",
+        "Check from the highest grade down so each `if` can return."
+      ],
+      "id": "java-m01-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Strings that look equal",
+      "prompt": "`Login.matches` should return true when the typed username equals the stored one, ignoring surrounding spaces. It fails for real input. Fix it.",
+      "lang": "java",
+      "main": "Login.java",
+      "files": {
+        "Login.java": "public class Login {\n    public static boolean matches(String stored, String typed) {\n        return stored == typed.trim();\n    }\n}\n"
+      },
+      "solution": {
+        "Login.java": "public class Login {\n    public static boolean matches(String stored, String typed) {\n        return stored.equals(typed.trim());\n    }\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "Test.java",
+        "code": "public class Test {\n    static void check(String n, boolean ok, String m) { System.out.println(ok ? \"@@PASS \" + n : \"@@FAIL \" + n + \" :: \" + m); }\n    public static void main(String[] a) {\n        check(\"spaces\", Login.matches(\"nathan\", \"  nathan \"), \"should match\");\n        check(\"built at runtime\", Login.matches(\"ava\", new StringBuilder(\"av\").append(\"a\").toString()), \"should match\");\n        check(\"different\", !Login.matches(\"ava\", \"eva\"), \"should not match\");\n    }\n}\n"
+      },
+      "hints": [
+        "`trim()` creates a new String object.",
+        "`==` asks \"same object?\", not \"same text?\"."
+      ],
+      "id": "java-m01-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "java",
+    "file": "Main.java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"hi\");\n        String b = \"hi\";\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        var total = 0L;\n        for (int i = 1; i <= 10; i++) total += i;\n        System.out.println(\"Sum: \" + total);\n    }\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "`a == b` for two different String objects with the same text returns?",
+      "options": [
+        "true",
+        "false",
+        "Compile error",
+        "Depends on the OS"
+      ],
+      "answer": 1,
+      "why": "`==` compares references. Use `a.equals(b)` for content."
+    }
+  ],
+  "realWorld": "String `==` bugs pass simple tests (literals are interned) and fail on real input from users, files or networks, which is exactly how they reach production.",
+  "cards": [
+    {
+      "id": "java-m01-l01-c1",
+      "front": "Compare two Java strings by content",
+      "back": "`a.equals(b)` (never `==`)."
+    },
+    {
+      "id": "java-m01-l01-c2",
+      "front": "What does javac produce?",
+      "back": "JVM bytecode in `.class` files."
+    }
+  ]
+}

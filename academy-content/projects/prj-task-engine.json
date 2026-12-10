@@ -1,0 +1,38 @@
+{
+  "id": "prj-task-engine",
+  "title": "Distributed Task Processing Engine",
+  "tier": 5,
+  "langs": [
+    "rust",
+    "python"
+  ],
+  "hours": "80–120",
+  "area": "Distributed systems",
+  "objective": "Build a system that receives, schedules and executes asynchronous jobs across multiple worker processes, with no silent loss of acknowledged work.",
+  "milestones": [
+    "Design the architecture and wire protocol",
+    "Implement a persistent task queue",
+    "Develop concurrent worker processes",
+    "Implement retries and failure recovery",
+    "Add a real-time monitoring interface",
+    "Write integration and load tests",
+    "Benchmark against the defined workload",
+    "Package and deploy the system",
+    "Complete a technical architecture review"
+  ],
+  "acceptance": [
+    "No silent loss of acknowledged tasks during defined worker-failure tests",
+    "Configurable retry policies and task timeouts",
+    "Documented concurrency and delivery guarantees",
+    "Reproducible performance benchmarks",
+    "Automated tests covering normal operation and failure scenarios"
+  ],
+  "stretch": [
+    "Priority queues and fair scheduling across tenants",
+    "Exactly-once effects through idempotency keys"
+  ],
+  "requires": [
+    "python"
+  ],
+  "flagship": true
+}

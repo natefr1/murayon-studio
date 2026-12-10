@@ -1,0 +1,95 @@
+{
+  "id": "lua",
+  "code": "MA-LUA100–400",
+  "title": "Lua — Game and Embedded Scripting",
+  "short": "Lua",
+  "track": "language",
+  "hours": 65,
+  "summary": "Tables, metatables and coroutines, then embedding Lua in host applications and building scriptable games and mods.",
+  "lang": "lua",
+  "capstone": "Develop a host application or game system that exposes an extensible, controlled Lua scripting API.",
+  "projects": [
+    "Scriptable game engine",
+    "NPC behaviour framework",
+    "Game-modding toolkit"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "lua-m01",
+      "title": "Lua fundamentals",
+      "summary": "Variables, types, expressions and control flow",
+      "lessons": [
+        "lua-m01-l01"
+      ]
+    },
+    {
+      "id": "lua-m02",
+      "title": "Tables",
+      "summary": "Arrays, dictionaries and flexible structures",
+      "lessons": [
+        "lua-m02-l01"
+      ]
+    },
+    {
+      "id": "lua-m03",
+      "title": "Functions",
+      "summary": "Closures, variadic arguments and multiple returns",
+      "lessons": []
+    },
+    {
+      "id": "lua-m04",
+      "title": "Metatables",
+      "summary": "Metamethods, prototypes and custom behaviour",
+      "lessons": []
+    },
+    {
+      "id": "lua-m05",
+      "title": "Modules",
+      "summary": "Packages, libraries and organization",
+      "lessons": []
+    },
+    {
+      "id": "lua-m06",
+      "title": "Coroutines",
+      "summary": "Cooperative execution and scheduling",
+      "lessons": []
+    },
+    {
+      "id": "lua-m07",
+      "title": "Game programming",
+      "summary": "Game loops, physics, entities and input",
+      "lessons": []
+    },
+    {
+      "id": "lua-m08",
+      "title": "Game AI",
+      "summary": "Finite-state machines and behaviour systems",
+      "lessons": []
+    },
+    {
+      "id": "lua-m09",
+      "title": "Embedded scripting",
+      "summary": "Host integration and the C API",
+      "lessons": []
+    },
+    {
+      "id": "lua-m10",
+      "title": "Sandboxing",
+      "summary": "Resource limits and controlled execution",
+      "lessons": []
+    },
+    {
+      "id": "lua-m11",
+      "title": "Optimization",
+      "summary": "Garbage collection, profiling and LuaJIT",
+      "lessons": []
+    },
+    {
+      "id": "lua-m12",
+      "title": "Game ecosystems",
+      "summary": "Lua vs Luau, modding and engine scripting",
+      "lessons": []
+    }
+  ]
+}

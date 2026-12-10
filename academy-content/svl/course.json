@@ -1,0 +1,145 @@
+{
+  "id": "svl",
+  "code": "MA-SVL100–600",
+  "title": "SVL — Official SVL Language Academy",
+  "short": "SVL",
+  "track": "language",
+  "hours": 100,
+  "summary": "The official course for SVL (Sovel Language): from first program to native compilation, interop and language engineering. Built against the pinned SVL 0.8.7 toolchain.",
+  "lang": "svl",
+  "capstone": "Build and document an SVL application or library, verified on the pinned toolchain, with tests and an interpreter-vs-native performance analysis.",
+  "projects": [
+    "SVL Developer Toolkit",
+    "SVL Scientific Workspace",
+    "SVL Desktop Application",
+    "SVL Native Benchmark Suite",
+    "SVL Library Development",
+    "SVL Compiler Laboratory"
+  ],
+  "note": "SVL lessons are verified against the pinned SVL 0.8.7 toolchain before they are published. Set the SVL path in Toolchains. Interpreter-only and native-only features are labelled.",
+  "version": 1,
+  "modules": [
+    {
+      "id": "svl-m01",
+      "title": "Introduction to SVL",
+      "summary": "Philosophy, language architecture and toolchain",
+      "lessons": []
+    },
+    {
+      "id": "svl-m02",
+      "title": "Environment setup",
+      "summary": "Installing SVL, CLI commands and editor integration",
+      "lessons": []
+    },
+    {
+      "id": "svl-m03",
+      "title": "Syntax",
+      "summary": "Declarations, expressions, make, var and comments",
+      "lessons": []
+    },
+    {
+      "id": "svl-m04",
+      "title": "Data types",
+      "summary": "Int, Float, Bool, strings and type behaviour",
+      "lessons": []
+    },
+    {
+      "id": "svl-m05",
+      "title": "Control flow",
+      "summary": "Conditions, loops and paired iteration",
+      "lessons": []
+    },
+    {
+      "id": "svl-m06",
+      "title": "Functions",
+      "summary": "Typed parameters, return values and reusable logic",
+      "lessons": [
+        "svl-m06-l01"
+      ]
+    },
+    {
+      "id": "svl-m07",
+      "title": "Collections",
+      "summary": "Lists, maps, sets and supported operations",
+      "lessons": []
+    },
+    {
+      "id": "svl-m08",
+      "title": "Strings",
+      "summary": "Interpolation and string manipulation",
+      "lessons": []
+    },
+    {
+      "id": "svl-m09",
+      "title": "Object-oriented programming",
+      "summary": "Classes, inheritance and constructs",
+      "lessons": []
+    },
+    {
+      "id": "svl-m10",
+      "title": "Modules",
+      "summary": "Native SVL modules and organization",
+      "lessons": []
+    },
+    {
+      "id": "svl-m11",
+      "title": "Python interoperability",
+      "summary": "Importing supported Python libraries (interpreter only)",
+      "lessons": []
+    },
+    {
+      "id": "svl-m12",
+      "title": "Application development",
+      "summary": "App Studio APIs and event-driven interfaces",
+      "lessons": []
+    },
+    {
+      "id": "svl-m13",
+      "title": "Runtime behaviour",
+      "summary": "Execution, waiting, error reporting and debugging",
+      "lessons": []
+    },
+    {
+      "id": "svl-m14",
+      "title": "Native compilation",
+      "summary": "Native backend, supported operations and limits",
+      "lessons": []
+    },
+    {
+      "id": "svl-m15",
+      "title": "Native memory and collections",
+      "summary": "Bounds checking and fixed-list operations",
+      "lessons": []
+    },
+    {
+      "id": "svl-m16",
+      "title": "Foreign interfaces",
+      "summary": "Explicit C-ABI interoperability",
+      "lessons": []
+    },
+    {
+      "id": "svl-m17",
+      "title": "Performance",
+      "summary": "Benchmarking interpreter vs native",
+      "lessons": []
+    },
+    {
+      "id": "svl-m18",
+      "title": "Packaging",
+      "summary": "Building, validating and distributing applications",
+      "lessons": []
+    },
+    {
+      "id": "svl-m19",
+      "title": "Language engineering",
+      "summary": "Parsing, type checking, runtime and compiler architecture",
+      "lessons": []
+    },
+    {
+      "id": "svl-m20",
+      "title": "SVL ecosystem development",
+      "summary": "Libraries, tooling, documentation and contributions",
+      "lessons": []
+    }
+  ]
+}

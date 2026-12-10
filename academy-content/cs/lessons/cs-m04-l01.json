@@ -1,0 +1,79 @@
+{
+  "id": "cs-m04-l01",
+  "course": "cs",
+  "module": "cs-m04",
+  "title": "Stacks and queues",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "dsa"
+  ],
+  "concept": "Two structures defined by **which item comes out next**:\n\n- **Stack** (LIFO): last in, first out. Push and pop at one end. Function calls, undo history, matching brackets, DFS.\n- **Queue** (FIFO): first in, first out. Requests waiting to be served, BFS, print jobs.\n\nIn Python a `list` is a fine stack (`append` / `pop`), but `list.pop(0)` is O(n). Use `collections.deque` for queues: `append` / `popleft` are O(1).\n\nA **priority queue** pops the smallest (or most urgent) item first; Python's `heapq` provides one.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Balanced brackets",
+      "prompt": "`balanced(s)` returns True if every `()`, `[]`, `{}` in `s` is closed in the right order. Other characters are ignored.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def balanced(s):\n    stack = []\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    # push openers; on a closer, the top must be its opener\n    return False\n"
+      },
+      "solution": {
+        "ex.py": "def balanced(s):\n    stack = []\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for c in s:\n        if c in \"([{\":\n            stack.append(c)\n        elif c in pairs:\n            if not stack or stack.pop() != pairs[c]:\n                return False\n    return not stack\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import balanced\nfor s, want in [(\"()\", True), (\"([]{})\", True), (\"([)]\", False), (\"((\", False), (\"\", True), (\")(\", False), (\"f(a[0]) { return; }\", True)]:\n    check(f\"balanced({s!r})\", balanced(s) is want, f\"expected {want}\")\n"
+      },
+      "hints": [
+        "Push every opener.",
+        "On a closer, the stack must be non-empty and its top must match.",
+        "At the end the stack must be empty."
+      ],
+      "id": "cs-m04-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Rolling window queue",
+      "prompt": "Implement class `RecentCounter` with `ping(t)` that records a request at time `t` (ms, increasing) and returns how many requests happened in `[t - 3000, t]`. Must be O(1) amortized per ping.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "class RecentCounter:\n    def __init__(self):\n        pass\n\n    def ping(self, t):\n        return 0\n"
+      },
+      "solution": {
+        "ex.py": "from collections import deque\n\nclass RecentCounter:\n    def __init__(self):\n        self.q = deque()\n\n    def ping(self, t):\n        self.q.append(t)\n        while self.q[0] < t - 3000:\n            self.q.popleft()\n        return len(self.q)\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nimport time\ndef timed(f, *a):\n    t = time.perf_counter(); r = f(*a); return r, time.perf_counter() - t\n\nfrom ex import RecentCounter\nrc = RecentCounter()\ncheck(\"sequence\", [rc.ping(t) for t in [1, 100, 3001, 3002]] == [1, 2, 3, 3], \"\")\nrc = RecentCounter()\ndef many():\n    for t in range(0, 600000, 3): rc.ping(t)\n    return rc.ping(600000)\nr, dt = timed(many)\ncheck(\"200k pings fast\", r == 1001 and dt < 2.0, f\"{r} in {dt:.2f}s\")\n"
+      },
+      "hints": [
+        "Keep timestamps in a deque.",
+        "Drop from the left while the oldest is too old."
+      ],
+      "id": "cs-m04-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "from collections import deque\nstack = []\nfor c in \"abc\": stack.append(c)\nprint(stack.pop(), stack.pop())\nq = deque([\"req1\", \"req2\"])\nq.append(\"req3\")\nprint(q.popleft(), list(q))\n"
+  },
+  "realWorld": "Rate limiters, sliding-window metrics and job schedulers are queues. Undo/redo and expression parsers are stacks.",
+  "cards": [
+    {
+      "id": "cs-m04-l01-c1",
+      "front": "LIFO or FIFO: a queue?",
+      "back": "FIFO."
+    },
+    {
+      "id": "cs-m04-l01-c2",
+      "front": "O(1) queue in Python",
+      "back": "`collections.deque` with `append`/`popleft`."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prj-chat",
+  "title": "Real-Time Messaging Platform",
+  "tier": 4,
+  "langs": [
+    "typescript",
+    "javascript"
+  ],
+  "hours": "40–80",
+  "area": "Full-stack",
+  "objective": "Rooms, presence, message history and delivery receipts over WebSockets, with authentication and tests.",
+  "milestones": [
+    "Auth and accounts",
+    "WebSocket protocol",
+    "Rooms and history",
+    "Presence",
+    "Delivery receipts",
+    "End-to-end tests",
+    "Deployment"
+  ],
+  "acceptance": [
+    "Messages ordered per room",
+    "Reconnect resumes without duplicates",
+    "XSS-safe rendering",
+    "Deployed and reachable"
+  ]
+}

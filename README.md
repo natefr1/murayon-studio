@@ -24,6 +24,10 @@ Tests: `npm test` · License check: `npm run licenses` · Installers: `npm run p
 ```
 applications/electron   Desktop product (Theia + Electron)
 applications/browser    Same app as a browser build, for CI and UI inspection
+applications/academy    MURAYON Academy desktop app (docs/academy.md)
+packages/murayon-base   Shared themes, brand mark, OTA updater (Studio + Academy)
+packages/murayon-academy Academy extension: lessons, runner, progress, projects, tutor
+academy-content/        Academy course packages
 packages/murayon-core   MURAYON extension: design system, workspaces, project system,
                         compute monitor, agent interfaces
 docs/                   Architecture, decisions, specs, roadmap
@@ -46,3 +50,4 @@ scripts/                Build helpers, license audit
 | [Third-party licensing](docs/licensing.md) | License review and obligations |
 | [OTA updates](docs/updates.md) | Update feed, settings, shipping a release |
 | [Roadmap](docs/roadmap.md) | Phases and the next milestone |
+| [MURAYON Academy](docs/academy.md) | The coding-academy app built on the Studio platform |

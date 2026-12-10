@@ -1,0 +1,117 @@
+{
+  "id": "cpp-m05-l01",
+  "course": "cpp",
+  "module": "cpp-m05",
+  "title": "Understanding pointers",
+  "minutes": 25,
+  "diff": "intermediate",
+  "comp": [
+    "memory"
+  ],
+  "concept": "A **pointer** stores the memory address of another object. Instead of holding the value, it tells the program *where* the value lives.\n\n- `&x` takes the address of `x`.\n- `int* p = &x;` declares a pointer to int.\n- `*p` **dereferences**: reads or writes the object at that address.\n\nWriting through `*p` changes `x` itself, because they are the same memory.\n\nA pointer can be **null** (`nullptr`), pointing nowhere. Dereferencing null, or a pointer to memory that has been freed (**dangling**), is **undefined behaviour**: the program may crash, or worse, keep running with corrupted data.\n\nModern C++ uses references and smart pointers for most jobs; raw pointers remain for non-owning, nullable links and for talking to C APIs.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Find the maximum by pointer",
+      "prompt": "Implement `const int* max_elem(const int* data, std::size_t n)` returning a pointer to the largest element, or `nullptr` when `n` is 0.",
+      "lang": "cpp",
+      "main": "ex.cpp",
+      "files": {
+        "ex.cpp": "#include <cstddef>\n\nconst int* max_elem(const int* data, std::size_t n) {\n    return nullptr;\n}\n"
+      },
+      "solution": {
+        "ex.cpp": "#include <cstddef>\n\nconst int* max_elem(const int* data, std::size_t n) {\n    if (n == 0) return nullptr;\n    const int* best = data;\n    for (std::size_t i = 1; i < n; i++) {\n        if (data[i] > *best) best = data + i;\n    }\n    return best;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.cpp",
+        "code": "#include <iostream>\n#define CHECK(n, ok, msg) do { if (ok) std::cout << \"@@PASS \" << n << \"\\n\"; else std::cout << \"@@FAIL \" << n << \" :: \" << msg << \"\\n\"; } while (0)\n#include \"ex.cpp\"\nint main() {\n    int a[] = {3, 9, 2, 9, 1};\n    const int* m = max_elem(a, 5);\n    CHECK(\"finds 9\", m && *m == 9, (m ? *m : -1));\n    CHECK(\"first max\", m == a + 1, \"should point at index 1, got index \" << (m ? m - a : -1));\n    CHECK(\"empty\", max_elem(a, 0) == nullptr, \"expected nullptr\");\n    int one[] = {-5};\n    CHECK(\"single\", max_elem(one, 1) == one, \"\");\n}\n"
+      },
+      "hints": [
+        "Keep a pointer to the best element so far.",
+        "`data + i` is the address of element i.",
+        "Use `>` (not `>=`) to keep the first maximum."
+      ],
+      "id": "cpp-m05-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "The dangling pointer",
+      "prompt": "`make_greeting` returns a pointer into memory that no longer exists after the function returns. Sometimes it \"works\", which is what makes this bug dangerous. Change it to return a `std::string` by value and update `main` accordingly. The test checks the output.",
+      "lang": "cpp",
+      "main": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <string>\n\nconst char* make_greeting(const std::string& name) {\n    std::string s = \"Hello, \" + name;\n    return s.c_str();\n}\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    const char* g = make_greeting(name);\n    std::string filler(200, 'x');\n    std::cout << g << \"\\n\";\n}\n"
+      },
+      "solution": {
+        "main.cpp": "#include <iostream>\n#include <string>\n\nstd::string make_greeting(const std::string& name) {\n    return \"Hello, \" + name;\n}\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::string g = make_greeting(name);\n    std::cout << g << \"\\n\";\n}\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "long name",
+            "stdin": "Nathan Muraya of MURAYON Corporation, Houston, Texas\n",
+            "stdout": "Hello, Nathan Muraya of MURAYON Corporation, Houston, Texas"
+          },
+          {
+            "name": "short",
+            "stdin": "Ava\n",
+            "stdout": "Hello, Ava"
+          }
+        ]
+      },
+      "hints": [
+        "`s` is destroyed when the function returns. What does `c_str()` point into?",
+        "Return the string itself; C++ moves it out efficiently."
+      ],
+      "id": "cpp-m05-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "cpp",
+    "file": "demo.cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int number = 42;\n    int* ptr = &number;\n    *ptr = 100;\n    std::cout << number << \"\\n\";\n    std::cout << (ptr == &number) << \"\\n\";\n}\n"
+  },
+  "walk": [
+    {
+      "code": "int* ptr = &number;",
+      "note": "`ptr` holds the address of `number`."
+    },
+    {
+      "code": "*ptr = 100;",
+      "note": "Writes 100 into the memory `ptr` points at, which *is* `number`."
+    },
+    {
+      "code": "std::cout << number;",
+      "note": "Prints 100."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What will this program output?",
+      "options": [
+        "42",
+        "100",
+        "The memory address",
+        "Compilation error"
+      ],
+      "answer": 1,
+      "why": "`ptr` points at `number`, so writing `*ptr = 100` changes `number`.",
+      "code": "int number = 42;\nint* ptr = &number;\n*ptr = 100;\nstd::cout << number;"
+    }
+  ],
+  "realWorld": "Dangling pointers and use-after-free are among the most exploited bug classes in C++ software, which is why the industry pushes RAII, smart pointers and sanitizers (ASan) in CI.",
+  "cards": [
+    {
+      "id": "cpp-m05-l01-c1",
+      "front": "`*p = 5;` does what?",
+      "back": "Writes 5 into the object p points at."
+    },
+    {
+      "id": "cpp-m05-l01-c2",
+      "front": "Why is returning `s.c_str()` of a local string wrong?",
+      "back": "The string is destroyed at return; the pointer dangles (undefined behaviour)."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "prj-original",
+  "title": "Original Flagship (your own problem)",
+  "tier": 6,
+  "langs": [
+    "python",
+    "cpp",
+    "rust",
+    "typescript",
+    "svl",
+    "c",
+    "java",
+    "swift"
+  ],
+  "hours": "200+",
+  "area": "Original",
+  "objective": "Choose a real problem, write the spec yourself, and build it. Your own projects (SVL, MURAYON Studio, JARED components) qualify. The Academy acts as reviewer.",
+  "milestones": [
+    "Problem statement and users",
+    "Specification with acceptance criteria",
+    "Architecture and decision records",
+    "Implementation milestones you define",
+    "Tests and benchmarks",
+    "Release",
+    "Portfolio defense with the AI interviewer"
+  ],
+  "acceptance": [
+    "Spec written before implementation",
+    "Every acceptance criterion demonstrated",
+    "You can explain every important piece of code"
+  ],
+  "flagship": true,
+  "original": true
+}

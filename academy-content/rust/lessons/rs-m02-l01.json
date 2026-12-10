@@ -1,0 +1,91 @@
+{
+  "id": "rs-m02-l01",
+  "course": "rust",
+  "module": "rs-m02",
+  "title": "Variables, types and expressions",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "types"
+  ],
+  "concept": "Rust variables are **immutable by default**: `let x = 5;` cannot change. Opt in with `let mut x = 5;`. This makes accidental mutation a compile error.\n\nTypes are inferred but fixed: `i32` (default integer), `u64`, `f64`, `bool`, `char`, `String`/`&str`. Annotate when needed: `let n: u64 = 10;`.\n\nAlmost everything is an **expression** that produces a value. `if` returns a value; a block's last expression (no semicolon) is its value:\n\n```rust\nlet parity = if n % 2 == 0 { \"even\" } else { \"odd\" };\nfn square(x: i32) -> i32 { x * x }   // no `return` needed\n```\n\nInteger overflow panics in debug builds instead of silently wrapping. Use `checked_add`, `wrapping_add` or a wider type when overflow is possible.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Fahrenheit converter",
+      "prompt": "Implement `pub fn to_celsius(f: f64) -> f64` using C = (F − 32) × 5/9. Use an expression body (no `return`).",
+      "lang": "rust",
+      "main": "ex.rs",
+      "files": {
+        "ex.rs": "pub fn to_celsius(f: f64) -> f64 {\n    0.0\n}\n"
+      },
+      "solution": {
+        "ex.rs": "pub fn to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.rs",
+        "code": "#[path = \"ex.rs\"]\nmod ex;\nfn check(n: &str, ok: bool, m: impl std::fmt::Display) { if ok { println!(\"@@PASS {}\", n) } else { println!(\"@@FAIL {} :: {}\", n, m) } }\nfn main() {\n    for (f, c) in [(32.0, 0.0), (212.0, 100.0), (-40.0, -40.0), (98.6, 37.0)] {\n        let got = ex::to_celsius(f);\n        check(&format!(\"to_celsius({f})\"), (got - c).abs() < 1e-9, format!(\"expected {c}, got {got}\"));\n    }\n}\n"
+      },
+      "hints": [
+        "`5 / 9` with integers is 0. Use `5.0 / 9.0`."
+      ],
+      "id": "rs-m02-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Safe sum",
+      "prompt": "Implement `pub fn safe_sum(xs: &[u32]) -> Option<u32>` returning `Some(total)` or `None` if the sum overflows `u32`.",
+      "lang": "rust",
+      "main": "ex.rs",
+      "files": {
+        "ex.rs": "pub fn safe_sum(xs: &[u32]) -> Option<u32> {\n    None\n}\n"
+      },
+      "solution": {
+        "ex.rs": "pub fn safe_sum(xs: &[u32]) -> Option<u32> {\n    let mut total: u32 = 0;\n    for &x in xs {\n        total = total.checked_add(x)?;\n    }\n    Some(total)\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.rs",
+        "code": "#[path = \"ex.rs\"]\nmod ex;\nfn check(n: &str, ok: bool, m: impl std::fmt::Display) { if ok { println!(\"@@PASS {}\", n) } else { println!(\"@@FAIL {} :: {}\", n, m) } }\nfn main() {\n    check(\"small\", ex::safe_sum(&[1, 2, 3]) == Some(6), format!(\"{:?}\", ex::safe_sum(&[1, 2, 3])));\n    check(\"empty\", ex::safe_sum(&[]) == Some(0), format!(\"{:?}\", ex::safe_sum(&[])));\n    check(\"overflow\", ex::safe_sum(&[u32::MAX, 1]) == None, format!(\"{:?}\", ex::safe_sum(&[u32::MAX, 1])));\n    check(\"exact max\", ex::safe_sum(&[u32::MAX - 1, 1]) == Some(u32::MAX), \"\");\n}\n"
+      },
+      "hints": [
+        "`checked_add` returns an `Option`.",
+        "The `?` operator returns `None` early from a function that returns `Option`."
+      ],
+      "id": "rs-m02-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "rust",
+    "file": "demo.rs",
+    "code": "fn square(x: i64) -> i64 { x * x }\n\nfn main() {\n    let mut total = 0;\n    for i in 1..=5 {\n        total += square(i);\n    }\n    let size = if total > 50 { \"big\" } else { \"small\" };\n    println!(\"{total} is {size}\");\n    println!(\"{:?}\", 250u8.checked_add(10));\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "What happens here?",
+      "options": [
+        "Prints 6",
+        "Compile error: x is immutable",
+        "Runtime panic",
+        "Prints 5"
+      ],
+      "answer": 1,
+      "why": "Variables are immutable unless declared `mut`.",
+      "code": "let x = 5;\nx = 6;\nprintln!(\"{x}\");"
+    }
+  ],
+  "realWorld": "Immutable-by-default and checked arithmetic are why Rust is used for infrastructure where silent overflow would be a security bug (browsers, kernels, crypto, payments).",
+  "cards": [
+    {
+      "id": "rs-m02-l01-c1",
+      "front": "Make a Rust variable mutable",
+      "back": "`let mut x = 5;`"
+    },
+    {
+      "id": "rs-m02-l01-c2",
+      "front": "Value of a block?",
+      "back": "Its last expression, written without a semicolon."
+    }
+  ]
+}

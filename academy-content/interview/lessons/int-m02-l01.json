@@ -1,0 +1,47 @@
+{
+  "id": "int-m02-l01",
+  "course": "interview",
+  "module": "int-m02",
+  "title": "Hash map pattern",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "algorithms",
+    "dsa"
+  ],
+  "concept": "**Signal**: the brute force compares every pair (O(n²)), and the question is really \"have I seen something that complements this?\" or \"how many of each?\".\n\n**Move**: one pass, storing what you've seen in a dict or set: value → index, value → count, key → group.\n\nTalk through it in an interview:\n\n1. State the brute force and its cost.\n2. Name what you'd need to look up instantly.\n3. Choose the key and value of the map.\n4. Walk an example, then the edge cases (empty, duplicates, negatives).\n5. State final complexity: O(n) time, O(n) space.",
+  "exercises": [
+    {
+      "kind": "mastery",
+      "title": "Longest consecutive run",
+      "prompt": "Given unsorted integers, return the length of the longest run of consecutive values (`[100, 4, 200, 1, 3, 2]` → 4 for 1,2,3,4). Must be O(n): sorting is too slow for the hidden test.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def longest_run(nums):\n    return 0\n"
+      },
+      "solution": {
+        "ex.py": "def longest_run(nums):\n    s = set(nums)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            y = x\n            while y + 1 in s:\n                y += 1\n            best = max(best, y - x + 1)\n    return best\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nimport time\ndef timed(f, *a):\n    t = time.perf_counter(); r = f(*a); return r, time.perf_counter() - t\n\nfrom ex import longest_run\ncheck(\"example\", longest_run([100, 4, 200, 1, 3, 2]) == 4, \"\")\ncheck(\"empty\", longest_run([]) == 0, \"\")\ncheck(\"dups\", longest_run([1, 2, 2, 3]) == 3, \"\")\nimport random\nbig = list(range(1000000)); random.seed(1); random.shuffle(big)\nr, dt = timed(longest_run, big)\ncheck(\"1e6 fast\", r == 1000000 and dt < 2.5, f\"{dt:.2f}s\")\n"
+      },
+      "hints": [
+        "Put everything in a set.",
+        "Only start counting from numbers that begin a run (x - 1 not in the set)."
+      ],
+      "timeoutMs": 10000,
+      "id": "int-m02-l01-e1"
+    }
+  ],
+  "realWorld": "Most \"easy/medium\" interview questions are hash-map problems in disguise. Explaining the brute force first, then the improvement, is what interviewers score.",
+  "cards": [
+    {
+      "id": "int-m02-l01-c1",
+      "front": "Hash map pattern signal",
+      "back": "Brute force checks pairs; you need instant \"seen before?\" or counts."
+    }
+  ]
+}

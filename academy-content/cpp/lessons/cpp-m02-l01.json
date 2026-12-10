@@ -1,0 +1,93 @@
+{
+  "id": "cpp-m02-l01",
+  "course": "cpp",
+  "module": "cpp-m02",
+  "title": "Types, references and const",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "types",
+    "memory"
+  ],
+  "concept": "C++ is statically typed: every variable has a type fixed at compile time. `auto` lets the compiler deduce it, but it is still fixed.\n\nPassing to functions:\n\n- **By value** `void f(std::string s)` copies the argument.\n- **By reference** `void f(std::string& s)` gives the function the caller's object itself; changes are visible outside.\n- **By const reference** `void f(const std::string& s)` avoids the copy *and* promises not to modify it. This is the default for anything bigger than a few bytes.\n\n`const` is a contract checked by the compiler. Mark everything you don't intend to change as `const`; it catches bugs and documents intent.\n\nPrefer `std::string` and `std::vector` over raw arrays: they know their size and free their memory automatically.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Swap through references",
+      "prompt": "Implement `void swap_ints(int& a, int& b)` so the caller's variables are exchanged.",
+      "lang": "cpp",
+      "main": "ex.cpp",
+      "files": {
+        "ex.cpp": "void swap_ints(int& a, int& b) {\n    // exchange a and b\n}\n"
+      },
+      "solution": {
+        "ex.cpp": "void swap_ints(int& a, int& b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.cpp",
+        "code": "#include <iostream>\n#define CHECK(n, ok, msg) do { if (ok) std::cout << \"@@PASS \" << n << \"\\n\"; else std::cout << \"@@FAIL \" << n << \" :: \" << msg << \"\\n\"; } while (0)\n#include \"ex.cpp\"\nint main() { int x = 3, y = 9; swap_ints(x, y); CHECK(\"swapped\", x == 9 && y == 3, \"x=\" << x << \" y=\" << y); int z = 5; swap_ints(z, z); CHECK(\"same var\", z == 5, \"z=\" << z); }\n"
+      },
+      "hints": [
+        "References alias the caller's variables.",
+        "You need a temporary to hold one value."
+      ],
+      "id": "cpp-m02-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Average without surprises",
+      "prompt": "Implement `double average(const std::vector<int>& v)` returning the mean, or `0.0` for an empty vector. Watch out: summing large ints can overflow `int`.",
+      "lang": "cpp",
+      "main": "ex.cpp",
+      "files": {
+        "ex.cpp": "#include <vector>\n\ndouble average(const std::vector<int>& v) {\n    return -1;\n}\n"
+      },
+      "solution": {
+        "ex.cpp": "#include <vector>\n\ndouble average(const std::vector<int>& v) {\n    if (v.empty()) return 0.0;\n    long long sum = 0;\n    for (int x : v) sum += x;\n    return static_cast<double>(sum) / static_cast<double>(v.size());\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.cpp",
+        "code": "#include <iostream>\n#define CHECK(n, ok, msg) do { if (ok) std::cout << \"@@PASS \" << n << \"\\n\"; else std::cout << \"@@FAIL \" << n << \" :: \" << msg << \"\\n\"; } while (0)\n#include <cmath>\n#include <climits>\n#include \"ex.cpp\"\nint main() {\n    CHECK(\"simple\", std::fabs(average({1, 2, 3, 4}) - 2.5) < 1e-9, average({1, 2, 3, 4}));\n    CHECK(\"empty\", average({}) == 0.0, average({}));\n    CHECK(\"big values\", std::fabs(average({INT_MAX, INT_MAX}) - INT_MAX) < 1, average({INT_MAX, INT_MAX}));\n    CHECK(\"negatives\", std::fabs(average({-4, 4, -2}) - (-2.0/3)) < 1e-9, average({-4, 4, -2}));\n}\n"
+      },
+      "hints": [
+        "Sum into a `long long`.",
+        "Integer division truncates: convert to `double` before dividing.",
+        "Handle the empty case first; dividing by zero is undefined for ints."
+      ],
+      "id": "cpp-m02-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "cpp",
+    "file": "demo.cpp",
+    "code": "#include <iostream>\n#include <string>\n\nvoid shout(std::string& s) { s += \"!\"; }\nstd::size_t len(const std::string& s) { return s.size(); }\n\nint main() {\n    std::string word = \"hello\";\n    shout(word);\n    std::cout << word << \" \" << len(word) << \"\\n\";\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "Best signature for a function that only reads a large vector?",
+      "options": [
+        "void f(std::vector<int> v)",
+        "void f(std::vector<int>& v)",
+        "void f(const std::vector<int>& v)",
+        "void f(std::vector<int>* v)"
+      ],
+      "answer": 2,
+      "why": "Const reference: no copy, and the compiler stops accidental modification."
+    }
+  ],
+  "realWorld": "Pass-by-const-reference is the first thing C++ reviewers look for in performance-sensitive code: an accidental copy of a large container in a hot loop is a classic regression.",
+  "cards": [
+    {
+      "id": "cpp-m02-l01-c1",
+      "front": "Default way to pass a large read-only object in C++?",
+      "back": "`const T&`"
+    },
+    {
+      "id": "cpp-m02-l01-c2",
+      "front": "Sum of many ints may overflow. Fix?",
+      "back": "Accumulate in a wider type (`long long`) and convert to double before dividing."
+    }
+  ]
+}

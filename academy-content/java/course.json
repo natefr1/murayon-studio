@@ -1,0 +1,131 @@
+{
+  "id": "java",
+  "code": "MA-JAVA100–500",
+  "title": "Java — Enterprise Software Engineering",
+  "short": "Java",
+  "track": "language",
+  "hours": 150,
+  "summary": "The JVM, object-oriented design, collections, streams, Spring Boot services, concurrency and production operations.",
+  "lang": "java",
+  "capstone": "Deploy an enterprise backend with a relational database, access control, concurrent requests, automated tests and operational monitoring.",
+  "projects": [
+    "Enterprise inventory system",
+    "Transaction ledger with audit trails",
+    "Multi-tenant business management platform"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "java-m01",
+      "title": "Java architecture",
+      "summary": "JDK, JVM, bytecode and execution",
+      "lessons": [
+        "java-m01-l01"
+      ]
+    },
+    {
+      "id": "java-m02",
+      "title": "Fundamentals",
+      "summary": "Types, operators, expressions and control flow",
+      "lessons": []
+    },
+    {
+      "id": "java-m03",
+      "title": "Methods",
+      "summary": "Arguments, overloading, recursion and scope",
+      "lessons": []
+    },
+    {
+      "id": "java-m04",
+      "title": "Objects",
+      "summary": "Classes, constructors, interfaces and encapsulation",
+      "lessons": []
+    },
+    {
+      "id": "java-m05",
+      "title": "Object-oriented design",
+      "summary": "Inheritance, abstraction, polymorphism and composition",
+      "lessons": []
+    },
+    {
+      "id": "java-m06",
+      "title": "Collections",
+      "summary": "Lists, maps, sets, queues and iterators",
+      "lessons": [
+        "java-m06-l01"
+      ]
+    },
+    {
+      "id": "java-m07",
+      "title": "Generics",
+      "summary": "Type parameters, bounds and reusable components",
+      "lessons": []
+    },
+    {
+      "id": "java-m08",
+      "title": "Exceptions",
+      "summary": "Checked and unchecked errors, recovery and validation",
+      "lessons": []
+    },
+    {
+      "id": "java-m09",
+      "title": "Functional Java",
+      "summary": "Lambdas, streams and functional interfaces",
+      "lessons": []
+    },
+    {
+      "id": "java-m10",
+      "title": "Data and persistence",
+      "summary": "Files, JDBC, SQL and ORM",
+      "lessons": []
+    },
+    {
+      "id": "java-m11",
+      "title": "Build tools",
+      "summary": "Maven, Gradle and dependency management",
+      "lessons": []
+    },
+    {
+      "id": "java-m12",
+      "title": "Testing",
+      "summary": "JUnit, Mockito, integration and regression tests",
+      "lessons": []
+    },
+    {
+      "id": "java-m13",
+      "title": "Concurrency",
+      "summary": "Executors, locks, concurrent collections and virtual threads",
+      "lessons": []
+    },
+    {
+      "id": "java-m14",
+      "title": "Spring Boot",
+      "summary": "REST APIs, dependency injection and middleware",
+      "lessons": []
+    },
+    {
+      "id": "java-m15",
+      "title": "Application security",
+      "summary": "Authentication, authorization and validation",
+      "lessons": []
+    },
+    {
+      "id": "java-m16",
+      "title": "Distributed architecture",
+      "summary": "Service communication, queues and caching",
+      "lessons": []
+    },
+    {
+      "id": "java-m17",
+      "title": "JVM performance",
+      "summary": "Garbage collection, heap analysis and profiling",
+      "lessons": []
+    },
+    {
+      "id": "java-m18",
+      "title": "Production deployment",
+      "summary": "Containers, configuration, monitoring and versioning",
+      "lessons": []
+    }
+  ]
+}

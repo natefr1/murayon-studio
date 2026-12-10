@@ -1,0 +1,144 @@
+{
+  "id": "c",
+  "code": "MA-C100–600",
+  "title": "C — Low-Level Computer Engineering",
+  "short": "C",
+  "track": "language",
+  "hours": 150,
+  "summary": "Manual memory, pointers, bits, the preprocessor, OS interfaces and embedded systems: the layer every other language sits on.",
+  "lang": "c",
+  "capstone": "Build a low-level system that shows memory-safety practice, clear ownership rules, OS or hardware interaction and robust error handling.",
+  "projects": [
+    "Unix-style command shell",
+    "Filesystem in a disk-image sandbox",
+    "Virtual CPU and instruction-set emulator",
+    "Educational kernel in a VM"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "c-m01",
+      "title": "C toolchain",
+      "summary": "Compilers, headers, linking and builds",
+      "lessons": [
+        "c-m01-l01"
+      ]
+    },
+    {
+      "id": "c-m02",
+      "title": "Fundamentals",
+      "summary": "Types, operators, functions and control flow",
+      "lessons": []
+    },
+    {
+      "id": "c-m03",
+      "title": "Arrays and strings",
+      "summary": "Character buffers, null termination and indexing",
+      "lessons": [
+        "c-m03-l01"
+      ]
+    },
+    {
+      "id": "c-m04",
+      "title": "Pointers",
+      "summary": "Addresses, dereferencing and arithmetic",
+      "lessons": []
+    },
+    {
+      "id": "c-m05",
+      "title": "Manual memory",
+      "summary": "malloc, calloc, realloc, free and lifetimes",
+      "lessons": []
+    },
+    {
+      "id": "c-m06",
+      "title": "Data modelling",
+      "summary": "Structs, unions, enums and typedef",
+      "lessons": []
+    },
+    {
+      "id": "c-m07",
+      "title": "Bit manipulation",
+      "summary": "Masks, shifts, flags and binary operations",
+      "lessons": []
+    },
+    {
+      "id": "c-m08",
+      "title": "Preprocessor",
+      "summary": "Macros, conditional compilation and header guards",
+      "lessons": []
+    },
+    {
+      "id": "c-m09",
+      "title": "Function pointers",
+      "summary": "Callbacks, dispatch and interfaces",
+      "lessons": []
+    },
+    {
+      "id": "c-m10",
+      "title": "Data structures",
+      "summary": "Linked lists, stacks, queues, trees and hash tables",
+      "lessons": []
+    },
+    {
+      "id": "c-m11",
+      "title": "Files",
+      "summary": "Binary formats, streams and file manipulation",
+      "lessons": []
+    },
+    {
+      "id": "c-m12",
+      "title": "Operating-system concepts",
+      "summary": "Processes, signals, pipes and system calls",
+      "lessons": []
+    },
+    {
+      "id": "c-m13",
+      "title": "Networking",
+      "summary": "Sockets, protocol parsing and client-server",
+      "lessons": []
+    },
+    {
+      "id": "c-m14",
+      "title": "Concurrency",
+      "summary": "Threads, mutexes and synchronization",
+      "lessons": []
+    },
+    {
+      "id": "c-m15",
+      "title": "Embedded systems",
+      "summary": "Microcontrollers, timers, interrupts and peripherals",
+      "lessons": []
+    },
+    {
+      "id": "c-m16",
+      "title": "Computer architecture",
+      "summary": "Registers, assembly and memory layout",
+      "lessons": []
+    },
+    {
+      "id": "c-m17",
+      "title": "Secure C",
+      "summary": "Bounds checking, integer safety and undefined behaviour",
+      "lessons": []
+    },
+    {
+      "id": "c-m18",
+      "title": "Performance",
+      "summary": "Profiling, cache behaviour and optimization",
+      "lessons": []
+    },
+    {
+      "id": "c-m19",
+      "title": "Debugging",
+      "summary": "GDB, sanitizers, memory inspection and crash analysis",
+      "lessons": []
+    },
+    {
+      "id": "c-m20",
+      "title": "Systems architecture",
+      "summary": "Libraries, kernels and portable low-level software",
+      "lessons": []
+    }
+  ]
+}

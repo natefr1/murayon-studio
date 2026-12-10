@@ -1,0 +1,103 @@
+{
+  "id": "rs-m03-l01",
+  "course": "rust",
+  "module": "rs-m03",
+  "title": "Ownership: one owner at a time",
+  "minutes": 30,
+  "diff": "intermediate",
+  "comp": [
+    "memory"
+  ],
+  "concept": "Every value in Rust has exactly **one owner**. When the owner goes out of scope, the value is dropped and its memory freed. No garbage collector, no manual `free`.\n\nAssigning or passing a heap value like `String` or `Vec` **moves** ownership:\n\n```rust\nlet a = String::from(\"hi\");\nlet b = a;        // a is moved into b\n// println!(\"{a}\"); // compile error: value used after move\n```\n\nSmall fixed-size types (`i32`, `bool`, `char`, `f64`) are **Copy**: assignment copies them and both stay valid.\n\nTo keep using a value after giving it to a function, either `.clone()` it (an explicit, possibly expensive copy) or **borrow** it with `&` (next lesson). The compiler enforces all of this, so use-after-free and double-free cannot compile.",
+  "exercises": [
+    {
+      "kind": "debug",
+      "title": "Use after move",
+      "prompt": "This program fails to compile with \"borrow of moved value\". Fix it **without** using `.clone()`: change `count_words` to borrow the text.",
+      "lang": "rust",
+      "main": "main.rs",
+      "files": {
+        "main.rs": "fn count_words(text: String) -> usize {\n    text.split_whitespace().count()\n}\n\nfn main() {\n    let mut line = String::new();\n    std::io::stdin().read_line(&mut line).unwrap();\n    let n = count_words(line);\n    println!(\"{} words in: {}\", n, line.trim());\n}\n"
+      },
+      "solution": {
+        "main.rs": "fn count_words(text: &str) -> usize {\n    text.split_whitespace().count()\n}\n\nfn main() {\n    let mut line = String::new();\n    std::io::stdin().read_line(&mut line).unwrap();\n    let n = count_words(&line);\n    println!(\"{} words in: {}\", n, line.trim());\n}\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "sentence",
+            "stdin": "ownership makes memory safe\n",
+            "stdout": "4 words in: ownership makes memory safe"
+          },
+          {
+            "name": "one",
+            "stdin": "rust\n",
+            "stdout": "1 words in: rust"
+          }
+        ]
+      },
+      "hints": [
+        "Read the compiler message: where was `line` moved?",
+        "Take `&str` (or `&String`) instead of `String`.",
+        "Call it with `&line`."
+      ],
+      "id": "rs-m03-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Take the longest",
+      "prompt": "Implement `pub fn longest(words: Vec<String>) -> Option<String>` that **takes ownership** of the vector and returns the longest word (first one on ties), or `None` if empty. Avoid cloning.",
+      "lang": "rust",
+      "main": "ex.rs",
+      "files": {
+        "ex.rs": "pub fn longest(words: Vec<String>) -> Option<String> {\n    None\n}\n"
+      },
+      "solution": {
+        "ex.rs": "pub fn longest(words: Vec<String>) -> Option<String> {\n    let mut best: Option<String> = None;\n    for w in words {\n        let better = match &best {\n            None => true,\n            Some(b) => w.len() > b.len(),\n        };\n        if better {\n            best = Some(w);\n        }\n    }\n    best\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.rs",
+        "code": "#[path = \"ex.rs\"]\nmod ex;\nfn check(n: &str, ok: bool, m: impl std::fmt::Display) { if ok { println!(\"@@PASS {}\", n) } else { println!(\"@@FAIL {} :: {}\", n, m) } }\nfn v(xs: &[&str]) -> Vec<String> { xs.iter().map(|s| s.to_string()).collect() }\nfn main() {\n    check(\"basic\", ex::longest(v(&[\"a\", \"abc\", \"ab\"])) == Some(\"abc\".into()), \"\");\n    check(\"tie keeps first\", ex::longest(v(&[\"xy\", \"ab\"])) == Some(\"xy\".into()), \"\");\n    check(\"empty\", ex::longest(vec![]).is_none(), \"\");\n}\n"
+      },
+      "hints": [
+        "Iterating `for w in words` moves each String out of the vector.",
+        "Keep `best: Option<String>` and replace it when you find a longer word."
+      ],
+      "id": "rs-m03-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "rust",
+    "file": "demo.rs",
+    "code": "fn consume(s: String) -> usize { s.len() }\n\nfn main() {\n    let name = String::from(\"MURAYON\");\n    let n = consume(name.clone());\n    println!(\"{name} has {n} letters\");\n    let x = 5;\n    let y = x;          // i32 is Copy\n    println!(\"{x} {y}\");\n}\n"
+  },
+  "quiz": [
+    {
+      "q": "Why does this not compile?",
+      "options": [
+        "String has no len",
+        "v was moved into total(), then used again",
+        "Vec cannot be passed to functions",
+        "Missing mut"
+      ],
+      "answer": 1,
+      "why": "Passing `v` by value moves it. Borrow instead: `fn total(v: &Vec<i32>)` and call `total(&v)`.",
+      "code": "fn total(v: Vec<i32>) -> i32 { v.iter().sum() }\nlet v = vec![1, 2];\nlet t = total(v);\nprintln!(\"{:?}\", v);"
+    }
+  ],
+  "realWorld": "Ownership is how Rust removes whole classes of memory bugs at compile time. It is the main reason companies rewrite security-critical components in Rust.",
+  "cards": [
+    {
+      "id": "rs-m03-l01-c1",
+      "front": "What happens on `let b = a;` for a String?",
+      "back": "Ownership moves to b; using a afterwards is a compile error."
+    },
+    {
+      "id": "rs-m03-l01-c2",
+      "front": "Which types are Copy?",
+      "back": "Simple fixed-size values: integers, floats, bool, char, and tuples of Copy types."
+    }
+  ]
+}

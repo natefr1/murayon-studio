@@ -1,0 +1,91 @@
+{
+  "id": "sh-m02-l01",
+  "course": "bash",
+  "module": "sh-m02",
+  "title": "Variables, quoting and arguments",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "shell"
+  ],
+  "concept": "Assign without spaces: `name=\"Ava\"`. Read with `$name`, or `${name}` when followed by other text.\n\n**Quote your variables.** `rm $file` with `file=\"my notes.txt\"` runs `rm my notes.txt`, two arguments. `rm \"$file\"` is one. Unquoted expansion splitting on spaces is the most common shell bug.\n\n- Double quotes `\"...\"` expand variables; single quotes `'...'` don't.\n- `$1`, `$2` … are arguments; `$#` is how many; `\"$@\"` is all of them, each kept intact.\n- `$(command)` captures a command's output.\n- Functions: `greet() { echo \"Hi $1\"; }`, return text by `echo`ing it.\n\nStart scripts with `set -euo pipefail` to stop on errors and unset variables.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Slugify",
+      "prompt": "Write a function `slugify` that prints its argument lowercased with spaces turned into hyphens: `slugify \"My Cool Post\"` → `my-cool-post`.",
+      "lang": "bash",
+      "main": "ex.sh",
+      "files": {
+        "ex.sh": "slugify() {\n  # use tr to lowercase and replace spaces\n  echo \"$1\"\n}\n"
+      },
+      "solution": {
+        "ex.sh": "slugify() {\n  echo \"$1\" | tr '[:upper:]' '[:lower:]' | tr ' ' '-'\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.sh",
+        "code": "check() { if [ \"$2\" = \"$3\" ]; then echo \"@@PASS $1\"; else echo \"@@FAIL $1 :: expected [$3] got [$2]\"; fi; }\nsource ./ex.sh\ncheck \"basic\" \"$(slugify \"My Cool Post\")\" \"my-cool-post\"\ncheck \"single\" \"$(slugify \"Hello\")\" \"hello\"\ncheck \"already\" \"$(slugify \"a-b\")\" \"a-b\"\n"
+      },
+      "hints": [
+        "`tr '[:upper:]' '[:lower:]'` lowercases.",
+        "Pipe the result into a second `tr` for spaces."
+      ],
+      "id": "sh-m02-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "Files with spaces",
+      "prompt": "`count_lines` should print the total number of lines across all files passed as arguments. It breaks on file names with spaces. Fix the quoting.",
+      "lang": "bash",
+      "main": "ex.sh",
+      "files": {
+        "ex.sh": "count_lines() {\n  total=0\n  for f in $@; do\n    n=$(wc -l < $f)\n    total=$((total + n))\n  done\n  echo $total\n}\n"
+      },
+      "solution": {
+        "ex.sh": "count_lines() {\n  local total=0 n\n  for f in \"$@\"; do\n    n=$(wc -l < \"$f\")\n    total=$((total + n))\n  done\n  echo \"$total\"\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test.sh",
+        "code": "check() { if [ \"$2\" = \"$3\" ]; then echo \"@@PASS $1\"; else echo \"@@FAIL $1 :: expected [$3] got [$2]\"; fi; }\nsource ./ex.sh\ntmp=$(mktemp -d)\nprintf \"a\\nb\\n\" > \"$tmp/plain.txt\"\nprintf \"x\\ny\\nz\\n\" > \"$tmp/my notes.txt\"\ncheck \"with spaces\" \"$(count_lines \"$tmp/plain.txt\" \"$tmp/my notes.txt\" 2>/dev/null)\" \"5\"\ncheck \"one file\" \"$(count_lines \"$tmp/plain.txt\")\" \"2\"\nrm -rf \"$tmp\"\n"
+      },
+      "hints": [
+        "`$@` unquoted splits every argument on spaces.",
+        "Use `\"$@\"` and `\"$f\"`."
+      ],
+      "id": "sh-m02-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "bash",
+    "file": "demo.sh",
+    "code": "file=\"my notes.txt\"\nprintf '[%s]\\n' $file\nprintf '[%s]\\n' \"$file\"\ncount() { echo \"$#\"; }\ncount a \"b c\" d\ntoday=\"$(date +%Y)\"\necho \"Year: ${today}\"\n"
+  },
+  "quiz": [
+    {
+      "q": "`f=\"a b\"; ls $f` passes how many arguments to ls?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "Depends"
+      ],
+      "answer": 1,
+      "why": "Unquoted expansion is split on whitespace. Quote it: `ls \"$f\"`."
+    }
+  ],
+  "realWorld": "Deployment and backup scripts that break on spaces (or worse, delete the wrong files) are a classic incident. ShellCheck catches unquoted variables automatically.",
+  "cards": [
+    {
+      "id": "sh-m02-l01-c1",
+      "front": "Pass all arguments through intact",
+      "back": "`\"$@\"` (quoted)."
+    },
+    {
+      "id": "sh-m02-l01-c2",
+      "front": "Safe script header",
+      "back": "`set -euo pipefail`"
+    }
+  ]
+}

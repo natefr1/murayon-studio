@@ -38,3 +38,7 @@ Studio defines endpoints, scopes, confirmations and audit; JARED/JASPER/IRIS/FOR
 
 ### D12 — OTA updates via electron-updater + public feed repo
 Updates come from GitHub Releases of a public, installer-only repo so the app needs no embedded credentials. Modes `notify` (default), `auto` and `off`; `stable`/`beta` channels. Rejected: a private repo with an embedded token (token leaks with the installer); a self-hosted server (more infrastructure for no benefit yet; the `generic` provider can switch to Cloudflare R2 later by changing `publish`).
+
+### D13 — `@murayon/base` shared by Studio and MURAYON Academy
+Themes, brand mark and the OTA updater moved out of `@murayon/core` into `@murayon/base`. Theia collects `theiaExtensions` from every dependency transitively, so a second app depending on `@murayon/core` would load Studio's whole UI. Rejected: copying the theme and updater into the Academy (two sources of truth).
+

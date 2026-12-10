@@ -1,0 +1,152 @@
+{
+  "id": "rust",
+  "code": "MA-RUST100–600",
+  "title": "Rust — Safe Systems Engineering",
+  "short": "Rust",
+  "track": "language",
+  "hours": 180,
+  "summary": "Ownership, borrowing and lifetimes until they are second nature; then traits, async, unsafe boundaries, FFI and production systems.",
+  "lang": "rust",
+  "capstone": "Produce a tested systems-level application with documented ownership decisions, concurrency guarantees and performance benchmarks.",
+  "projects": [
+    "High-performance file indexing engine",
+    "Concurrent key-value database",
+    "Memory-safe network service",
+    "Secure local-first sync engine",
+    "Compiler or language runtime"
+  ],
+  "note": "On Windows, rustc links with the Visual Studio Build Tools (already required by MURAYON Studio).",
+  "version": 1,
+  "modules": [
+    {
+      "id": "rs-m01",
+      "title": "Rust tooling",
+      "summary": "Cargo, rustc, packages and documentation",
+      "lessons": []
+    },
+    {
+      "id": "rs-m02",
+      "title": "Fundamentals",
+      "summary": "Variables, types, functions and control flow",
+      "lessons": [
+        "rs-m02-l01"
+      ]
+    },
+    {
+      "id": "rs-m03",
+      "title": "Ownership",
+      "summary": "Moves, copying and resource lifetimes",
+      "lessons": [
+        "rs-m03-l01"
+      ]
+    },
+    {
+      "id": "rs-m04",
+      "title": "Borrowing",
+      "summary": "References, mutable references and the rules",
+      "lessons": []
+    },
+    {
+      "id": "rs-m05",
+      "title": "Lifetimes",
+      "summary": "Annotations and safe references",
+      "lessons": []
+    },
+    {
+      "id": "rs-m06",
+      "title": "Data modelling",
+      "summary": "Structs, enums and pattern matching",
+      "lessons": []
+    },
+    {
+      "id": "rs-m07",
+      "title": "Error handling",
+      "summary": "Result, Option, propagation and recoverable errors",
+      "lessons": []
+    },
+    {
+      "id": "rs-m08",
+      "title": "Collections",
+      "summary": "Vectors, strings, maps and iterators",
+      "lessons": []
+    },
+    {
+      "id": "rs-m09",
+      "title": "Generic programming",
+      "summary": "Traits, generics, bounds and associated types",
+      "lessons": []
+    },
+    {
+      "id": "rs-m10",
+      "title": "Modules",
+      "summary": "Crates, visibility, packages and workspaces",
+      "lessons": []
+    },
+    {
+      "id": "rs-m11",
+      "title": "Functional patterns",
+      "summary": "Closures, iterators and combinators",
+      "lessons": []
+    },
+    {
+      "id": "rs-m12",
+      "title": "Smart pointers",
+      "summary": "Box, Rc, Arc, RefCell and interior mutability",
+      "lessons": []
+    },
+    {
+      "id": "rs-m13",
+      "title": "Concurrency",
+      "summary": "Threads, channels, locks, Send and Sync",
+      "lessons": []
+    },
+    {
+      "id": "rs-m14",
+      "title": "Asynchronous Rust",
+      "summary": "Futures, Tokio, async networking and tasks",
+      "lessons": []
+    },
+    {
+      "id": "rs-m15",
+      "title": "Systems programming",
+      "summary": "Files, networking, memory mapping and OS interfaces",
+      "lessons": []
+    },
+    {
+      "id": "rs-m16",
+      "title": "Unsafe Rust",
+      "summary": "Raw pointers, unsafe boundaries and invariants",
+      "lessons": []
+    },
+    {
+      "id": "rs-m17",
+      "title": "Foreign interfaces",
+      "summary": "C interoperability and cross-language libraries",
+      "lessons": []
+    },
+    {
+      "id": "rs-m18",
+      "title": "Macros",
+      "summary": "Declarative and procedural macros",
+      "lessons": []
+    },
+    {
+      "id": "rs-m19",
+      "title": "Performance",
+      "summary": "Allocation, zero-copy design, profiling and benchmarks",
+      "lessons": []
+    },
+    {
+      "id": "rs-m20",
+      "title": "Reliability",
+      "summary": "Fuzzing, property tests and fault tolerance",
+      "lessons": []
+    },
+    {
+      "id": "rs-m21",
+      "title": "Production Rust",
+      "summary": "Cross-compilation, packaging, observability and releases",
+      "lessons": []
+    }
+  ]
+}

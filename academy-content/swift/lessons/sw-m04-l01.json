@@ -1,0 +1,56 @@
+{
+  "id": "sw-m04-l01",
+  "course": "swift",
+  "module": "sw-m04",
+  "title": "Optionals",
+  "minutes": 25,
+  "diff": "intermediate",
+  "comp": [
+    "types",
+    "errors"
+  ],
+  "concept": "A Swift value can never be `nil` unless its type says so. `String?` means \"a String or nothing\".\n\nUnwrap safely:\n\n- `if let name = user.name { ... }` runs only when there is a value.\n- `guard let id = Int(text) else { return nil }` exits early otherwise.\n- `user.name ?? \"Guest\"` supplies a default.\n- `user.address?.city` stops at the first `nil` (optional chaining).\n\n`value!` **force-unwraps** and crashes on nil. Treat every `!` as a bug report waiting to happen.",
+  "exercises": [
+    {
+      "kind": "debug",
+      "title": "Crash on bad input",
+      "prompt": "`parseAges` crashes when one entry is not a number. Make it skip invalid entries instead, without any force unwrap.",
+      "lang": "swift",
+      "main": "ex.swift",
+      "files": {
+        "ex.swift": "func parseAges(_ xs: [String]) -> [Int] {\n    return xs.map { Int($0)! }\n}\n"
+      },
+      "solution": {
+        "ex.swift": "func parseAges(_ xs: [String]) -> [Int] {\n    return xs.compactMap { Int($0) }\n}\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "main.swift",
+        "code": "func check(_ n: String, _ ok: Bool, _ m: String = \"\") { print(ok ? \"@@PASS \\(n)\" : \"@@FAIL \\(n) :: \\(m)\") }\ncheck(\"valid\", parseAges([\"19\", \"21\"]) == [19, 21], \"\")\ncheck(\"skips invalid\", parseAges([\"19\", \"x\", \"30\"]) == [19, 30], \"\")\ncheck(\"empty\", parseAges([]) == [], \"\")\n"
+      },
+      "hints": [
+        "`Int(\"x\")` returns nil; `!` crashes on nil.",
+        "`compactMap` drops nil results."
+      ],
+      "id": "sw-m04-l01-e1"
+    }
+  ],
+  "demo": {
+    "lang": "swift",
+    "file": "main.swift",
+    "code": "let inputs = [\"42\", \"abc\", \"7\"]\nfor s in inputs {\n    if let n = Int(s) {\n        print(\"\\(s) -> \\(n * 2)\")\n    } else {\n        print(\"\\(s) is not a number\")\n    }\n}\nlet nickname: String? = nil\nprint(nickname ?? \"no nickname\")\n"
+  },
+  "realWorld": "Crash reports from iOS apps are dominated by force-unwraps of unexpected nil. Teams ban `!` in code review for exactly this reason.",
+  "cards": [
+    {
+      "id": "sw-m04-l01-c1",
+      "front": "Default for an optional",
+      "back": "`value ?? fallback`"
+    },
+    {
+      "id": "sw-m04-l01-c2",
+      "front": "Map and drop nils",
+      "back": "`compactMap`"
+    }
+  ]
+}

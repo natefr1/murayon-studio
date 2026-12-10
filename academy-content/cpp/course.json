@@ -1,0 +1,166 @@
+{
+  "id": "cpp",
+  "code": "MA-CPP100–600",
+  "title": "C++ — High-Performance Software Engineering",
+  "short": "C++",
+  "track": "language",
+  "hours": 200,
+  "summary": "Understand what your software does at the machine level: memory, ownership, templates, concurrency, optimization and large codebases.",
+  "lang": "cpp",
+  "capstone": "Develop a substantial C++ system, measure its performance, pass sanitizer checks and defend its memory-management and architecture decisions.",
+  "projects": [
+    "Multithreaded physics simulation engine",
+    "Real-time vehicle engine and turbocharger simulator",
+    "Custom memory allocator with benchmarks",
+    "2D/3D rendering engine with a scene editor",
+    "High-performance network server"
+  ],
+  "labs": [
+    "Segmentation faults",
+    "Dangling pointers",
+    "Double deletion",
+    "Buffer overflows",
+    "Race conditions",
+    "Linking errors",
+    "Performance regressions"
+  ],
+  "version": 1,
+  "modules": [
+    {
+      "id": "cpp-m01",
+      "title": "Compilation",
+      "summary": "Source files, headers, compilers, linkers and executables",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m02",
+      "title": "Fundamentals",
+      "summary": "Variables, primitive types, operators and control flow",
+      "lessons": [
+        "cpp-m02-l01"
+      ]
+    },
+    {
+      "id": "cpp-m03",
+      "title": "Functions",
+      "summary": "Overloading, references, scope and recursion",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m04",
+      "title": "Arrays and strings",
+      "summary": "Fixed arrays, vectors, strings and multidimensional data",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m05",
+      "title": "Pointers",
+      "summary": "Addresses, dereferencing, pointer arithmetic and null",
+      "lessons": [
+        "cpp-m05-l01"
+      ]
+    },
+    {
+      "id": "cpp-m06",
+      "title": "Memory management",
+      "summary": "Stack, heap, allocation, lifetimes and ownership",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m07",
+      "title": "Classes",
+      "summary": "Constructors, destructors, encapsulation and access control",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m08",
+      "title": "Object-oriented design",
+      "summary": "Inheritance, virtual functions, polymorphism and composition",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m09",
+      "title": "Modern C++",
+      "summary": "RAII, smart pointers, move semantics and value categories",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m10",
+      "title": "Standard library",
+      "summary": "Containers, iterators, algorithms and ranges",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m11",
+      "title": "Generic programming",
+      "summary": "Templates, variadic templates and concepts",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m12",
+      "title": "Error management",
+      "summary": "Exceptions, optional, expected and assertions",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m13",
+      "title": "Build systems",
+      "summary": "CMake, libraries, linking and packages",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m14",
+      "title": "Multithreading",
+      "summary": "Threads, mutexes, locks, atomics and synchronization",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m15",
+      "title": "Advanced concurrency",
+      "summary": "Thread pools, async execution and memory ordering",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m16",
+      "title": "Systems programming",
+      "summary": "Files, networking, OS interfaces and IPC",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m17",
+      "title": "Graphics",
+      "summary": "Vectors, matrices, rendering pipelines and graphics APIs",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m18",
+      "title": "Game development",
+      "summary": "ECS, physics, input and game loops",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m19",
+      "title": "Optimization",
+      "summary": "Cache locality, SIMD, profiling and allocation strategies",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m20",
+      "title": "Debugging",
+      "summary": "GDB, LLDB, sanitizers, core dumps and undefined behaviour",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m21",
+      "title": "Architecture",
+      "summary": "Modular libraries, plugins, ABI boundaries and large codebases",
+      "lessons": []
+    },
+    {
+      "id": "cpp-m22",
+      "title": "Production C++",
+      "summary": "Cross-platform builds, CI/CD, testing and releases",
+      "lessons": []
+    }
+  ]
+}

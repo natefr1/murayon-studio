@@ -1,0 +1,104 @@
+{
+  "id": "fnd-m04-l01",
+  "course": "foundations",
+  "module": "fnd-m04",
+  "title": "Binary, hex and why 0.1 + 0.2 ≠ 0.3",
+  "minutes": 25,
+  "diff": "beginner",
+  "comp": [
+    "data-repr"
+  ],
+  "concept": "Memory stores **bits**. A group of 8 is a **byte**, holding 0–255.\n\n- **Binary** (base 2): `1011` = 8 + 0 + 2 + 1 = **11**.\n- **Hexadecimal** (base 16): digits 0–9 then a–f. One hex digit = exactly 4 bits, so a byte is two hex digits: `0xff` = 255. That's why colours, memory addresses and hashes are written in hex.\n\nText is numbers too. **ASCII** maps `A` to 65; **Unicode** (usually stored as **UTF-8**) covers every script, using 1–4 bytes per character.\n\nDecimals are stored as **floating point** (IEEE 754): a binary fraction. Just as 1/3 has no exact decimal form, 0.1 has no exact *binary* form, so `0.1 + 0.2` gives `0.30000000000000004`.\n\nRule: never compare floats with `==`. Compare with a tolerance, and use integers (cents) or decimal types for money.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Binary by hand",
+      "prompt": "Implement `to_binary(n)` returning the binary digits of a non-negative integer as a string, **without** using `bin()` or `format()`.\n\n`to_binary(11)` → `\"1011\"`, `to_binary(0)` → `\"0\"`.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def to_binary(n):\n    # Repeatedly divide by 2; the remainders are the bits (last digit first).\n    return \"\"\n"
+      },
+      "solution": {
+        "ex.py": "def to_binary(n):\n    if n == 0:\n        return \"0\"\n    bits = \"\"\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import to_binary\nfor n in [0, 1, 2, 11, 255, 1024, 123456789]:\n    got = to_binary(n)\n    check(f\"to_binary({n})\", got == bin(n)[2:], f\"expected {bin(n)[2:]!r}, got {got!r}\")\nimport ex, inspect\nsrc = inspect.getsource(ex)\ncheck(\"no bin()/format()\", \"bin(\" not in src and \"format(\" not in src, \"solve it with division\")\n"
+      },
+      "hints": [
+        "`n % 2` is the lowest bit; `n // 2` drops it.",
+        "Build the string by putting each new bit in front.",
+        "Handle 0 separately: the loop never runs for it."
+      ],
+      "id": "fnd-m04-l01-e1"
+    },
+    {
+      "kind": "debug",
+      "title": "The money bug",
+      "prompt": "`split_bill(total, people)` should return each person's share **in cents** (an int), rounding down, so that shares never add up to more than the total. It returns wrong values. Find and fix the bug.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def split_bill(total, people):\n    \"\"\"total is a price like 10.10 (dollars). Return cents per person, rounded down.\"\"\"\n    return int(total / people * 100)\n"
+      },
+      "solution": {
+        "ex.py": "def split_bill(total, people):\n    \"\"\"total is a price like 10.10 (dollars). Return cents per person, rounded down.\"\"\"\n    cents = round(total * 100)\n    return cents // people\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import split_bill\ncases = [((10.10, 1), 1010), ((0.30, 3), 10), ((19.99, 1), 1999), ((100.00, 3), 3333), ((4.35, 1), 435)]\nfor (t, p), want in cases:\n    got = split_bill(t, p)\n    check(f\"split_bill({t}, {p})\", got == want and isinstance(got, int), f\"expected {want}, got {got!r}\")\n"
+      },
+      "hints": [
+        "Run it and look at `split_bill(0.30, 3)`. What does `0.30 / 3 * 100` really equal?",
+        "Convert dollars to whole cents *first*, then do integer division.",
+        "`round(total * 100)` gives exact cents; `//` divides rounding down."
+      ],
+      "id": "fnd-m04-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "print(bin(11), hex(255), int(\"ff\", 16))\nprint(ord(\"A\"), \"é\".encode(\"utf-8\"))\nprint(0.1 + 0.2, 0.1 + 0.2 == 0.3)\nimport math\nprint(math.isclose(0.1 + 0.2, 0.3))\n"
+  },
+  "quiz": [
+    {
+      "q": "How many bits does one hexadecimal digit represent?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": 1,
+      "why": "16 values = 2⁴, so 4 bits. Two hex digits = one byte."
+    },
+    {
+      "q": "A payment system stores prices as floats and checks `total == 19.99`. What is the risk?",
+      "options": [
+        "None",
+        "Rounding error makes equal amounts compare unequal",
+        "Floats cannot store 19.99 at all",
+        "It is slower"
+      ],
+      "answer": 1,
+      "why": "Binary floats cannot represent most decimal fractions exactly. Store cents as integers or use a decimal type."
+    }
+  ],
+  "realWorld": "Network protocols, file formats and GPU buffers are specified in bytes and hex. Financial systems store integer minor units (cents) precisely because of the float problem you just fixed.",
+  "cards": [
+    {
+      "id": "fnd-m04-l01-c1",
+      "front": "0xff in decimal?",
+      "back": "255 (two hex digits = one byte)."
+    },
+    {
+      "id": "fnd-m04-l01-c2",
+      "front": "Why does 0.1 + 0.2 != 0.3?",
+      "back": "0.1 has no exact binary representation, so the stored values carry tiny errors. Compare with a tolerance or use integer cents."
+    }
+  ]
+}

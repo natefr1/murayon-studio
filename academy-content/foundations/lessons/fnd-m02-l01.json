@@ -1,0 +1,139 @@
+{
+  "id": "fnd-m02-l01",
+  "course": "foundations",
+  "module": "fnd-m02",
+  "title": "How your code actually runs",
+  "minutes": 20,
+  "diff": "beginner",
+  "comp": [
+    "logic",
+    "systems"
+  ],
+  "concept": "A CPU only executes **machine code**: numbered instructions like \"load\", \"add\", \"jump\". Everything you write has to become that.\n\nThere are two main routes:\n\n- A **compiler** (C, C++, Rust, Swift) translates the whole program to machine code *before* it runs. Errors in types or syntax are caught early, and the result runs fast.\n- An **interpreter** (Python, Lua, Bash) reads your program and carries it out *while* it runs. You start faster and can experiment, but some mistakes only appear when that line executes.\n\nMany languages sit in between. Java and C# compile to **bytecode** for a virtual machine; JavaScript engines compile hot code *just in time*.\n\nWhy it matters: it decides **when** you find bugs, how fast the program is, and what you ship (a binary, or source plus a runtime). In this Academy the \"Run tests\" button does exactly this: it compiles if the language needs it, then runs your program against hidden tests.",
+  "exercises": [
+    {
+      "kind": "guided",
+      "title": "Your first program",
+      "prompt": "Programs talk through **standard output**. Make `main.py` print exactly:\n\n```\nHello, MURAYON\n```",
+      "lang": "python",
+      "main": "main.py",
+      "files": {
+        "main.py": "# Print the greeting below this line\n"
+      },
+      "solution": {
+        "main.py": "print(\"Hello, MURAYON\")\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "prints the greeting",
+            "stdin": "",
+            "stdout": "Hello, MURAYON"
+          }
+        ]
+      },
+      "hints": [
+        "`print(...)` writes a line to standard output.",
+        "Text goes in quotes: `print(\"...\")`. Spelling and capitals must match exactly."
+      ],
+      "id": "fnd-m02-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Read, compute, write",
+      "prompt": "Every program is input → processing → output. Read two whole numbers (one per line) from standard input and print their sum.\n\nInput:\n```\n7\n35\n```\nOutput:\n```\n42\n```",
+      "lang": "python",
+      "main": "main.py",
+      "files": {
+        "main.py": "# Read two numbers, print their sum\n"
+      },
+      "solution": {
+        "main.py": "a = int(input())\nb = int(input())\nprint(a + b)\n"
+      },
+      "test": {
+        "kind": "io",
+        "cases": [
+          {
+            "name": "7 + 35",
+            "stdin": "7\n35\n",
+            "stdout": "42"
+          },
+          {
+            "name": "negatives",
+            "stdin": "-5\n2\n",
+            "stdout": "-3"
+          },
+          {
+            "name": "large",
+            "stdin": "1000000000\n2000000000\n",
+            "stdout": "3000000000"
+          }
+        ]
+      },
+      "hints": [
+        "`input()` reads one line as text.",
+        "Text \"7\" and the number 7 are different types. Convert with `int(...)`.",
+        "Read twice, convert both, print `a + b`."
+      ],
+      "id": "fnd-m02-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "import dis\n\ndef area(w, h):\n    return w * h\n\nprint(area(3, 4))\ndis.dis(area)   # the bytecode CPython actually executes\n",
+    "note": "Python compiles your function to bytecode first. `dis` shows the instructions the interpreter runs."
+  },
+  "walk": [
+    {
+      "code": "def area(w, h):",
+      "note": "Defines a function. CPython compiles its body to bytecode when the file loads."
+    },
+    {
+      "code": "return w * h",
+      "note": "Becomes three instructions: load `w`, load `h`, multiply."
+    },
+    {
+      "code": "dis.dis(area)",
+      "note": "Disassembles the function so you can read the bytecode."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A typo in a branch that never runs. Which is true?",
+      "options": [
+        "A C compiler and a Python interpreter both report it before running",
+        "A C compiler reports it at compile time; Python may only fail if that line executes",
+        "Neither reports it ever",
+        "Only Python reports it"
+      ],
+      "answer": 1,
+      "why": "Compilers check the whole program up front. Python parses the whole file, so syntax errors are caught, but a misspelled *name* in an unexecuted branch fails only when reached."
+    },
+    {
+      "q": "What does a Java compiler produce?",
+      "options": [
+        "Machine code for your CPU",
+        "Bytecode for the JVM",
+        "Python bytecode",
+        "An interpreter"
+      ],
+      "answer": 1,
+      "why": "`javac` produces `.class` files of JVM bytecode; the JVM interprets and JIT-compiles it."
+    }
+  ],
+  "realWorld": "Build pipelines are this lesson at scale: CI compiles code, runs tests and ships artifacts. Knowing what your toolchain does is how you fix \"works on my machine\" and read a compiler error instead of guessing.",
+  "cards": [
+    {
+      "id": "fnd-m02-l01-c1",
+      "front": "Compiler vs interpreter: when are errors found?",
+      "back": "A compiler checks the whole program before it runs. An interpreter finds many errors only when that code executes."
+    },
+    {
+      "id": "fnd-m02-l01-c2",
+      "front": "What is bytecode?",
+      "back": "Instructions for a virtual machine (JVM, CPython VM), not for the CPU directly. The VM interprets or JIT-compiles it."
+    }
+  ]
+}

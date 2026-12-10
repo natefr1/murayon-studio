@@ -1,0 +1,93 @@
+{
+  "id": "py-m04-l01",
+  "course": "python",
+  "module": "py-m04",
+  "title": "Functions, scope and the mutable default trap",
+  "minutes": 25,
+  "diff": "intermediate",
+  "comp": [
+    "functions",
+    "debugging"
+  ],
+  "concept": "A function packages logic behind a name: inputs (**parameters**), output (**return value**), and ideally nothing else.\n\n- **Default arguments**: `def greet(name=\"you\")`.\n- **Keyword arguments**: `greet(name=\"Nathan\")` makes calls readable.\n- `*args` / `**kwargs` collect extra positional / keyword arguments.\n\n**Scope**: names assigned inside a function are local. Reading an outer name works; *assigning* to it creates a new local unless you declare `global`/`nonlocal` (rarely a good idea).\n\nThe famous trap: **default values are evaluated once**, when the function is defined. A mutable default like `def add(x, xs=[])` shares one list across every call. Use `None` and create the list inside.\n\nFunctions that only compute from inputs (**pure**) are the easiest to test and reuse.",
+  "exercises": [
+    {
+      "kind": "debug",
+      "title": "Shared shopping carts",
+      "prompt": "Each customer should get their own cart, but items leak between customers. Fix `add_item` without changing its signature for callers.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n"
+      },
+      "solution": {
+        "ex.py": "def add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import add_item\na = add_item(\"milk\")\nb = add_item(\"eggs\")\ncheck(\"separate carts\", a == [\"milk\"] and b == [\"eggs\"], f\"a={a}, b={b}\")\nc = [\"bread\"]\ncheck(\"existing cart\", add_item(\"jam\", c) == [\"bread\", \"jam\"], \"\")\n"
+      },
+      "hints": [
+        "Print `add_item(\"milk\")` then `add_item(\"eggs\")`. Why does the second contain milk?",
+        "Default values are created once.",
+        "Use `cart=None` and create a new list inside when it is None."
+      ],
+      "id": "py-m04-l01-e1"
+    },
+    {
+      "kind": "independent",
+      "title": "Make a counter (closures)",
+      "prompt": "`make_counter(start)` returns a function; each call returns the next number starting at `start`. Two counters must be independent.",
+      "lang": "python",
+      "main": "ex.py",
+      "files": {
+        "ex.py": "def make_counter(start=0):\n    pass\n"
+      },
+      "solution": {
+        "ex.py": "def make_counter(start=0):\n    n = start - 1\n    def next_value():\n        nonlocal n\n        n += 1\n        return n\n    return next_value\n"
+      },
+      "test": {
+        "kind": "harness",
+        "file": "test_ex.py",
+        "code": "def check(name, ok, msg=''):\n    print(f'@@PASS {name}' if ok else f'@@FAIL {name} :: {msg}')\n\nfrom ex import make_counter\na = make_counter(5); b = make_counter()\ncheck(\"starts at start\", a() == 5, \"\")\ncheck(\"increments\", a() == 6, \"\")\ncheck(\"independent\", b() == 0 and a() == 7, \"\")\n"
+      },
+      "hints": [
+        "Define an inner function and return it.",
+        "The inner function needs `nonlocal` to update the outer variable."
+      ],
+      "id": "py-m04-l01-e2"
+    }
+  ],
+  "demo": {
+    "lang": "python",
+    "file": "demo.py",
+    "code": "def bad(x, xs=[]):\n    xs.append(x)\n    return xs\n\nprint(bad(1))\nprint(bad(2))   # surprise: [1, 2]\n\ndef good(x, xs=None):\n    xs = [] if xs is None else xs\n    xs.append(x)\n    return xs\n\nprint(good(1), good(2))\n"
+  },
+  "quiz": [
+    {
+      "q": "Why does `bad(2)` return `[1, 2]`?",
+      "options": [
+        "A Python bug",
+        "The default list is created once and shared by every call",
+        "append returns a copy",
+        "Lists are global"
+      ],
+      "answer": 1,
+      "why": "Defaults are evaluated at definition time, so the same list object is reused."
+    }
+  ],
+  "realWorld": "The mutable-default bug ships to production regularly; linters such as Ruff flag it (rule B006). Closures power callbacks, decorators and middleware in every Python web framework.",
+  "cards": [
+    {
+      "id": "py-m04-l01-c1",
+      "front": "Safe default for a list parameter?",
+      "back": "`def f(xs=None): xs = [] if xs is None else xs`"
+    },
+    {
+      "id": "py-m04-l01-c2",
+      "front": "What does `nonlocal` do?",
+      "back": "Lets an inner function rebind a variable of the enclosing function."
+    }
+  ]
+}
