@@ -2,7 +2,7 @@
   "private": true,
   "name": "@murayon/studio-electron",
   "productName": "MURAYON Studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "main": "scripts/murayon-main.mjs",
   "license": "UNLICENSED",
   "theia": {
@@ -40,7 +40,7 @@
     }
   },
   "dependencies": {
-    "@murayon/core": "0.1.0",
+    "@murayon/core": "0.1.1",
     "@theia/core": "1.77.1",
     "@theia/debug": "1.77.1",
     "@theia/editor": "1.77.1",

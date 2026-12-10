@@ -1,6 +1,6 @@
 {
   "name": "@murayon/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MURAYON Studio core: design system, workspaces, project system, compute status and integration interfaces.",
   "license": "UNLICENSED",
   "private": true,

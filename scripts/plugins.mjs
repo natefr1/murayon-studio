@@ -7,7 +7,7 @@
 //   MURAYON_TARGET=win32-x64 node scripts/plugins.mjs
 //
 // Pin a version by adding `version`. Resolved versions are written to
-// plugins/murayon-plugins.lock.json so a build can be reproduced.
+// murayon-plugins.lock.json (repo root, kept out of the plugins folder) so a build can be reproduced.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -88,7 +88,7 @@ for (const p of PLUGINS) {
         console.error(`  FAILED      ${p.id}: ${e.message}`);
     }
 }
-fs.writeFileSync(path.join(OUT, 'murayon-plugins.lock.json'), JSON.stringify(lock, null, 2) + '\n');
+fs.writeFileSync(path.join(ROOT, 'murayon-plugins.lock.json'), JSON.stringify(lock, null, 2) + '\n');
 if (failed) {
     console.error(`${failed} plugin(s) failed. Studio still runs; those languages fall back to syntax only.`);
     process.exitCode = process.env.MURAYON_PLUGINS_STRICT ? 1 : 0;

@@ -1,4 +1,5 @@
 import { ContainerModule, inject, injectable } from '@theia/core/shared/inversify';
+import { Emitter } from '@theia/core/lib/common/event';
 import { CommandContribution, CommandRegistry } from '@theia/core/lib/common/command';
 import { MessageService } from '@theia/core/lib/common/message-service';
 import { PreferenceContribution, PreferenceSchema, PreferenceService } from '@theia/core/lib/common/preferences';
@@ -37,19 +38,32 @@ const Cmd = {
     install: { id: 'murayon.updates.install', category: 'MURAYON', label: 'Restart to Update' }
 };
 
+/**
+ * RPC client handed to the Electron-main proxy. It has no dependencies, so the
+ * proxy can be created without needing UpdateUi (which itself needs the proxy).
+ */
+@injectable()
+export class UpdateEvents implements UpdateClient {
+    private emitter = new Emitter<UpdateState>();
+    readonly onDidChange = this.emitter.event;
+    onState(s: UpdateState): void { this.emitter.fire(s); }
+}
+
 /** Receives state pushes from Electron main and keeps the UI in sync. */
 @injectable()
-export class UpdateUi implements FrontendApplicationContribution, CommandContribution, UpdateClient {
+export class UpdateUi implements FrontendApplicationContribution, CommandContribution {
     @inject(UpdateService) protected svc!: UpdateService;
     @inject(PreferenceService) protected prefs!: PreferenceService;
     @inject(StatusBar) protected status!: StatusBar;
     @inject(MessageService) protected msg!: MessageService;
+    @inject(UpdateEvents) protected events!: UpdateEvents;
 
     private s?: UpdateState;
     private announced = new Set<string>();
     private manual = false;
 
     async onStart(): Promise<void> {
+        this.events.onDidChange(s => this.onState(s));
         await this.prefs.ready;
         await this.push();
         this.prefs.onPreferenceChanged(e => {
@@ -121,11 +135,11 @@ export class UpdateUi implements FrontendApplicationContribution, CommandContrib
 
 export default new ContainerModule(bind => {
     bind(PreferenceContribution).toConstantValue({ schema: updateSchema });
+    bind(UpdateEvents).toSelf().inSingletonScope();
     bind(UpdateUi).toSelf().inSingletonScope();
-    bind(UpdateService).toDynamicValue(ctx => {
-        const ui = ctx.container.get(UpdateUi);
-        return ElectronIpcConnectionProvider.createProxy<UpdateService>(ctx.container, UPDATE_PATH, ui);
-    }).inSingletonScope();
+    bind(UpdateService).toDynamicValue(ctx =>
+        ElectronIpcConnectionProvider.createProxy<UpdateService>(ctx.container, UPDATE_PATH, ctx.container.get(UpdateEvents))
+    ).inSingletonScope();
     bind(FrontendApplicationContribution).toService(UpdateUi);
     bind(CommandContribution).toService(UpdateUi);
 });
