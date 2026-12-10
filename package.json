@@ -1,0 +1,43 @@
+{
+  "private": true,
+  "name": "murayon-studio",
+  "version": "0.1.0",
+  "description": "MURAYON Studio — engineering, research and software development environment.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "applications/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @murayon/core && npm run build -w @murayon/studio-electron",
+    "build:browser": "npm run build -w @murayon/core && npm run build -w @murayon/studio-browser",
+    "start": "npm run start -w @murayon/studio-electron",
+    "start:browser": "npm run start -w @murayon/studio-browser",
+    "watch": "npm run watch -w @murayon/core",
+    "test": "npm test -w @murayon/core",
+    "lint": "npm run lint -w @murayon/core",
+    "download:plugins": "theia download:plugins --rate-limit=15 --parallel=false",
+    "package": "npm run build && npm run package -w @murayon/studio-electron",
+    "clean": "npm run clean --workspaces --if-present",
+    "licenses": "node scripts/licenses.js"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.1"
+  },
+  "theiaPluginsDir": "plugins",
+  "theiaPlugins": {
+    "eclipse-theia.builtin-extension-pack": "https://open-vsx.org/api/eclipse-theia/builtin-extension-pack/1.95.3/file/eclipse-theia.builtin-extension-pack-1.95.3.vsix"
+  },
+  "theiaPluginsExcludeIds": [
+    "ms-vscode.js-debug-companion",
+    "VisualStudioExptTeam.vscodeintellicode",
+    "vscode.builtin-notebook-renderers",
+    "vscode.extension-editing",
+    "vscode.github",
+    "vscode.github-authentication",
+    "vscode.microsoft-authentication"
+  ]
+}

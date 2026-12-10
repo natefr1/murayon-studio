@@ -1,0 +1,17 @@
+node_modules/
+lib/
+dist/
+plugins/
+*.tsbuildinfo
+.browser_modules/
+applications/*/src-gen/
+applications/*/gen-webpack.config.js
+applications/*/gen-webpack.node.config.js
+applications/*/webpack.config.js
+applications/*/.theia/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+lib-test/
+applications/*/gen-esbuild.*.mjs

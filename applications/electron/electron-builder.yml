@@ -1,0 +1,40 @@
+appId: com.murayon.studio
+productName: MURAYON Studio
+copyright: Copyright © 2026 MURAYON Corporation
+electronDist: ../../node_modules/electron/dist
+electronVersion: 45.4.1
+asar: false   # Theia loads plugins and native modules from disk
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - src-gen
+  - lib
+  - package.json
+  - "!**node_modules/electron/**"
+extraResources:
+  - from: ../../plugins
+    to: app/plugins
+    filter: ["**/*"]
+  - from: ../../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+publish: null   # no auto-update server; nothing phones home
+
+win:
+  target: [nsis]
+  artifactName: MURAYON-Studio-${version}-win-x64.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+linux:
+  target: [AppImage, deb]
+  category: Development
+  artifactName: MURAYON-Studio-${version}-linux-${arch}.${ext}
+  maintainer: MURAYON Corporation
+
+mac:
+  target: [dmg]
+  category: public.app-category.developer-tools

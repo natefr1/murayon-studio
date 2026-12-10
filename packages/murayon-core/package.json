@@ -1,0 +1,47 @@
+{
+  "name": "@murayon/core",
+  "version": "0.1.0",
+  "description": "MURAYON Studio core: design system, workspaces, project system, compute status and integration interfaces.",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "lib/common/index.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/murayon-frontend-module",
+      "backend": "lib/node/murayon-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@theia/core": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/task": "1.77.1",
+    "@theia/terminal": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "rimraf": "^5.0.10",
+    "typescript": "~5.6.3"
+  },
+  "scripts": {
+    "build": "tsc -b && node ../../scripts/copy-assets.js src lib",
+    "watch": "tsc -b -w",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && mocha \"lib-test/**/*.spec.js\"",
+    "clean": "rimraf lib lib-test *.tsbuildinfo"
+  },
+  "type": "module"
+}

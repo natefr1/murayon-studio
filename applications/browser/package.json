@@ -1,0 +1,61 @@
+{
+  "private": true,
+  "name": "@murayon/studio-browser",
+  "version": "0.1.0",
+  "description": "Browser build of MURAYON Studio. Used for headless CI and UI inspection only; the product ships as the Electron app.",
+  "license": "UNLICENSED",
+  "theia": {
+    "target": "browser",
+    "frontend": {
+      "config": {
+        "applicationName": "MURAYON Studio",
+        "defaultTheme": {
+          "light": "murayon-light",
+          "dark": "murayon-dark"
+        },
+        "defaultIconTheme": "theia-file-icons",
+        "preferences": {
+          "workbench.colorTheme": "murayon-dark",
+          "editor.fontFamily": "'JetBrains Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace",
+          "editor.fontSize": 13,
+          "terminal.integrated.fontFamily": "'JetBrains Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace",
+          "terminal.integrated.fontSize": 13,
+          "workbench.tree.renderIndentGuides": "onHover"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@murayon/core": "0.1.0",
+    "@theia/core": "1.77.1",
+    "@theia/debug": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/file-search": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/keymaps": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/messages": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/outline-view": "1.77.1",
+    "@theia/output": "1.77.1",
+    "@theia/plugin-ext": "1.77.1",
+    "@theia/plugin-ext-vscode": "1.77.1",
+    "@theia/preferences": "1.77.1",
+    "@theia/process": "1.77.1",
+    "@theia/scm": "1.77.1",
+    "@theia/search-in-workspace": "1.77.1",
+    "@theia/task": "1.77.1",
+    "@theia/terminal": "1.77.1",
+    "@theia/vsx-registry": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.1"
+  },
+  "scripts": {
+    "build": "theia rebuild:browser && theia build --mode development",
+    "start": "theia start --plugins=local-dir:../../plugins",
+    "clean": "theia clean"
+  }
+}

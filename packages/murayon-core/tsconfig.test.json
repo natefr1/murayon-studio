@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "composite": false, "declaration": false, "outDir": "lib-test", "rootDir": "src" },
+  "include": ["src/common", "src/node"],
+  "exclude": []
+}

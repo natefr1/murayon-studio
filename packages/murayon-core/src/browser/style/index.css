@@ -1,0 +1,165 @@
+/* MURAYON design system — chrome layer. Colors come from the active theme
+   (theme.ts) through Theia's --theia-* variables; this file only adds
+   typography, density, geometry and the MURAYON components. */
+
+:root {
+    --theia-ui-font-family: "Inter", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --theia-ui-font-size0: 11px;
+    --theia-ui-font-size1: 12.5px;
+    --theia-ui-font-size2: 13.5px;
+    --theia-ui-font-size3: 18px;
+    --theia-content-font-size: 13px;
+    --theia-code-font-family: "JetBrains Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+    --mu-mono: var(--theia-code-font-family);
+    --mu-radius: 5px;
+    --mu-radius-lg: 8px;
+    --mu-hair: var(--theia-widget-border, rgba(127, 127, 127, 0.18));
+    --mu-acc: var(--theia-focusBorder);
+    --mu-glass: color-mix(in srgb, var(--theia-editorWidget-background) 82%, transparent);
+    --mu-ok: #6fbf8a;
+    --mu-warn: #d9a95b;
+    --mu-off: #70747d;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01", "tnum" 0;
+}
+
+/* ---------- Chrome refinements ---------- */
+
+.theia-app-shell .lm-TabBar.theia-app-sides .lm-TabBar-tab { min-height: 40px; }
+.lm-TabBar.theia-app-centers .lm-TabBar-tab { height: 32px; font-size: 12.5px; }
+.theia-sidepanel-title, .theia-sidepanel-toolbar .theia-sidepanel-title {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+}
+.theia-view-container-part-title { letter-spacing: 0.04em; }
+#theia-statusBar { font-size: 11.5px; }
+#theia-statusBar .element { padding: 0 8px; }
+
+/* Floating surfaces: restrained glass, used only where content sits above content. */
+.quick-input-widget, .monaco-menu-container, .p-Menu, .lm-Menu, .theia-notification-list-item-container, .dialogOverlay .dialogBlock {
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+}
+.quick-input-widget { border-radius: var(--mu-radius-lg) !important; border: 1px solid var(--mu-hair) !important; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important; }
+.lm-Menu { border-radius: var(--mu-radius); padding: 4px 0; }
+.lm-Menu-item { border-radius: 3px; }
+
+.theia-button { border-radius: var(--mu-radius); font-weight: 500; }
+.theia-input, .theia-select { border-radius: var(--mu-radius); }
+
+/* ---------- Top bar ---------- */
+
+#theia-top-panel { display: flex; flex-direction: row; align-items: stretch; background: var(--theia-titleBar-activeBackground); border-bottom: 1px solid var(--mu-hair); }
+#theia-top-panel > .theia-icon { display: none; }
+#theia-top-panel > .mu-brandbar { order: 0; flex: 0 0 auto; display: flex; align-items: center; padding: 0 6px 0 12px; }
+#theia-top-panel > .lm-MenuBar { order: 1; flex: 0 0 auto; align-self: center; }
+#theia-top-panel > .mu-topbar { order: 2; flex: 1 1 auto; min-width: 0; height: 100%; }
+#theia-top-panel > *:not(.mu-brandbar):not(.lm-MenuBar):not(.mu-topbar):not(.theia-icon) { order: 3; }
+.mu-topbar button, .mu-brandbar { -webkit-app-region: no-drag; }
+.mu-tb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 420px) minmax(max-content, 1fr); align-items: center; height: 100%; padding: 0 8px; gap: 12px; color: var(--theia-titleBar-activeForeground); }
+.mu-tb-left, .mu-tb-right { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.mu-tb-right { justify-content: flex-end; }
+.mu-tb-sep { width: 1px; height: 16px; background: var(--mu-hair); margin: 0 6px; }
+.mu-tb button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.mu-tb-btn, .mu-tb-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: var(--mu-radius); white-space: nowrap; overflow: hidden; }
+.mu-tb-btn:hover, .mu-tb-chip:hover, .mu-tb-icon:hover:not(:disabled) { background: var(--theia-toolbar-hoverBackground, rgba(127, 127, 127, 0.14)); }
+.mu-tb-project { color: var(--theia-foreground); font-weight: 500; max-width: 260px; }
+.mu-tb-project > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+.mu-tb-ws .codicon-chevron-down { font-size: 12px; opacity: 0.6; }
+.mu-tb-err { color: var(--theia-editorError-foreground); }
+.mu-tb-icon { width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--mu-radius); }
+.mu-tb-icon:disabled { opacity: 0.32; cursor: default; }
+.mu-tb-chip { font-size: 11.5px; }
+.mu-tb-search { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; border-radius: var(--mu-radius); border: 1px solid var(--mu-hair) !important; background: var(--mu-glass) !important; color: var(--theia-descriptionForeground) !important; font-size: 12px; text-align: left; }
+.mu-tb-search:hover { border-color: var(--theia-input-border) !important; color: var(--theia-foreground) !important; }
+.mu-tb-search > span:nth-child(2) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+kbd, .mu-tb kbd { font-family: var(--mu-mono); font-size: 10.5px; padding: 1px 5px; border-radius: 3px; border: 1px solid var(--mu-hair); color: var(--theia-descriptionForeground); background: transparent; }
+
+.mu-wordmark { display: inline-flex; align-items: center; gap: 7px; padding: 0 6px 0 2px; color: var(--theia-foreground); user-select: none; }
+.mu-wordmark-name { font-weight: 650; letter-spacing: 0.16em; font-size: 11.5px; }
+.mu-wordmark-sub { font-weight: 400; letter-spacing: 0.22em; font-size: 10px; color: var(--theia-descriptionForeground); }
+
+.mu-num { font-variant-numeric: tabular-nums; font-family: var(--mu-mono); font-size: 11px; }
+.mu-dim { color: var(--theia-descriptionForeground); }
+.mu-small { font-size: 11px; }
+
+/* ---------- Status pills & dots ---------- */
+
+.mu-pill { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid; line-height: 14px; white-space: nowrap; }
+.mu-pill-available { color: var(--mu-ok); border-color: color-mix(in srgb, var(--mu-ok) 45%, transparent); }
+.mu-pill-partial { color: var(--mu-warn); border-color: color-mix(in srgb, var(--mu-warn) 45%, transparent); }
+.mu-pill-planned { color: var(--mu-off); border-color: color-mix(in srgb, var(--mu-off) 45%, transparent); }
+.mu-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
+.mu-dot-available { background: var(--mu-ok); }
+.mu-dot-partial { background: var(--mu-warn); }
+.mu-dot-planned, .mu-dot-off { background: transparent; box-shadow: inset 0 0 0 1px var(--mu-off); }
+
+/* ---------- Workspace panels ---------- */
+
+.mu-ws-panel, .mu-agents { overflow-y: auto; }
+.mu-ws { padding: 12px 14px 20px; font-size: 12.5px; color: var(--theia-foreground); }
+.mu-ws-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.mu-ws-icon { font-size: 16px; color: var(--theia-descriptionForeground); }
+.mu-ws-title { font-weight: 600; font-size: 13.5px; flex: 1; color: var(--theia-editor-foreground); }
+.mu-ws-summary { color: var(--theia-descriptionForeground); margin: 0 0 14px; line-height: 1.5; }
+.mu-section-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--theia-descriptionForeground); margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--mu-hair); }
+.mu-caps { list-style: none; margin: 0; padding: 0; }
+.mu-cap { display: flex; gap: 9px; align-items: baseline; padding: 4px 0; line-height: 1.45; }
+.mu-cap .mu-dot { transform: translateY(-1px); }
+.mu-cap-text { display: flex; flex-direction: column; }
+.mu-cap-note { color: var(--theia-descriptionForeground); font-size: 11.5px; }
+.mu-ws-foot { margin-top: 16px; padding: 8px 10px; border: 1px dashed var(--mu-hair); border-radius: var(--mu-radius); color: var(--theia-descriptionForeground); font-size: 11.5px; }
+.mu-note { margin: 10px 0; padding: 8px 10px; border-radius: var(--mu-radius); background: var(--theia-textCodeBlock-background, rgba(127, 127, 127, 0.08)); color: var(--theia-descriptionForeground); font-size: 11.5px; line-height: 1.5; }
+.mu-note-err { color: var(--theia-errorForeground); }
+.mu-note code, .mu-caps code { font-family: var(--mu-mono); font-size: 11px; }
+
+.mu-compute { margin: 4px 0 6px; }
+.mu-kv { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 12px; }
+.mu-kv > span:first-child { color: var(--theia-descriptionForeground); flex: 0 0 auto; }
+.mu-kv > span:last-child { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-kv-dim { margin-top: 8px; opacity: 0.8; }
+.mu-meter { margin: 8px 0; }
+.mu-meter-row { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; color: var(--theia-descriptionForeground); }
+.mu-meter-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--theia-foreground) 10%, transparent); overflow: hidden; }
+.mu-meter-fill { height: 100%; background: var(--mu-acc); border-radius: 2px; transition: width 400ms ease; }
+.mu-gpu { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--mu-hair); }
+
+.mu-agent { padding: 8px 0; border-bottom: 1px solid var(--mu-hair); }
+.mu-agent-row { display: flex; justify-content: space-between; align-items: center; }
+.mu-agent-name { font-weight: 650; letter-spacing: 0.1em; font-size: 12px; }
+.mu-agent-role { color: var(--theia-descriptionForeground); font-size: 11.5px; margin-top: 3px; }
+
+/* ---------- Home ---------- */
+
+.mu-home { overflow-y: auto; background: var(--theia-editor-background); }
+.mu-home-inner { max-width: 960px; margin: 0 auto; padding: 56px 48px; color: var(--theia-foreground); }
+.mu-home-head { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; color: var(--theia-editor-foreground); }
+.mu-home-title { font-size: 20px; font-weight: 650; letter-spacing: 0.18em; }
+.mu-home-title span { font-weight: 400; color: var(--theia-descriptionForeground); letter-spacing: 0.24em; font-size: 15px; }
+.mu-home-sub { color: var(--theia-descriptionForeground); font-size: 12px; margin-top: 3px; font-family: var(--mu-mono); }
+.mu-home-cols { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.2fr); gap: 56px; }
+.mu-home h3 { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--theia-descriptionForeground); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--mu-hair); }
+.mu-home h3:not(:first-child) { margin-top: 28px; }
+.mu-home button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; text-align: left; }
+.mu-action { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; margin: 0 -8px; border-radius: var(--mu-radius); color: var(--theia-textLink-foreground) !important; }
+.mu-action:hover { background: var(--theia-list-hoverBackground); }
+.mu-action .codicon { color: var(--theia-descriptionForeground); }
+.mu-action-label { flex: 1; }
+.mu-link { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 4px 8px; margin: 0 -8px; border-radius: var(--mu-radius); }
+.mu-link:hover { background: var(--theia-list-hoverBackground); }
+.mu-link-name { color: var(--theia-textLink-foreground); }
+.mu-link-path { color: var(--theia-descriptionForeground); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mu-table tr { cursor: pointer; }
+.mu-table tr:hover td { background: var(--theia-list-hoverBackground); }
+.mu-table td { padding: 6px 8px; border-bottom: 1px solid var(--mu-hair); }
+.mu-table td:first-child { width: 20px; color: var(--theia-descriptionForeground); }
+.mu-table td:last-child { text-align: right; font-size: 11.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .mu-meter-fill { transition: none; }
+}
