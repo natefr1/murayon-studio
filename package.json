@@ -23,7 +23,8 @@
     "package": "npm run build:prod && npm run package -w @murayon/studio-electron",
     "clean": "npm run clean --workspaces --if-present",
     "licenses": "node scripts/licenses.js",
-    "build:prod": "npm run build -w @murayon/core && npm run build:prod -w @murayon/studio-electron"
+    "build:prod": "npm run build -w @murayon/core && npm run build:prod -w @murayon/studio-electron",
+    "bump": "node scripts/bump.mjs"
   },
   "devDependencies": {
     "@theia/cli": "1.77.1",

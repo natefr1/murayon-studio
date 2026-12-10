@@ -22,7 +22,14 @@ extraResources:
     filter: ["**/*"]
   - from: ../../THIRD_PARTY_NOTICES.md
     to: THIRD_PARTY_NOTICES.md
-publish: null   # no auto-update server; nothing phones home
+# OTA update feed. Releases are published to a separate PUBLIC repo that holds
+# only installers (source stays private). The app fetches latest.yml from it;
+# no identifiers or telemetry are sent. See docs/updates.md.
+publish:
+  provider: github
+  owner: natefr1
+  repo: murayon-studio-releases
+  releaseType: release
 
 win:
   icon: resources/icon.ico

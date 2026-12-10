@@ -75,7 +75,12 @@
     "build": "theia rebuild:electron && theia build --mode development",
     "build:prod": "theia rebuild:electron && theia build --mode production",
     "start": "theia start --plugins=local-dir:../../plugins",
-    "package": "electron-builder --config electron-builder.yml",
+    "package": "electron-builder --config electron-builder.yml --publish never",
     "clean": "theia clean"
+  },
+  "description": "MURAYON Studio \u2014 engineering, research and software development environment.",
+  "author": {
+    "name": "MURAYON Corporation",
+    "email": "studio@murayon.invalid"
   }
 }

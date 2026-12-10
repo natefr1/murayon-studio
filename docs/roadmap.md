@@ -20,6 +20,7 @@
 | Installers (NSIS, AppImage, deb) | built by `.github/workflows/release.yml` on tag push |
 | Language servers, debuggers, hex editor | bundled via `scripts/plugins.mjs` (Open VSX, per-platform) |
 | Remote development over SSH | `@theia/remote` included (Electron) |
+| OTA updates (notify / auto / off, stable / beta) | done — see updates.md; needs the feed repo + token |
 
 ### Next milestone — MK1.1 (finish Phase 1)
 1. Verify the v0.1.1 Windows installer end to end; fix runtime issues found there.

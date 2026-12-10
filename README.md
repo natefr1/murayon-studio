@@ -44,4 +44,5 @@ scripts/                Build helpers, license audit
 | [Security model](docs/security.md) | Trust, IPC, process isolation, hardware interlocks |
 | [Design system](docs/design-system.md) | Palette, type, density, components |
 | [Third-party licensing](docs/licensing.md) | License review and obligations |
+| [OTA updates](docs/updates.md) | Update feed, settings, shipping a release |
 | [Roadmap](docs/roadmap.md) | Phases and the next milestone |

@@ -13,6 +13,10 @@
     {
       "frontend": "lib/browser/murayon-frontend-module",
       "backend": "lib/node/murayon-backend-module"
+    },
+    {
+      "frontendElectron": "lib/electron-browser/update-frontend",
+      "electronMain": "lib/electron-main/update-main-module"
     }
   ],
   "dependencies": {
@@ -23,7 +27,8 @@
     "@theia/navigator": "1.77.1",
     "@theia/task": "1.77.1",
     "@theia/terminal": "1.77.1",
-    "@theia/workspace": "1.77.1"
+    "@theia/workspace": "1.77.1",
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
     "@types/chai": "^4.3.20",

@@ -44,7 +44,7 @@ export class HomeWidget extends ReactWidget {
                 <Mark size={30} />
                 <div>
                     <div className='mu-home-title'>MURAYON <span>STUDIO</span></div>
-                    <div className='mu-home-sub'>MK1 · v0.1.0 · Core platform</div>
+                    <div className='mu-home-sub'>MK1 · Core platform</div>
                 </div>
             </header>
 
