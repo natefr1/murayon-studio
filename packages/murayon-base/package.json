@@ -1,0 +1,35 @@
+{
+  "name": "@murayon/base",
+  "version": "0.1.0",
+  "description": "Shared MURAYON app foundation: themes, brand mark, OTA updater (Electron main).",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "lib/common/index.js",
+  "files": ["lib", "src"],
+  "theiaExtensions": [
+    { "frontend": "lib/browser/base-frontend-module", "electronMain": "lib/electron-main/update-main-module" }
+  ],
+  "dependencies": {
+    "@theia/core": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "rimraf": "^5.0.10",
+    "typescript": "~5.6.3"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "watch": "tsc -b -w",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && mocha \"lib-test/**/*.spec.js\"",
+    "clean": "rimraf lib lib-test *.tsbuildinfo"
+  },
+  "type": "module"
+}

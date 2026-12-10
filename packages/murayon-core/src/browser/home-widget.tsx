@@ -5,7 +5,7 @@ import { codicon } from '@theia/core/lib/browser/widgets/widget';
 import { CommandService } from '@theia/core/lib/common/command';
 import { WorkspaceService } from '@theia/workspace/lib/browser/workspace-service';
 import URI from '@theia/core/lib/common/uri';
-import { Mark } from './brand.js';
+import { Mark } from '@murayon/base/lib/browser/brand.js';
 import { Pill } from './ws-panel.js';
 import { WsService } from './ws-service.js';
 import { ProjectService } from './project-service.js';

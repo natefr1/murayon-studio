@@ -8,7 +8,7 @@ import { StatusBarAlignment } from '@theia/core/lib/browser/status-bar/status-ba
 import { ElectronIpcConnectionProvider } from '@theia/core/lib/electron-browser/messaging/electron-ipc-connection-source';
 import {
     UPDATE_PATH, UpdateChannel, UpdateClient, UpdateMode, UpdateService, UpdateState, updateLabel
-} from '../common/update-protocol.js';
+} from '@murayon/base/lib/common/update-protocol.js';
 
 const MODE = 'murayon.updates.mode';
 const CHANNEL = 'murayon.updates.channel';

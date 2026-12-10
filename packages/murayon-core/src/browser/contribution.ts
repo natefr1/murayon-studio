@@ -13,7 +13,6 @@ import { StatusBarAlignment } from '@theia/core/lib/browser/status-bar/status-ba
 import { open, OpenerService } from '@theia/core/lib/browser/opener-service';
 import { FileDialogService } from '@theia/filesystem/lib/browser/file-dialog/file-dialog-service';
 import { WorkspaceService } from '@theia/workspace/lib/browser/workspace-service';
-import { MonacoThemingService } from '@theia/monaco/lib/browser/monaco-theming-service';
 import { TaskService } from '@theia/task/lib/browser/task-service';
 import { checkName, TEMPLATES, Template } from '../common/manifest.js';
 import { statusLabel } from '../common/workspaces.js';
@@ -24,7 +23,6 @@ import { ComputeClient, fmtBytes } from './compute-client.js';
 import { HOME_ID } from './home-widget.js';
 import { AGENTS_ID } from './agents-widget.js';
 import { BRAND_ID, TOPBAR_ID } from './topbar.js';
-import { MURAYON_THEMES } from './theme.js';
 import { Launcher } from './launcher.js';
 
 const MURAYON_MENU = [...CommonMenus.FILE_NEW, '0_murayon'];
@@ -42,15 +40,8 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
     @inject(WorkspaceService) protected wss!: WorkspaceService;
     @inject(OpenerService) protected opener!: OpenerService;
     @inject(StatusBar) protected status!: StatusBar;
-    @inject(MonacoThemingService) protected theming!: MonacoThemingService;
     @inject(TaskService) protected tasks!: TaskService;
     @inject(Launcher) protected launcher!: Launcher;
-
-    initialize(): void {
-        for (const t of MURAYON_THEMES) {
-            this.theming.registerParsedTheme(t);
-        }
-    }
 
     async onStart(): Promise<void> {
         // Title row: [brand][menu][project · workspace][command search][actions][window controls].

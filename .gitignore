@@ -16,3 +16,5 @@ lib-test/
 lib/
 node_modules/
 plugins/
+.superpowers/
+packages/*/lib-test/

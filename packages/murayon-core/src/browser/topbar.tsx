@@ -2,7 +2,7 @@ import { inject, injectable, postConstruct } from '@theia/core/shared/inversify'
 import { ReactWidget } from '@theia/core/lib/browser/widgets/react-widget';
 import { codicon } from '@theia/core/lib/browser/widgets/widget';
 import { CommandService } from '@theia/core/lib/common/command';
-import { Wordmark } from './brand.js';
+import { Wordmark } from '@murayon/base/lib/browser/brand.js';
 import { ReactNode } from '@theia/core/shared/react';
 import { WsService } from './ws-service.js';
 import { ProjectService } from './project-service.js';

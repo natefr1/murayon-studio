@@ -10,10 +10,10 @@ export const Mark = ({ size = 16 }: { size?: number }) => (
     </svg>
 );
 
-export const Wordmark = () => (
+export const Wordmark = ({ sub = 'STUDIO' }: { sub?: string }) => (
     <span className='mu-wordmark'>
         <Mark size={16} />
         <span className='mu-wordmark-name'>MURAYON</span>
-        <span className='mu-wordmark-sub'>STUDIO</span>
+        <span className='mu-wordmark-sub'>{sub}</span>
     </span>
 );

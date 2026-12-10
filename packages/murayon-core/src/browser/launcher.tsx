@@ -7,7 +7,7 @@ import { ReactNode } from '@theia/core/shared/react';
 import { statusLabel, WsDef } from '../common/workspaces.js';
 import { WsService } from './ws-service.js';
 import { ProjectService } from './project-service.js';
-import { Mark } from './brand.js';
+import { Mark } from '@murayon/base/lib/browser/brand.js';
 import { Glyph } from './glyphs.js';
 import { Cmd } from './commands.js';
 
