@@ -5,10 +5,18 @@
   "license": "UNLICENSED",
   "private": true,
   "main": "lib/common/index.js",
-  "files": ["lib", "src"],
+  "files": [
+    "lib",
+    "src"
+  ],
   "theiaExtensions": [
-    { "frontend": "lib/browser/academy-frontend-module", "backend": "lib/node/academy-backend-module" },
-    { "frontendElectron": "lib/electron-browser/update-popup" }
+    {
+      "frontend": "lib/browser/academy-frontend-module",
+      "backend": "lib/node/academy-backend-module"
+    },
+    {
+      "frontendElectron": "lib/electron-browser/update-popup"
+    }
   ],
   "dependencies": {
     "@murayon/base": "0.1.0",
@@ -18,7 +26,6 @@
     "@theia/monaco": "1.77.1",
     "@theia/terminal": "1.77.1",
     "@theia/workspace": "1.77.1",
-    "sql.js": "^1.13.0",
     "ts-fsrs": "^5.2.3"
   },
   "devDependencies": {
@@ -26,7 +33,6 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
-    "@types/sql.js": "^1.4.9",
     "chai": "^4.5.0",
     "mocha": "^10.8.2",
     "rimraf": "^5.0.10",

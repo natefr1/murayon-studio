@@ -85,11 +85,11 @@ export const TOOLS: Record<ToolId, ToolDef> = {
     }
 };
 
-/** Which tools each language needs. SQL runs in-process (sql.js); HTML/CSS checks run on Node. */
+/** Which tools each language needs. SQL runs on Node's built-in node:sqlite (Node ≥ 22.13); HTML/CSS checks run on Node. */
 export const LANG_TOOLS: Record<LangId, ToolId[]> = {
     python: ['python'], javascript: ['node'], typescript: ['tsc', 'node'], c: ['cc'], cpp: ['cxx'],
     java: ['javac', 'java'], rust: ['rustc'], swift: ['swiftc'], lua: ['lua'], bash: ['bash'], svl: ['svl'],
-    sql: [], html: ['node'], css: ['node']
+    sql: ['node'], html: ['node'], css: ['node']
 };
 
 export const LANG_NAMES: Record<LangId, string> = {

@@ -1,6 +1,7 @@
 import { Catalog } from './content.js';
 import { Attempt, Store } from './progress.js';
 import { TestResult, ToolId } from './langs.js';
+export type { TestResult };
 import type { Grade4 } from './review.js';
 
 export const ACADEMY_PATH = '/services/murayon/academy';
