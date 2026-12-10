@@ -84,3 +84,18 @@ jobs:
           prerelease: ${{ steps.ver.outputs.pre }}
           files: ${{ matrix.files }}
           fail_on_unmatched_files: true
+      # Same release on this (private) source repo, so it shows under Releases here too.
+      - name: Publish to source repo
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: MURAYON Studio ${{ steps.ver.outputs.tag }}
+          prerelease: ${{ steps.ver.outputs.pre }}
+          files: ${{ matrix.files }}
+          fail_on_unmatched_files: true
+          body: |
+            Installers for MURAYON Studio ${{ steps.ver.outputs.tag }}.
+            Windows: run the Setup .exe. Linux: AppImage (self-updating) or .deb.
+            Installed copies update over the air from natefr1/murayon-studio-releases.
