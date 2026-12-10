@@ -25,6 +25,7 @@ import { HOME_ID } from './home-widget.js';
 import { AGENTS_ID } from './agents-widget.js';
 import { BRAND_ID, TOPBAR_ID } from './topbar.js';
 import { MURAYON_THEMES } from './theme.js';
+import { Launcher } from './launcher.js';
 
 const MURAYON_MENU = [...CommonMenus.FILE_NEW, '0_murayon'];
 
@@ -43,6 +44,7 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
     @inject(StatusBar) protected status!: StatusBar;
     @inject(MonacoThemingService) protected theming!: MonacoThemingService;
     @inject(TaskService) protected tasks!: TaskService;
+    @inject(Launcher) protected launcher!: Launcher;
 
     initialize(): void {
         for (const t of MURAYON_THEMES) {
@@ -59,6 +61,10 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
         this.proj.onChange(() => this.updateStatus());
         this.compute.onSnap(() => this.updateStatus());
         this.updateStatus();
+    }
+
+    async onDidInitializeLayout(): Promise<void> {
+        if (await this.launcher.showAtStartup()) { this.launcher.present(); }
     }
 
     /** Runs only when there is no saved layout (first launch or after "Reset Workbench Layout"). */
@@ -149,6 +155,7 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
                 (e ? this.msg.error.bind(this.msg) : this.msg.info.bind(this.msg))(`Manifest: ${e} error(s), ${w} warning(s). Details in Problems.`);
             }
         });
+        reg.registerCommand(Cmd.launcher, { execute: () => this.launcher.open ? this.launcher.dismiss() : this.launcher.present() });
         reg.registerCommand(Cmd.home, { execute: () => this.reveal(HOME_ID, 'main') });
         reg.registerCommand(Cmd.agents, { execute: () => this.reveal(AGENTS_ID, 'right') });
         reg.registerCommand(Cmd.build, { execute: () => this.build() });
@@ -217,6 +224,7 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
 
     registerKeybindings(keys: KeybindingRegistry): void {
         keys.registerKeybinding({ command: Cmd.switchWs.id, keybinding: 'ctrlcmd+alt+w' });
+        keys.registerKeybinding({ command: Cmd.launcher.id, keybinding: 'ctrlcmd+alt+0' });
         keys.registerKeybinding({ command: Cmd.build.id, keybinding: 'ctrlcmd+shift+b' });
         this.ws.reg.all().forEach((d, i) => {
             if (i < 9) { keys.registerKeybinding({ command: `murayon.workspace.${d.id}`, keybinding: `ctrlcmd+alt+${i + 1}` }); }

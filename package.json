@@ -19,13 +19,15 @@
     "watch": "npm run watch -w @murayon/core",
     "test": "npm test -w @murayon/core",
     "lint": "npm run lint -w @murayon/core",
-    "download:plugins": "theia download:plugins --rate-limit=15 --parallel=false",
-    "package": "npm run build && npm run package -w @murayon/studio-electron",
+    "download:plugins": "theia download:plugins --rate-limit=15 --parallel=false && node scripts/plugins.mjs",
+    "package": "npm run build:prod && npm run package -w @murayon/studio-electron",
     "clean": "npm run clean --workspaces --if-present",
-    "licenses": "node scripts/licenses.js"
+    "licenses": "node scripts/licenses.js",
+    "build:prod": "npm run build -w @murayon/core && npm run build:prod -w @murayon/studio-electron"
   },
   "devDependencies": {
-    "@theia/cli": "1.77.1"
+    "@theia/cli": "1.77.1",
+    "extract-zip": "^2.0.1"
   },
   "theiaPluginsDir": "plugins",
   "theiaPlugins": {

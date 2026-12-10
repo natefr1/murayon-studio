@@ -1,0 +1,64 @@
+name: Release
+
+# Builds installers with every bundled plugin. Push a tag like v0.1.1 to publish
+# a (private) GitHub Release; run manually from the Actions tab to get the
+# installers as a downloadable workflow artifact without releasing.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win32-x64
+            files: applications/electron/dist/*.exe
+          - os: ubuntu-22.04
+            target: linux-x64
+            files: |
+              applications/electron/dist/*.AppImage
+              applications/electron/dist/*.deb
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Linux build deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxkbfile-dev libsecret-1-dev rpm
+      - run: npm ci
+      - run: npm test
+      - name: Download plugins
+        run: npm run download:plugins
+        env:
+          MURAYON_TARGET: ${{ matrix.target }}
+      - name: Build and package
+        run: npm run package
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MURAYON-Studio-${{ matrix.target }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.files }}
+          draft: false
+          prerelease: true

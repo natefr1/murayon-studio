@@ -3,7 +3,7 @@
   "name": "@murayon/studio-electron",
   "productName": "MURAYON Studio",
   "version": "0.1.0",
-  "main": "lib/backend/electron-main.js",
+  "main": "scripts/murayon-main.mjs",
   "license": "UNLICENSED",
   "theia": {
     "target": "electron",
@@ -58,6 +58,7 @@
     "@theia/plugin-ext-vscode": "1.77.1",
     "@theia/preferences": "1.77.1",
     "@theia/process": "1.77.1",
+    "@theia/remote": "1.77.1",
     "@theia/scm": "1.77.1",
     "@theia/search-in-workspace": "1.77.1",
     "@theia/task": "1.77.1",

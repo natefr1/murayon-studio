@@ -29,7 +29,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run licenses
-      - run: npm run download:plugins
-      - run: npm run build
+      - run: npm run build:browser
         env:
           NODE_OPTIONS: --max-old-space-size=6144

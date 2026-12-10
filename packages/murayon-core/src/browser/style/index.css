@@ -163,3 +163,83 @@ kbd, .mu-tb kbd { font-family: var(--mu-mono); font-size: 10.5px; padding: 1px 5
 @media (prefers-reduced-motion: reduce) {
     .mu-meter-fill { transition: none; }
 }
+
+/* ---------- Workspace launcher ---------- */
+
+.mu-brand-btn { all: unset; cursor: pointer; display: flex; align-items: center; height: 100%; border-radius: var(--mu-radius); }
+.mu-brand-btn:hover .mu-wordmark-name { color: var(--theia-editor-foreground); }
+.mu-brand-btn:focus-visible { outline: 1px solid var(--mu-acc); }
+
+.mu-launcher {
+    position: fixed; inset: 0; z-index: 4500; outline: none; /* below Theia dialogs (5000) */
+    background: var(--theia-titleBar-activeBackground);
+    color: var(--theia-foreground);
+    animation: mu-l-in 180ms ease-out;
+    overflow: auto;
+}
+@keyframes mu-l-in { from { opacity: 0; } to { opacity: 1; } }
+.mu-l { position: relative; min-height: 100%; display: flex; flex-direction: column; padding: 44px clamp(24px, 6vw, 96px) 22px; box-sizing: border-box; }
+.mu-l-grid-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--theia-foreground) 5%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--theia-foreground) 5%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+.mu-l-head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 0 auto 32px; width: 100%; max-width: 1180px; flex-wrap: wrap; }
+.mu-l-brand { display: flex; align-items: center; gap: 14px; color: var(--theia-editor-foreground); }
+.mu-l-title { font-size: 19px; font-weight: 650; letter-spacing: 0.18em; }
+.mu-l-title span { font-weight: 400; font-size: 14px; letter-spacing: 0.26em; color: var(--theia-descriptionForeground); }
+.mu-l-sub { font-size: 12px; color: var(--theia-descriptionForeground); margin-top: 3px; letter-spacing: 0.02em; }
+.mu-l-project { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.mu-l-project-label { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--theia-descriptionForeground); }
+.mu-l-project-name { color: var(--theia-editor-foreground); font-weight: 500; margin-right: 6px; }
+.mu-l-ghost { font: inherit; font-size: 12px; color: var(--theia-foreground); background: transparent; border: 1px solid var(--mu-hair); border-radius: var(--mu-radius); padding: 4px 10px; cursor: pointer; }
+.mu-l-ghost:hover { border-color: var(--theia-input-border); color: var(--theia-editor-foreground); }
+
+.mu-l-tiles { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 1180px; margin: 0 auto; }
+@media (max-width: 900px) { .mu-l-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mu-l-tile {
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; gap: 10px; min-height: 196px; padding: 16px 18px 14px;
+    border-radius: var(--mu-radius-lg);
+    border: 1px solid var(--mu-hair);
+    background: color-mix(in srgb, var(--theia-editorWidget-background) 70%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+.mu-l-tile .mu-glyph { color: var(--theia-descriptionForeground); margin: 4px 0 2px; transition: color 140ms ease; }
+.mu-l-tile-top { display: flex; justify-content: space-between; align-items: center; }
+.mu-l-idx { font-family: var(--mu-mono); font-size: 11px; color: var(--theia-descriptionForeground); letter-spacing: 0.06em; }
+.mu-l-name { font-size: 16px; font-weight: 600; color: var(--theia-editor-foreground); letter-spacing: 0.01em; }
+.mu-l-desc { font-size: 12px; line-height: 1.5; color: var(--theia-descriptionForeground); flex: 1; }
+.mu-l-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--theia-descriptionForeground); padding-top: 9px; border-top: 1px solid var(--mu-hair); }
+.mu-l-enter { font-family: var(--mu-mono); color: var(--mu-acc); }
+.mu-l-planned .mu-l-name, .mu-l-planned .mu-glyph { opacity: 0.72; }
+.mu-l-sel {
+    border-color: color-mix(in srgb, var(--mu-acc) 70%, transparent);
+    background: color-mix(in srgb, var(--theia-editorWidget-background) 92%, var(--mu-acc) 8%);
+    transform: translateY(-1px);
+}
+.mu-l-sel .mu-glyph { color: var(--theia-editor-foreground); opacity: 1; }
+.mu-l-sel .mu-l-name { opacity: 1; }
+.mu-l-tile:focus-visible { outline: 1px solid var(--mu-acc); outline-offset: 2px; }
+
+.mu-l-foot-bar { position: relative; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; width: 100%; max-width: 1180px; margin: 28px auto 0; font-size: 11.5px; color: var(--theia-descriptionForeground); }
+.mu-l-foot-bar kbd { margin-right: 3px; }
+.mu-l-spacer { flex: 1; }
+.mu-l-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--theia-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+    .mu-launcher { animation: none; }
+    .mu-l-tile { transition: none; }
+    .mu-l-sel { transform: none; }
+}
+
+/* ---------- Emblem colors (from the MURAYON brand files) ---------- */
+:root { --mu-mark-body: #eeebe4; --mu-mark-peak: #9ec3d8; }               /* dark mode: Bone + glacier */
+body.theia-light { --mu-mark-body: #0e0e10; --mu-mark-peak: #6e9bb8; }  /* light mode: ink + steel */
+.mu-mark-body { fill: var(--mu-mark-body); }
+.mu-mark-peak { fill: var(--mu-mark-peak); }

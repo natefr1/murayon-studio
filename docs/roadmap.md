@@ -16,16 +16,17 @@
 | Agent interface contract + panel | done (no connection) |
 | Unit + integration tests | 15 passing |
 | License audit tooling | done |
-| Installers (NSIS, AppImage, deb) | configured, not yet produced |
+| Workspace launcher (startup mode-select screen) | done |
+| Installers (NSIS, AppImage, deb) | built by `.github/workflows/release.yml` on tag push |
+| Language servers, debuggers, hex editor | bundled via `scripts/plugins.mjs` (Open VSX, per-platform) |
+| Remote development over SSH | `@theia/remote` included (Electron) |
 
 ### Next milestone — MK1.1 (finish Phase 1)
-1. First Electron launch on Windows; fix any runtime issues; produce the NSIS installer.
-2. Language servers: add clangd, rust-analyzer, basedpyright, gopls, Java to `theiaPlugins` and verify each.
-3. SVL extension from the SVL 0.8.7 grammar/LSP/CLI.
-4. Hex editor (`ms-vscode.hexeditor` from Open VSX) and binary inspection.
-5. Settings UI page for MURAYON preferences; custom icon set replacing codicons in the activity bar.
-6. Playwright UI test suite in CI against the browser build.
-7. Remote development over SSH (evaluate `@theia/remote`).
+1. Verify the v0.1.1 Windows installer end to end; fix runtime issues found there.
+2. Verify each bundled language server/debugger on Windows (clangd needs LLVM installed or downloads it; Go needs the Go toolchain; Java bundles its JRE).
+3. SVL extension from the SVL 0.8.7 grammar/LSP/CLI, plus a GitHub Linguist entry so the repo shows SVL.
+4. Settings UI page for MURAYON preferences; custom icon set replacing codicons in the activity bar.
+5. Playwright UI test suite in CI against the browser build.
 
 ## Phase 2 — Scientific computing
 Python env manager (venv/conda/uv detection), Jupyter notebooks (Theia notebook + ipykernel), KaTeX math in Markdown, Pint unit-aware calculations, plots, background execution, result persistence, SQLite app database.

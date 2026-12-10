@@ -15,6 +15,8 @@ export const BRAND_ID = 'murayon.brand';
 /** Wordmark at the far left of the title row, before the menu. */
 @injectable()
 export class BrandBar extends ReactWidget {
+    @inject(CommandService) protected cmds!: CommandService;
+
     @postConstruct()
     protected init(): void {
         this.id = BRAND_ID;
@@ -22,7 +24,8 @@ export class BrandBar extends ReactWidget {
         this.update();
     }
     protected render(): ReactNode {
-        return <Wordmark />;
+        return <button className='mu-brand-btn' title='Workspace launcher (Ctrl+Alt+0)'
+            onClick={() => this.cmds.executeCommand(Cmd.launcher.id)}><Wordmark /></button>;
     }
 }
 

@@ -36,11 +36,23 @@ Current suites: manifest schema/validation/templates, name validation, workspace
 
 UI checks (manual or Playwright against the browser build): app loads without console errors; theme applied; title-row bar; workspace switch via `Ctrl+Alt+1..9`; open file; terminal runs commands; manifest init + validation reported in Problems and status bar.
 
+## Bundled plugins
+
+`npm run download:plugins` runs two steps: Theia's built-in pack (Git, grammars, TS/JSON/HTML/CSS/Markdown features), then `scripts/plugins.mjs`, which resolves the latest Open VSX build of each extra plugin **for the target platform** (set `MURAYON_TARGET=win32-x64` to cross-download) and records versions in `plugins/murayon-plugins.lock.json`:
+
+clangd (C/C++), CodeLLDB (C/C++/Rust debugging), rust-analyzer, basedpyright (Python), debugpy, Go, Red Hat Java + Java debugger, Bash IDE, x86-64 assembly, Hex Editor.
+
+Pin a version by adding `version` to its entry in `PLUGINS`. Some need a toolchain on PATH to be useful: clangd (LLVM), Go (go), C/C++ builds (compiler).
+
 ## Packaging
 
+Installers are built in GitHub Actions (`release.yml`) on Windows and Linux runners:
+
 ```bash
-npm run package
+git tag v0.1.1 && git push origin v0.1.1   # builds + publishes a private pre-release
 ```
+
+Or run the **Release** workflow manually from the Actions tab to get the installers as a workflow artifact. Locally: `npm run package`.
 
 Produces `applications/electron/dist/MURAYON-Studio-<ver>-win-x64.exe` (NSIS) on Windows, and AppImage + .deb on Linux. Build each OS on that OS (or in CI runners). Plugins in `./plugins` are copied into the installer so language features work offline. Production bundle: `npm run build:prod -w @murayon/studio-electron` before packaging.
 

@@ -3,15 +3,19 @@ productName: MURAYON Studio
 copyright: Copyright © 2026 MURAYON Corporation
 electronDist: ../../node_modules/electron/dist
 electronVersion: 45.4.1
-asar: false   # Theia loads plugins and native modules from disk
+npmRebuild: false   # native modules are already rebuilt for Electron by `theia rebuild:electron`
+asar: false         # Theia loads plugins and native modules from disk
 directories:
   buildResources: resources
   output: dist
 files:
   - src-gen
   - lib
+  - scripts
+  - resources/icon.png
   - package.json
-  - "!**node_modules/electron/**"
+  - "!**/node_modules/electron/**"
+  - "!**/*.map"
 extraResources:
   - from: ../../plugins
     to: app/plugins
@@ -21,19 +25,29 @@ extraResources:
 publish: null   # no auto-update server; nothing phones home
 
 win:
-  target: [nsis]
-  artifactName: MURAYON-Studio-${version}-win-x64.${ext}
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: MURAYON-Studio-${version}-Setup-x64.${ext}
 nsis:
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MURAYON Studio
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  license: ../../LICENSE
 
 linux:
+  executableName: murayon-studio
+  icon: resources/icon.png
   target: [AppImage, deb]
   category: Development
   artifactName: MURAYON-Studio-${version}-linux-${arch}.${ext}
-  maintainer: MURAYON Corporation
+  maintainer: MURAYON Corporation <studio@murayon.invalid>
 
 mac:
   target: [dmg]

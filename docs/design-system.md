@@ -37,4 +37,4 @@ Only on floating layers (command palette, menus, notifications, dialogs): `backd
 - **Meter:** 4px track, accent fill, tabular value on the right.
 
 ## Brand
-Mark: two-peak "M" range with the summit lifted above it, monochrome `currentColor` (`brand.tsx`). Wordmark: **MURAYON** (650 weight, 0.16em) + STUDIO (400, 0.22em, secondary color).
+Emblem: two-peak "M" range with the summit lifted above it — vector trace of `resources/brand/MURAYON_Emblem_*.png` (`brand.tsx`). Dark mode: Bone body `#eeebe4` + glacier summit `#9ec3d8` (Basalt Signature). Light mode: ink `#0e0e10` + steel `#6e9bb8`. App icon: the dark-mode emblem on a graphite tile. Wordmark: **MURAYON** (650 weight, 0.16em) + STUDIO (400, 0.22em, secondary color).

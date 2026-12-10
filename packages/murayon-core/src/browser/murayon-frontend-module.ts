@@ -16,12 +16,14 @@ import { HomeWidget, HOME_ID } from './home-widget.js';
 import { AgentsWidget, AGENTS_ID } from './agents-widget.js';
 import { BrandBar, BRAND_ID, TopBar, TOPBAR_ID } from './topbar.js';
 import { MurayonContribution } from './contribution.js';
+import { Launcher } from './launcher.js';
 
 export default new ContainerModule(bind => {
     bind(ComputeService).toDynamicValue(ctx => ServiceConnectionProvider.createProxy<ComputeService>(ctx.container, COMPUTE_PATH)).inSingletonScope();
     bind(ComputeClient).toSelf().inSingletonScope();
     bind(WsService).toSelf().inSingletonScope();
     bind(ProjectService).toSelf().inSingletonScope();
+    bind(Launcher).toSelf().inSingletonScope();
 
     bind(MurayonContribution).toSelf().inSingletonScope();
     for (const id of [FrontendApplicationContribution, CommandContribution, MenuContribution, KeybindingContribution]) {
