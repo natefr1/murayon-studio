@@ -103,8 +103,26 @@ export interface Ex {
 
 export interface Card { id: string; front: string; back: string; code?: string; }
 
+/** Engineering project brief (curriculum doc §12): a spec, not a tutorial. */
+export interface Project {
+    id: string;              // 'prj-task-engine'
+    title: string;
+    tier: 1 | 2 | 3 | 4 | 5 | 6;
+    langs: LangId[];         // allowed languages (student picks)
+    hours: string;           // '80–120'
+    area: string;            // 'Distributed systems'
+    objective: string;       // markdown
+    milestones: string[];
+    acceptance: string[];
+    stretch?: string[];
+    requires?: string[];     // course ids recommended first
+    flagship?: boolean;
+    original?: boolean;      // student defines the problem
+}
+
 export interface Catalog {
     courses: Course[];
+    projects: Project[];
     /** lesson id → lesson, only lessons that are published (not draft) */
     lessons: Record<string, Lesson>;
     version: string;         // content bundle version

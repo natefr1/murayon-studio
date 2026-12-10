@@ -43,6 +43,9 @@ export type TutorMode = 'teacher' | 'socratic' | 'reviewer' | 'debug' | 'archite
 export interface ChatMsg { role: 'user' | 'assistant'; content: string; }
 export interface AiSettings { provider: 'groq' | 'gemini' | 'ollama' | 'custom'; model: string; baseUrl?: string; }
 
+export interface Check { name: string; ok: boolean; detail?: string; }
+export interface ProjectInfo { id: string; dir: string; checks?: Check[]; repo?: string; }
+
 export interface ContentUpdate { available: boolean; version?: string; notes?: string; error?: string; }
 
 export const AcademyService = Symbol('AcademyService');
@@ -74,6 +77,12 @@ export interface AcademyService {
     aiSet(s: AiSettings, key?: string): Promise<void>;
     aiStatus(): Promise<{ s: AiSettings; hasKey: boolean }>;
     chat(mode: TutorMode, msgs: ChatMsg[], context: string): Promise<{ ok: boolean; text: string }>;
+
+    /** Scaffolds the professional repo layout for a project (never overwrites). */
+    projectStart(id: string, lang: string): Promise<ProjectInfo>;
+    /** Automated review: structure, secret scan, the project's own test command. */
+    projectCheck(id: string): Promise<ProjectInfo>;
+    openFolder(dir: string): Promise<void>;
 
     checkContent(): Promise<ContentUpdate>;
     installContent(): Promise<ContentUpdate>;
