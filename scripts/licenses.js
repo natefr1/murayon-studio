@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ALLOW = /^(\(?)(MIT|ISC|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|0BSD|BlueOak-1\.0\.0|CC0-1\.0|Unlicense|Python-2\.0|MIT\/X11|Public Domain|WTFPL)/;
+const ALLOW = /^(\(?)(MIT|ISC|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|0BSD|BlueOak-1\.0\.0|CC0-1\.0|Unlicense|Python-2\.0|MIT\/X11|Public Domain|WTFPL|BSD$)/;
 // Reviewed and accepted with obligations — see docs/licensing.md.
 const REVIEWED = {
     'EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0': 'Theia: used unmodified as separate modules',
