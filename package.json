@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "murayon-studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MURAYON Studio — engineering, research and software development environment.",
   "license": "UNLICENSED",
   "engines": {

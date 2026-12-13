@@ -14,7 +14,7 @@
 | Git, grammars, language features | via plugins — run `npm run download:plugins` |
 | Compute monitor (CPU/mem/NVIDIA GPU) | done |
 | Agent interface contract + panel | done (no connection) |
-| Unit + integration tests | 15 passing |
+| Unit + integration tests | 47 passing |
 | License audit tooling | done |
 | Workspace launcher (startup mode-select screen) | done |
 | Installers (NSIS, AppImage, deb) | built by `.github/workflows/release.yml` on tag push |
@@ -31,6 +31,19 @@
 
 ## v0.2.0 — Studio redesign (done)
 Focus layout, new Studio mark, workspace launcher shows only built workspaces, **One-click Run** (Ctrl+F5; Python/venv, JS/TS, Go, Rust/Cargo, C/C++, Java, shell, PowerShell, npm scripts, Make; custom commands via `murayon.run.commands`), **Project Overview** (git state, recent files, notes, TODO/FIXME scan), **Notes beside code** (`notes/files/<path>.md`, Ctrl+Alt+N) and a dated log (`notes/log.md`), installer closes running copies before updating.
+
+## v0.3.0 — Mathematics workspace (done)
+**MURAYON Mathematics** (main-area view, own navigation, local computation):
+- **Calculator**: 64-digit decimal arithmetic (mathjs BigNumber), exact forms when the symbolic engine finds one, units with dimension checks, matrices, variables and functions, RAD/DEG, programmer bases, LaTeX rendering (KaTeX). Symbolic: `diff`, `integrate` (indefinite/definite), exact `solve`, numeric `nsolve`, `limit`, `taylor`, `simplify`/`factor`/`expand`/`partfrac` (nerdamer-prime). Results say whether they are numeric, exact or symbolic.
+- **Blueprint**: node editor (@xyflow/react) with live topological evaluation — inputs, sliders, constants, arithmetic, expression nodes (free letters become inputs), library formulas solved for any variable, logic, futures/expectancy/position-size/compound nodes, normal/binomial/streak probability, seeded Monte Carlo, display nodes. Loops and bad inputs are reported per node. Export a chain as one equation; save/open named blueprints.
+- **Graph**: functions of x with automatic parameter sliders, pan/zoom, trace, y-intercepts and numerically located roots.
+- **Finance**: futures (CME presets MNQ/NQ/MES/ES/MYM/YM/M2K/RTY/MGC/GC/MCL/CL; points or ticks; costs; R:R; break-even; position size), stocks, compound growth/CAGR/loan payment, expectancy lab (EV, SD, break-even, Kelly), trade statistics from pasted P&L or CSV.
+- **Probability**: 8 distributions with interval probabilities, exact combinatorics (BigInt), exact losing-streak probability, seeded Monte Carlo (bands, drawdown, ruin, histogram; win/loss, normal or bootstrap from your trades), prop-firm evaluation simulator (trailing EOD/per-trade/static drawdown, daily limit, min days, deadline, consistency) with multi-account correlated-vs-independent comparison. Every simulation lists its assumptions.
+- **Formulas**: ~60 formulas (finance, trading, probability, mechanics, electrical, thermal, automotive, geometry, waves/computing), plain-English search, solve for any variable (exact, numeric fallback).
+
+Also: the title bar is now a plain drag strip; Run, go-to-file, switch project and workspaces moved to the left rail under Run & Debug.
+
+Not yet: step-by-step solutions, notebooks/Python, 3D graphs, CSV import for blueprints, exporting blueprints to Python.
 
 ## Phase 2 — Scientific computing
 Python env manager (venv/conda/uv detection), Jupyter notebooks (Theia notebook + ipykernel), KaTeX math in Markdown, Pint unit-aware calculations, plots, background execution, result persistence, SQLite app database.

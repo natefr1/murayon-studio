@@ -10,6 +10,8 @@ export const WS_PANEL_PREFIX = 'murayon.ws.';
 const KEY = 'murayon.activeWorkspace';
 /** Theia's file explorer view container id. The Code workspace uses the standard explorer. */
 const EXPLORER_ID = 'explorer-view-container';
+/** Workspaces whose UI is a main-area view instead of a side panel. */
+const MAIN_VIEWS: Record<string, string> = { math: 'murayon.math' };
 
 /**
  * Owns the workspace registry and the active workspace. Only built workspaces
@@ -71,6 +73,12 @@ export class WsService {
         this.changed.fire(def);
         if (id === 'code') {
             await this.shell.revealWidget(EXPLORER_ID);
+            return;
+        }
+        if (MAIN_VIEWS[id]) {
+            const v = await this.widgets.getOrCreateWidget(MAIN_VIEWS[id]);
+            if (!v.isAttached) { await this.shell.addWidget(v, { area: 'main' }); }
+            await this.shell.activateWidget(v.id);
             return;
         }
         const w = await this.widgets.getOrCreateWidget(WS_PANEL_PREFIX.slice(0, -1), { id });

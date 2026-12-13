@@ -76,12 +76,18 @@ export const BUILTIN_WS: WsDef[] = [
         ]
     },
     {
-        id: 'math', label: 'Mathematics', icon: 'symbol-operator', status: 'planned', phase: 2, order: 50,
-        summary: 'Notebooks, symbolic and numeric math, unit-aware calculation.',
+        id: 'math', label: 'Mathematics', icon: 'symbol-operator', status: 'partial', phase: 2, order: 50,
+        summary: 'Calculator, live math blueprints, graphing, finance and probability.',
         caps: [
-            { name: 'Python environment management', status: 'planned' },
-            { name: 'Jupyter-compatible notebooks', status: 'planned' },
-            { name: 'Pint unit-aware calculations', status: 'planned' }
+            { name: 'Scientific calculator (64-digit, units, matrices, variables)', status: 'available' },
+            { name: 'Symbolic math (derivatives, integrals, exact solve, limits, series)', status: 'available' },
+            { name: 'Math Blueprint node editor with live evaluation', status: 'available' },
+            { name: 'Graphing with sliders, trace and roots', status: 'available' },
+            { name: 'Finance: futures, stocks, growth, loans, expectancy, trade statistics', status: 'available' },
+            { name: 'Probability: distributions, combinatorics, streaks, Monte Carlo, evaluation simulator', status: 'available' },
+            { name: 'Formula library with solve-for-any-variable', status: 'available' },
+            { name: 'Step-by-step solutions', status: 'planned' },
+            { name: 'Jupyter-compatible notebooks / Python', status: 'planned' }
         ]
     },
     {

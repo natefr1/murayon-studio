@@ -28,6 +28,7 @@ import { NotesService } from './notes-service.js';
 import { RunService } from './run-service.js';
 import { DASHBOARD_ID } from './dashboard.js';
 import { TOPBAR_ID } from './topbar.js';
+import { RAIL_ACTIONS_ID } from './rail-actions.js';
 import { MURAYON_THEMES } from './theme.js';
 import { Launcher } from './launcher.js';
 
@@ -65,7 +66,7 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
 
     async onStart(): Promise<void> {
         await this.shell.addWidget(await this.widgets.getOrCreateWidget(TOPBAR_ID), { area: 'top' });
-
+        // Run / quick open / project / workspaces go in the rail, right under the view icons.
         this.compute.use(5000);
         this.ws.onChange(() => this.updateStatus());
         this.proj.onChange(() => this.updateStatus());
@@ -75,6 +76,18 @@ export class MurayonContribution implements FrontendApplicationContribution, Com
     }
 
     async onDidInitializeLayout(): Promise<void> {
+        // Inside the left tab bar node, after the tab list, so the actions sit right under
+        // Run & Debug. The tab bar's overflow logic only measures the tabs. Needs the shell
+        // to be in the document, hence here and not in onStart.
+        const actions = await this.widgets.getOrCreateWidget(RAIL_ACTIONS_ID);
+        const place = (tries: number) => {
+            const bar = this.shell.leftPanelHandler.tabBar.node;
+            if (actions.isAttached) { return; }
+            if (!bar.isConnected) { if (tries > 0) { setTimeout(() => place(tries - 1), 100); } return; }
+            const row = bar.querySelector(':scope > .theia-tabBar-tab-row');
+            Widget.attach(actions, bar, (row?.nextElementSibling as HTMLElement | null) ?? null);
+        };
+        place(50);
         for (const area of ['left', 'right', 'bottom'] as const) {
             for (const w of this.shell.getWidgets(area)) {
                 if (hidden(w.id)) { w.close(); }

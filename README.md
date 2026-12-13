@@ -2,7 +2,7 @@
 
 Engineering, research and software development environment — MURAYON Corporation. Proprietary.
 
-**Status: v0.2.0.** Code, Research (notes) and Compute workspaces are usable. Unbuilt workspaces are hidden in the app and listed as "coming next" on the launcher.
+**Status: v0.3.0.** Code, Mathematics, Research (notes) and Compute workspaces are usable. Unbuilt workspaces are hidden in the app and listed as "coming next" on the launcher.
 
 Highlights: One-click Run (Ctrl+F5) for any file or project, Project Overview, notes beside code (Ctrl+Alt+N), OTA updates.
 

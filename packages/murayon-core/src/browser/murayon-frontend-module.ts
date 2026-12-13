@@ -18,11 +18,13 @@ import { WsPanel, WsPanelOptions } from './ws-panel.js';
 import { Dashboard, DASHBOARD_ID } from './dashboard.js';
 import { AgentsWidget, AGENTS_ID } from './agents-widget.js';
 import { TopBar, TOPBAR_ID } from './topbar.js';
+import { RailActions, RAIL_ACTIONS_ID } from './rail-actions.js';
 import { MurayonContribution } from './contribution.js';
 import { Launcher } from './launcher.js';
 import { RunService, RUN_COMMANDS_PREF } from './run-service.js';
 import { NotesService } from './notes-service.js';
 import { MurayonShell } from './shell.js';
+import { MathWidget, MATH_ID } from './math/math-widget.js';
 import { ApplicationShell } from '@theia/core/lib/browser/shell/application-shell';
 
 const schema: PreferenceSchema = {
@@ -74,4 +76,6 @@ export default new ContainerModule((bind, _unbind, _isBound, rebind) => {
     single(DASHBOARD_ID, Dashboard);
     single(AGENTS_ID, AgentsWidget); // not shown; kept so layouts saved by 0.1.x restore cleanly
     single(TOPBAR_ID, TopBar);
+    single(RAIL_ACTIONS_ID, RailActions);
+    single(MATH_ID, MathWidget);
 });

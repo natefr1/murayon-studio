@@ -121,42 +121,36 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .theia-button { border-radius: var(--mu-r); font-weight: 500; }
 .theia-input, .theia-select { border-radius: var(--mu-r); }
 
-/* ---------- Top bar (the only bar) ---------- */
+/* ---------- Title strip (drag handle only) ---------- */
 
-#theia-top-panel { display: flex; flex-direction: row; align-items: stretch; background: var(--mu-canvas); border-bottom: none; min-height: 40px; }
+#theia-top-panel { display: flex; flex-direction: row; align-items: stretch; background: var(--mu-canvas); border-bottom: none; min-height: 34px; }
 #theia-top-panel > .theia-icon { display: none; }
 #theia-top-panel > .mu-topbar { order: 1; flex: 1 1 auto; min-width: 0; height: 100%; }
 #theia-top-panel > *:not(.mu-topbar):not(.theia-icon) { order: 2; }
-.mu-topbar button { -webkit-app-region: no-drag; }
-.mu-tb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 480px) minmax(0, 1fr); align-items: center; height: 40px; padding: 0 8px 0 10px; gap: 14px; }
-.mu-tb button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
-.mu-tb-left, .mu-tb-right { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.mu-tb-left { overflow: hidden; }
-.mu-tb-brand { flex: 0 1 auto; min-width: 30px; overflow: hidden; }
-.mu-tb-right { justify-content: flex-end; }
-.mu-tb-brand { display: flex; align-items: center; height: 30px; padding: 0 6px; border-radius: var(--mu-r); }
-.mu-tb-brand:hover { background: color-mix(in srgb, var(--theia-foreground) 7%, transparent); }
-.mu-tb-project { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: var(--mu-r); color: var(--theia-foreground) !important; font-weight: 500; max-width: 280px; white-space: nowrap; overflow: hidden; }
-.mu-tb-project > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.mu-tb-project .codicon-chevron-down { font-size: 12px; opacity: 0.55; }
-.mu-tb-project:hover { background: color-mix(in srgb, var(--theia-foreground) 7%, transparent); }
-.mu-tb-err { color: var(--theia-editorError-foreground); }
-.mu-tb-search {
-    display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 8px;
-    background: var(--mu-card) !important; border: 1px solid var(--mu-hair) !important;
-    color: var(--theia-descriptionForeground) !important; font-size: 12px; text-align: left;
+.mu-strip { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap; }
+.mu-strip-project { font-size: 12px; color: var(--theia-descriptionForeground); overflow: hidden; text-overflow: ellipsis; }
+.mu-strip-dot { margin-right: 10px; opacity: 0.5; }
+
+/* ---------- Rail action group (under the view icons) ---------- */
+
+.mu-rail-actions { flex: 0 0 auto; }
+/* The action group lives inside the left tab bar, directly under the view icons. */
+.lm-TabBar.theia-app-left > .theia-tabBar-tab-row,
+.lm-TabBar.theia-app-left .lm-TabBar-content-container { height: auto !important; flex: 0 0 auto !important; }
+.mu-rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; }
+.mu-rail-sep { width: 22px; height: 1px; background: var(--mu-hair); margin: 2px 0 4px; }
+.mu-rail-btn {
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+    color: var(--theia-activityBar-inactiveForeground); font-size: 18px;
+    transition: background 120ms ease, color 120ms ease;
 }
-.mu-tb-search:hover { border-color: var(--theia-input-border) !important; color: var(--theia-foreground) !important; }
-.mu-tb-search-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mu-tb-search-text b { font-family: var(--mu-mono); font-weight: 600; }
-.mu-tb-run {
-    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border-radius: 8px;
-    background: var(--theia-button-background) !important; color: var(--theia-button-foreground) !important; font-weight: 500;
-    max-width: 260px;
-}
-.mu-tb-run:hover:not(:disabled) { background: var(--theia-button-hoverBackground) !important; }
-.mu-tb-run:disabled { background: var(--mu-card) !important; color: var(--theia-descriptionForeground) !important; cursor: default; }
-.mu-tb-run-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-rail-btn .codicon { font-size: 18px; }
+.mu-rail-btn:hover { color: var(--theia-activityBar-foreground); background: color-mix(in srgb, var(--theia-foreground) 7%, transparent); }
+.mu-rail-run.mu-ready { color: var(--mu-ok); }
+.mu-rail-run.mu-ready:hover { background: color-mix(in srgb, var(--mu-ok) 16%, transparent); }
+.mu-rail-ws .mu-mark { opacity: 0.85; }
+.mu-rail-ws:hover .mu-mark { opacity: 1; }
 kbd { font-family: var(--mu-mono); font-size: 10.5px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--mu-hair); color: var(--theia-descriptionForeground); background: transparent; }
 
 .mu-wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--theia-foreground); user-select: none; }
@@ -309,15 +303,9 @@ kbd { font-family: var(--mu-mono); font-size: 10.5px; padding: 1px 5px; border-r
 .mu-agent-role { color: var(--theia-descriptionForeground); font-size: 11.5px; margin-top: 3px; }
 
 /* ---------- Desktop (Electron custom title bar) ---------- */
-/* The top bar is the window's drag handle; its controls opt out. */
-#theia-top-panel > .mu-topbar, .mu-topbar .mu-tb { -webkit-app-region: drag !important; }
-.mu-topbar button { -webkit-app-region: no-drag !important; }
-/* Our bar shows the project; Theia's centered window title would sit under the search field. */
+/* The whole strip is the window drag handle; it contains nothing clickable. */
+#theia-top-panel > .mu-topbar, .mu-strip { -webkit-app-region: drag !important; }
 #theia-custom-title { display: none !important; }
-/* Window controls: full bar height, canvas color, and room reserved so they never cover Run. */
-#theia-top-panel { --theia-private-menubar-height: 40px; }
+#theia-top-panel { --theia-private-menubar-height: 34px; }
 #window-controls { background: var(--mu-canvas) !important; }
-#theia-top-panel:has(#window-controls) .mu-tb { padding-right: 152px; }
-
-@media (max-width: 1280px) { .mu-tb .mu-wordmark-sub { display: none; } }
-@media (max-width: 1050px) { .mu-tb .mu-wordmark-name { display: none; } }
+#theia-top-panel:has(#window-controls) .mu-strip { padding-right: 160px; }

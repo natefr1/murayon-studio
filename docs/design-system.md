@@ -46,3 +46,6 @@ Only on floating layers (command palette, menus, notifications, dialogs): `backd
 
 ## Brand
 **MURAYON Studio mark:** the MURAYON range with a cursor summit (caret over a text cursor). Large renditions fill the range with a bitstream of 0s and 1s (app icon at 128 px and up, `resources/brand/MURAYON_Studio_bitstream_*.svg|png`); sizes below 48 px and all in-app marks use the solid range (`MURAYON_Studio_solid_*`), because the digits become noise when small. Dark mode: Bone `#eeebe4` + glacier `#9ec3d8`. Light mode: ink `#0e0e10` + steel `#6e9bb8`. Generator: brand files are produced from the same vector paths as `brand.tsx`.
+
+## Mathematics view
+The Mathematics workspace is a main-area view with its own left navigation (Calculator, Blueprint, Graph, Finance, Probability, Formulas). It uses the same tokens: graphite cards (`--mu-card`, 12 px radius, hairline border), bone text, and the glacier accent (`--mu-mark-peak`) for primary results, active navigation and the main chart series. Numbers are set in the mono face with tabular figures. Green/red are used only for gains/losses and pass/fail. Every simulation shows an **Assumptions** block; results state whether they are exact, symbolic or numerical. Styles live in `packages/murayon-core/src/browser/style/math.css` with the `mx-` prefix.
